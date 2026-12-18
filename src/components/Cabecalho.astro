@@ -5,7 +5,6 @@ import { url, mesmoCaminho } from '../lib/url';
 const itens = [
   { href: url('/obras/'), rotulo: 'Obras' },
   { href: url('/estudio/'), rotulo: 'Estúdio' },
-  { href: `${url('/')}#fale-conosco`, rotulo: 'Contato' },
 ];
 const atual = Astro.url.pathname;
 const naInicial = mesmoCaminho(atual, url('/'));
