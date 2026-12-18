@@ -29,16 +29,15 @@ const tituloCompleto = titulo ? `${titulo} | ${NOME}` : `${NOME} | ${LEMA}`;
     <title>{tituloCompleto}</title>
     <meta name="description" content={descricao} />
     <link rel="icon" href={`${url('/favicon-op0006.svg')}?v=3`} type="image/svg+xml" />
-    <meta name="theme-color" content="#F4F0E8" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#2B2521" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F4F0E8" />
     <meta property="og:title" content={tituloCompleto} />
     <meta property="og:description" content={descricao} />
     <meta property="og:locale" content="pt_BR" />
-    <!-- Aplica o tema escolhido antes de pintar, para não piscar. -->
+    <!-- O padrão é o tema claro; o escuro só entra se a pessoa escolher no rodapé. Aplica antes de pintar, para não piscar. -->
     <script is:inline>
       try {
         const t = localStorage.getItem('tema');
-        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        if (t === 'dark') document.documentElement.dataset.theme = 'dark';
       } catch {}
     </script>
   </head>

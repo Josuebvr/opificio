@@ -28,20 +28,19 @@ const ano = new Date().getFullYear();
   const botao = document.querySelector<HTMLButtonElement>('[data-alternar-tema]');
   if (botao) {
     const raiz = document.documentElement;
-    const sistemaEscuro = matchMedia('(prefers-color-scheme: dark)');
-    const escuro = () => (raiz.dataset.theme ? raiz.dataset.theme === 'dark' : sistemaEscuro.matches);
+    const escuro = () => raiz.dataset.theme === 'dark';
     const rotular = () => {
       botao.textContent = escuro() ? 'Usar tema claro' : 'Usar tema escuro';
     };
     botao.addEventListener('click', () => {
       const novo = escuro() ? 'light' : 'dark';
-      raiz.dataset.theme = novo;
+      if (novo === 'dark') raiz.dataset.theme = 'dark';
+      else delete raiz.dataset.theme;
       try {
         localStorage.setItem('tema', novo);
       } catch {}
       rotular();
     });
-    sistemaEscuro.addEventListener('change', rotular);
     rotular();
     botao.hidden = false;
   }
