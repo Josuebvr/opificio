@@ -4,30 +4,50 @@
  * Op.0005 só no logotipo e nos números de obra.
  */
 
-/* Tons auxiliares por tema (o kit só define os do claro). */
+/*
+ * Tons por tema. O kit define tinta, papel e cobre; aqui entram os derivados.
+ * --accent-texto: laranja para texto pequeno (o cobre do kit dá 4,3:1 no papel; este dá 5,2:1).
+ * --accent-fundo / --sobre-accent: blocos laranja (botão, rodapé) e o texto em cima deles.
+ * O fundo escuro é um carvão quente, mais claro que a tinta pura (#14110F), que pesava demais.
+ */
 :root,
 [data-theme='light'] {
   --fg-soft: var(--ink-soft);
   --line: var(--rule);
   --field: #fbf9f4;
+  --accent-texto: #a34a25;
+  --accent-fundo: #a34a25;
+  --sobre-accent: var(--paper);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: var(--ink);
+    --bg: #2b2521;
     --fg: var(--paper);
     --accent: var(--copper-on-dark);
-    --fg-soft: #ada59a;
-    --line: #3b3530;
-    --field: #1d1916;
+    --fg-soft: #c9bfb2;
+    --line: #4d443d;
+    --field: #352e29;
+    --accent-texto: var(--copper-on-dark);
+    --accent-fundo: var(--copper-on-dark);
+    --sobre-accent: var(--ink);
     color-scheme: dark;
   }
 }
 :root[data-theme='dark'] {
-  --fg-soft: #ada59a;
-  --line: #3b3530;
-  --field: #1d1916;
+  --bg: #2b2521;
+  --fg-soft: #c9bfb2;
+  --line: #4d443d;
+  --field: #352e29;
+  --accent-texto: var(--copper-on-dark);
+  --accent-fundo: var(--copper-on-dark);
+  --sobre-accent: var(--ink);
   color-scheme: dark;
+}
+
+::selection {
+  background: var(--accent-fundo);
+  color: var(--sobre-accent);
 }
 
 /* Escala tipográfica (base 18px): 14 · 16 · 18 · 21 · 24 · 30 · 36 · 48 · 60 */
@@ -89,7 +109,7 @@ p {
 }
 
 a {
-  color: inherit;
+  color: var(--accent-texto);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
@@ -199,6 +219,7 @@ i[lang='la'] {
 /* ---------- Cabeçalho ---------- */
 
 .cabecalho {
+  border-top: 6px solid var(--accent-fundo);
   border-bottom: 1px solid var(--line);
 }
 .cabecalho-linha {
@@ -214,6 +235,7 @@ i[lang='la'] {
   font-size: var(--t-24);
   line-height: 1;
   text-decoration: none;
+  color: var(--accent);
 }
 .nav {
   display: flex;
@@ -224,21 +246,27 @@ i[lang='la'] {
   font-size: var(--t-16);
 }
 .nav a {
+  color: var(--fg);
   text-decoration: none;
 }
 .nav a:hover,
 .nav a[aria-current='page'] {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
+  text-decoration: underline 2px var(--accent);
+  text-underline-offset: 0.35em;
 }
 
 /* ---------- Rodapé ---------- */
 
 .rodape {
   margin-top: var(--espaco-secao);
-  border-top: 1px solid var(--line);
+  background: var(--accent-fundo);
+  color: var(--sobre-accent);
   font-size: var(--t-16);
-  color: var(--fg-soft);
+}
+.rodape a,
+.rodape .tema,
+.rodape .rodape-marca {
+  color: var(--sobre-accent);
 }
 .rodape-grade {
   display: grid;
@@ -254,7 +282,6 @@ i[lang='la'] {
 .rodape-marca {
   font-family: var(--font-mark);
   font-size: var(--t-21);
-  color: var(--fg);
 }
 .rodape-lema {
   font-family: var(--font-display);
@@ -299,24 +326,24 @@ i[lang='la'] {
   display: inline-block;
   font: 600 var(--t-16) / 1 var(--font-body);
   padding: 0.95rem 1.4rem;
-  border: 1px solid var(--fg);
+  border: 1px solid var(--accent-fundo);
   border-radius: 2px;
-  background: var(--fg);
-  color: var(--bg);
+  background: var(--accent-fundo);
+  color: var(--sobre-accent);
   text-decoration: none;
   cursor: pointer;
 }
 .botao:hover {
   background: transparent;
-  color: var(--fg);
+  color: var(--accent-texto);
 }
 .botao:disabled {
   cursor: not-allowed;
   opacity: 0.45;
 }
 .botao:disabled:hover {
-  background: var(--fg);
-  color: var(--bg);
+  background: var(--accent-fundo);
+  color: var(--sobre-accent);
 }
 
 .cabeca-pagina {
@@ -344,6 +371,7 @@ i[lang='la'] {
 }
 .secao-margem h2 {
   font-size: var(--t-30);
+  color: var(--accent);
 }
 .texto {
   display: grid;
@@ -377,6 +405,7 @@ i[lang='la'] {
   font-style: italic;
   font-size: clamp(var(--t-30), 4vw, var(--t-48));
   line-height: 1.1;
+  color: var(--accent);
 }
 .abertura-texto {
   margin-top: clamp(1.75rem, 4vw, 2.75rem);
@@ -390,7 +419,7 @@ i[lang='la'] {
   justify-items: start;
   gap: 1.25rem;
   padding-left: clamp(1.5rem, 3vw, 2.5rem);
-  border-left: 1px solid var(--line);
+  border-left: 2px solid var(--accent);
 }
 .proxima .monograma {
   font-size: clamp(4.5rem, 8vw, 6.5rem);
@@ -411,7 +440,7 @@ i[lang='la'] {
     gap: 1rem 1.75rem;
     padding: 2rem 0 0;
     border-left: 0;
-    border-top: 1px solid var(--line);
+    border-top: 2px solid var(--accent);
   }
   .proxima .botao {
     grid-column: 1 / -1;
@@ -420,32 +449,37 @@ i[lang='la'] {
 }
 
 .portas {
-  border-top: 1px solid var(--fg);
+  border-top: 2px solid var(--fg);
   padding-top: clamp(2rem, 4vw, 2.75rem);
 }
 .portas > h2 {
   font-size: var(--t-30);
 }
+/* Sete selos: os três principais numa linha, os outros quatro na seguinte, todos no mesmo formato. */
 .portas-lista {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2.5rem, 5vw, 3.5rem) clamp(1.5rem, 3vw, 2.5rem);
   margin: clamp(2rem, 4vw, 3rem) 0 0;
   padding: 0;
   list-style: none;
+}
+.portas-lista--quatro {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
 }
 .porta {
   display: grid;
   grid-template-rows: auto auto 1fr auto;
   gap: 0.75rem;
-  padding: 0 clamp(1.25rem, 2.5vw, 2rem);
-  border-left: 1px solid var(--line);
-}
-.porta:first-child {
-  padding-left: 0;
-  border-left: 0;
+  padding-top: 1.25rem;
+  border-top: 4px solid var(--accent);
 }
 .porta h3 {
   font-size: var(--t-36);
+}
+.portas-lista--quatro .porta h3 {
+  font-size: var(--t-30);
 }
 .porta-descritivo {
   color: var(--fg-soft);
@@ -460,29 +494,16 @@ i[lang='la'] {
   font-size: var(--t-16);
   font-weight: 600;
 }
-.tambem {
-  margin-top: clamp(2.5rem, 5vw, 3.5rem);
-  color: var(--fg-soft);
-  max-width: 60ch;
-}
-.tambem strong {
-  font-weight: 400;
-  color: var(--fg);
-}
 
+@media (max-width: 64rem) {
+  .portas-lista--quatro {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 @media (max-width: 50rem) {
-  .portas-lista {
+  .portas-lista,
+  .portas-lista--quatro {
     grid-template-columns: 1fr;
-  }
-  .porta,
-  .porta:first-child {
-    padding: 1.75rem 0;
-    border-left: 0;
-    border-top: 1px solid var(--line);
-  }
-  .porta:first-child {
-    border-top: 0;
-    padding-top: 0;
   }
 }
 
@@ -508,6 +529,7 @@ i[lang='la'] {
 .obra-numero {
   font-size: var(--t-30);
   line-height: 1.1;
+  color: var(--accent);
 }
 .obra-corpo {
   display: grid;

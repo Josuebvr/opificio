@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import Op from '../components/Op.astro';
-import { SELOS_EM_DESTAQUE, SELOS_TAMBEM } from '../config';
+import { SELOS } from '../config';
 import { OBRAS } from '../data/obras';
 import { url } from '../lib/url';
 
-const selos = [...SELOS_EM_DESTAQUE, ...SELOS_TAMBEM];
+const selos = SELOS;
 const nomeDoSelo = (selo: string) => selos.find((s) => s.id === selo)?.nome ?? selo;
 const obras = [...OBRAS].sort((a, b) => b.numero - a.numero);
 const soExemplos = obras.length > 0 && obras.every((o) => o.exemplo);

@@ -41,10 +41,10 @@ export type Selo = {
   id: string;
   nome: string;
   descritivo: string;
-  /** Frase da "porta" na página inicial (só para os selos em destaque). */
-  frase?: string;
+  /** Frase da "porta" na página inicial. */
+  frase: string;
   /** Texto do link que leva ao formulário com este assunto já escolhido. */
-  chamada?: string;
+  chamada: string;
 };
 
 export const SELOS_EM_DESTAQUE: Selo[] = [
@@ -72,11 +72,38 @@ export const SELOS_EM_DESTAQUE: Selo[] = [
 ];
 
 export const SELOS_TAMBEM: Selo[] = [
-  { id: 'verbum', nome: 'Verbum', descritivo: 'escrita' },
-  { id: 'materia', nome: 'Materia', descritivo: 'couro e madeira' },
-  { id: 'pictura', nome: 'Pictura', descritivo: 'pintura' },
-  { id: 'signum', nome: 'Signum', descritivo: 'design e marketing' },
+  {
+    id: 'verbum',
+    nome: 'Verbum',
+    descritivo: 'escrita',
+    frase: 'Textos que dizem o que precisam dizer: páginas, manuais, apresentações.',
+    chamada: 'Falar sobre um texto',
+  },
+  {
+    id: 'materia',
+    nome: 'Materia',
+    descritivo: 'couro e madeira',
+    frase: 'Objetos de couro e de madeira feitos à mão, na medida do uso.',
+    chamada: 'Falar sobre um objeto',
+  },
+  {
+    id: 'pictura',
+    nome: 'Pictura',
+    descritivo: 'pintura',
+    frase: 'Pintura por encomenda, no tamanho e no tema que você escolher.',
+    chamada: 'Falar sobre uma pintura',
+  },
+  {
+    id: 'signum',
+    nome: 'Signum',
+    descritivo: 'design e marketing',
+    frase: 'Identidade visual, peças gráficas e divulgação, sem jargão de agência.',
+    chamada: 'Falar sobre design',
+  },
 ];
+
+/** Todos os selos, na ordem em que aparecem no site. */
+export const SELOS: Selo[] = [...SELOS_EM_DESTAQUE, ...SELOS_TAMBEM];
 
 /** "Op. 0007" → "0007". */
 export const numeroDeObra = (n: number) => String(n).padStart(4, '0');

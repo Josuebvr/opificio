@@ -1,0 +1,16 @@
+---
+import { MOSTRAR_DESCRITIVO_DOS_SELOS, type Selo } from '../config';
+import { url } from '../lib/url';
+
+interface Props {
+  selo: Selo;
+}
+const { selo } = Astro.props;
+---
+
+<li class="porta">
+  <h3>{selo.nome}</h3>
+  {MOSTRAR_DESCRITIVO_DOS_SELOS && <p class="porta-descritivo">{selo.descritivo}</p>}
+  <p class="porta-frase">{selo.frase}</p>
+  <a href={url(`/contato/?assunto=${selo.id}`)}>{selo.chamada}</a>
+</li>

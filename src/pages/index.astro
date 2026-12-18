@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import Logotipo from '../components/Logotipo.astro';
 import Monograma from '../components/Monograma.astro';
 import Op from '../components/Op.astro';
-import { LEMA, SELOS_EM_DESTAQUE, SELOS_TAMBEM, MOSTRAR_DESCRITIVO_DOS_SELOS } from '../config';
+import Porta from '../components/Porta.astro';
+import { LEMA, SELOS_EM_DESTAQUE, SELOS_TAMBEM } from '../config';
 import { proximaObra } from '../data/obras';
 import { url } from '../lib/url';
 
@@ -16,8 +17,8 @@ const proxima = proximaObra();
       <h1 id="nome" class="abertura-nome"><Logotipo /></h1>
       <p class="abertura-lema">{LEMA}.</p>
       <p class="abertura-texto">
-        Fazemos sob medida o que você precisa: software, peças impressas em 3D e aparelhos eletrônicos com
-        programa próprio.
+        Fazemos sob medida o que você precisa: software, peças impressas em 3D, aparelhos eletrônicos com
+        programa próprio e o que mais a obra pedir.
       </p>
     </div>
 
@@ -31,29 +32,11 @@ const proxima = proximaObra();
   <section class="portas" aria-labelledby="o-que-fazemos">
     <h2 id="o-que-fazemos">O que fazemos</h2>
     <ul class="portas-lista">
-      {
-        SELOS_EM_DESTAQUE.map((selo) => (
-          <li class="porta">
-            <h3>{selo.nome}</h3>
-            {MOSTRAR_DESCRITIVO_DOS_SELOS && <p class="porta-descritivo">{selo.descritivo}</p>}
-            <p class="porta-frase">{selo.frase}</p>
-            <a href={url(`/contato/?assunto=${selo.id}`)}>{selo.chamada}</a>
-          </li>
-        ))
-      }
+      {SELOS_EM_DESTAQUE.map((selo) => <Porta selo={selo} />)}
     </ul>
-    <p class="tambem">
-      Também fazemos{' '}
-      {
-        SELOS_TAMBEM.map((selo, i) => (
-          <>
-            <strong>{selo.nome}</strong>
-            {MOSTRAR_DESCRITIVO_DOS_SELOS && ` (${selo.descritivo})`}
-            {i < SELOS_TAMBEM.length - 2 ? ', ' : i === SELOS_TAMBEM.length - 2 ? ' e ' : '.'}
-          </>
-        ))
-      }
-    </p>
+    <ul class="portas-lista portas-lista--quatro">
+      {SELOS_TAMBEM.map((selo) => <Porta selo={selo} />)}
+    </ul>
   </section>
 
   <section class="secao-margem numeracao" aria-labelledby="numero-de-obra">

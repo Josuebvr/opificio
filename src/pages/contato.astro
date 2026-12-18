@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { CONTATO, SELOS_EM_DESTAQUE } from '../config';
+import { CONTATO, SELOS } from '../config';
 
 const envioAtivo = CONTATO.formulario !== '';
 ---
@@ -24,7 +24,7 @@ const envioAtivo = CONTATO.formulario !== '';
       <div class="campo">
         <label for="assunto">Assunto</label>
         <select id="assunto" name="assunto">
-          {SELOS_EM_DESTAQUE.map((s) => <option value={s.id}>{`${s.descritivo[0].toUpperCase()}${s.descritivo.slice(1)} (${s.nome})`}</option>)}
+          {SELOS.map((s) => <option value={s.id}>{`${s.descritivo[0].toUpperCase()}${s.descritivo.slice(1)} (${s.nome})`}</option>)}
           <option value="outro" selected>Outra coisa</option>
         </select>
       </div>
