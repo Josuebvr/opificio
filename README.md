@@ -29,7 +29,7 @@ pnpm dev        # http://localhost:4321/opificio/
 O número da "próxima obra" na página inicial é calculado sozinho: maior número publicado + 1
 (os exemplos não contam).
 
-O favicon (`public/favicon.svg`) é o monograma Op. 0006, com versão própria para o tema escuro.
+O favicon (`public/favicon-op0006.svg`) é o monograma Op. 0006, com versão própria para o tema escuro.
 
 ## Marca
 
