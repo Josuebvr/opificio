@@ -11,6 +11,6 @@ const { selo } = Astro.props;
 <li class="porta">
   <h3>{selo.nome}</h3>
   {MOSTRAR_DESCRITIVO_DOS_SELOS && <p class="porta-descritivo">{selo.descritivo}</p>}
-  <p class="porta-frase">{selo.frase}</p>
+  <p class="porta-frase" set:html={selo.frase} />
   <a href={url(`/contato/?assunto=${selo.id}`)}>{selo.chamada}</a>
 </li>

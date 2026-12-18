@@ -367,6 +367,16 @@ i[lang='la'] {
   gap: 1.1em;
   max-width: 36rem;
 }
+.etapas {
+  display: grid;
+  gap: 0.85em;
+  margin: 0;
+  padding-left: 1.5em;
+}
+.etapas li::marker {
+  font-family: var(--font-mark);
+  color: var(--accent-texto);
+}
 @media (max-width: 50rem) {
   .secao-margem {
     grid-template-columns: 1fr;

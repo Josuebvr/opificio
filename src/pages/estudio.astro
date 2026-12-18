@@ -2,23 +2,36 @@
 import Base from '../layouts/Base.astro';
 import Op from '../components/Op.astro';
 import { NOME, LEMA, ORIGEM_DO_LEMA } from '../config';
+import { proximaObra } from '../data/obras';
+
+const proxima = proximaObra();
 ---
 
-<Base titulo="Estúdio" descricao="Quem somos, como trabalhamos e de onde vem o nome Opifício.">
+<Base titulo="Estúdio" descricao="Uma oficina brasileira de uma obra por vez: quem somos, como trabalhamos e de onde vem o nome Opifício.">
   <header class="cabeca-pagina">
     <h1>Estúdio</h1>
-    <p class="lead">Um estúdio criativo brasileiro que faz sob medida.</p>
+    <p class="lead">Uma oficina brasileira de uma obra por vez.</p>
   </header>
 
   <section class="secao-margem" aria-labelledby="quem-somos">
     <h2 id="quem-somos">Quem somos</h2>
     <div class="texto">
       <p>
-        O {NOME} faz software sob medida, peças impressas em 3D e aparelhos eletrônicos com programa próprio. Software
-        é o centro do trabalho; impressão 3D e eletrônica vêm logo ao lado.
+        Somos uma oficina no sentido antigo da palavra: um lugar onde as coisas são feitas inteiras, do começo ao
+        fim. Só que, no lugar de bigorna e formão, quase sempre estão o código, a impressora 3D e o ferro de solda.
       </p>
-      <p>Trabalhamos para pequenas empresas e para quem procura algo que não encontra pronto.</p>
-      <p class="a-definir">[Manifesto: texto a escrever.]</p>
+      <p>
+        Fazemos uma obra por vez. Nada sai em série: cada encomenda é pensada para quem pediu, recebe um número e
+        entra no catálogo. Software é o centro do trabalho; impressão 3D e eletrônica vêm logo ao lado; o resto vem
+        quando a obra pede.
+      </p>
+      <p>
+        A regra da casa é curta: se dá para fazer, fazemos. Se não dá, dizemos, o que também é um serviço.
+      </p>
+      <p>
+        Atendemos pequenas empresas e pessoas, no Brasil todo. Software viaja pela rede; peças e aparelhos, pelo
+        correio. <i lang="la">Nihil obstat.</i>
+      </p>
     </div>
   </section>
 
@@ -26,10 +39,16 @@ import { NOME, LEMA, ORIGEM_DO_LEMA } from '../config';
     <h2 id="como-trabalhamos">Como trabalhamos</h2>
     <div class="texto">
       <p>
-        Cada trabalho entregue recebe um número de obra, em ordem: <Op numero={1} />, <Op numero={2} />, e assim por
-        diante, como os compositores numeram suas obras.
+        <i lang="la">Festina lente</i>, dizia o imperador Augusto: apressa-te devagar. Mostramos cedo, ajustamos
+        rápido e só entregamos quando está certo.
       </p>
-      <p class="a-definir">[Etapas do trabalho, prazos e forma de orçamento: a definir.]</p>
+      <ol class="etapas">
+        <li><strong>Conversa.</strong> Você conta o que quer, ou o problema que tem. Conversar e receber um orçamento não custa nada.</li>
+        <li><strong>Proposta.</strong> Mandamos o que vamos fazer, em quanto tempo e por quanto.</li>
+        <li><strong>Protótipo.</strong> Uma primeira versão para você testar, mexer e apontar o que mudar.</li>
+        <li><strong>Obra.</strong> A versão final, entregue com o seu número de obra: <Op numero={proxima} />, <Op numero={proxima + 1} />, e assim por diante.</li>
+        <li><strong>Depois.</strong> Continuamos por perto para ajustes e suporte. Obra entregue não é obra abandonada.</li>
+      </ol>
     </div>
   </section>
 
@@ -38,13 +57,19 @@ import { NOME, LEMA, ORIGEM_DO_LEMA } from '../config';
     <div class="texto">
       <p>
         {NOME} vem do latim <i lang="la">opificium</i>: oficina, obra. A palavra junta <i lang="la">opus</i>, obra,
-        e <i lang="la">facere</i>, fazer. É o lugar onde as coisas são feitas.
+        e <i lang="la">facere</i>, fazer. Quem trabalhava num <i lang="la">opificium</i> era o{' '}
+        <i lang="la">opifex</i>, o artífice: alguém que fazia as coisas com as próprias mãos.
+      </p>
+      <p>
+        Do mesmo <i lang="la">opus</i> vem o <i lang="la">Op.</i> dos nossos números de obra, emprestado dos
+        compositores, que assim numeram suas peças desde o século XVII.
       </p>
       {
         ORIGEM_DO_LEMA && (
           <p>
             O lema, <em>{LEMA.toLowerCase()}</em>, vem de {ORIGEM_DO_LEMA.autor}: “{ORIGEM_DO_LEMA.verso}”
-            {' '}(<cite>{ORIGEM_DO_LEMA.obra}</cite>, {ORIGEM_DO_LEMA.trecho}).
+            {' '}(<cite>{ORIGEM_DO_LEMA.obra}</cite>, {ORIGEM_DO_LEMA.trecho}). Ele pedia engenho e arte para
+            cantar; nós pedimos para fazer.
           </p>
         )
       }

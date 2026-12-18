@@ -20,7 +20,7 @@ export const OBRAS: Obra[] = [
     titulo: 'Este site',
     selo: 'codex',
     ano: '2026',
-    resumo: 'O site do Opifício: catálogo de obras, tema claro e escuro e o monograma Op. 0006 na aba do navegador.',
+    resumo: 'O site que você está lendo, com catálogo numerado, tema claro e escuro e o monograma na aba do navegador. Sim, é uma obra que se cataloga a si mesma.',
   },
 ];
 

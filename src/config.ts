@@ -41,7 +41,7 @@ export type Selo = {
   id: string;
   nome: string;
   descritivo: string;
-  /** Frase da "porta" na página inicial. */
+  /** Frase da "porta" na página inicial. Aceita HTML simples (ex.: <i lang="la"> para latim). */
   frase: string;
   /** Texto do link que leva ao formulário com este assunto já escolhido. */
   chamada: string;
@@ -52,22 +52,22 @@ export const SELOS_EM_DESTAQUE: Selo[] = [
     id: 'codex',
     nome: 'Codex',
     descritivo: 'software sob medida',
-    frase: 'Programas feitos para o problema que você tem, e não para um parecido.',
-    chamada: 'Falar sobre um software',
+    frase: 'Software escrito para o seu problema, e não para um parecido: sistemas, aplicativos, automações. Código <i lang="la">ad hoc</i>, no sentido original: feito para isto.',
+    chamada: 'Encomendar um software',
   },
   {
     id: 'forma',
     nome: 'Forma',
     descritivo: 'impressão 3D',
-    frase: 'Peças impressas em 3D, do protótipo à peça de reposição que ninguém vende mais.',
-    chamada: 'Falar sobre uma peça',
+    frase: 'Peças impressas em 3D, do protótipo à peça de reposição que saiu de linha antes de quebrar.',
+    chamada: 'Encomendar uma peça',
   },
   {
     id: 'machina',
     nome: 'Machina',
     descritivo: 'dispositivos eletrônicos',
-    frase: 'Aparelhos eletrônicos com programa próprio, do circuito à caixa.',
-    chamada: 'Falar sobre um aparelho',
+    frase: 'Aparelhos eletrônicos com programa próprio, do circuito à caixa. Sem nenhum <i lang="la">deus ex machina</i>: tudo ali tem explicação.',
+    chamada: 'Encomendar um aparelho',
   },
 ];
 
@@ -76,29 +76,29 @@ export const SELOS_TAMBEM: Selo[] = [
     id: 'verbum',
     nome: 'Verbum',
     descritivo: 'escrita',
-    frase: 'Textos que dizem o que precisam dizer: páginas, manuais, apresentações.',
-    chamada: 'Falar sobre um texto',
+    frase: 'Textos que dizem o que precisam dizer: páginas, manuais, apresentações. <i lang="la">Verba volant</i>, dizem; os nossos, de preferência, ficam.',
+    chamada: 'Encomendar um texto',
   },
   {
     id: 'materia',
     nome: 'Materia',
     descritivo: 'couro e madeira',
-    frase: 'Objetos de couro e de madeira feitos à mão, na medida do uso.',
-    chamada: 'Falar sobre um objeto',
+    frase: 'Objetos de couro e de madeira feitos à mão, na medida do uso. Em latim, <i lang="la">materia</i> queria dizer justamente madeira.',
+    chamada: 'Encomendar um objeto',
   },
   {
     id: 'pictura',
     nome: 'Pictura',
     descritivo: 'pintura',
-    frase: 'Pintura por encomenda, no tamanho e no tema que você escolher.',
-    chamada: 'Falar sobre uma pintura',
+    frase: 'Pintura por encomenda, no tamanho e no tema que você escolher, com tinta de verdade e pincel de verdade.',
+    chamada: 'Encomendar uma pintura',
   },
   {
     id: 'signum',
     nome: 'Signum',
     descritivo: 'design e marketing',
-    frase: 'Identidade visual, peças gráficas e divulgação, sem jargão de agência.',
-    chamada: 'Falar sobre design',
+    frase: 'Identidade visual, peças gráficas e divulgação, sem jargão de agência. <i lang="la">Signum</i> é sinal: o que faz alguém reconhecer você de longe.',
+    chamada: 'Encomendar design',
   },
 ];
 
