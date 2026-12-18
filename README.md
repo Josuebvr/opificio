@@ -29,7 +29,7 @@ pnpm dev        # http://localhost:4321/opificio/
 O número da "próxima obra" na página inicial é calculado sozinho: maior número publicado + 1
 (os exemplos não contam).
 
-O favicon (`public/favicon-op0006.svg`) é o número 0006 em duas linhas ("00" sobre "06"), com fundo transparente e cores próprias para o tema escuro: em 16 px foi a única versão em que os algarismos ficaram legíveis. Se trocar o arquivo, suba o `?v=` em `src/layouts/Base.astro` para o navegador não usar o antigo em cache.
+O favicon (`public/favicon-op0006.svg`) é "Op." sobre "06", com fundo transparente e cores próprias para o tema escuro (o "0006" inteiro fica ilegível em 16 px). Se trocar o arquivo, suba o `?v=` em `src/layouts/Base.astro` para o navegador não usar o antigo em cache.
 
 ## Marca
 
