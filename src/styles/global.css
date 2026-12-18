@@ -559,6 +559,10 @@ i[lang='la'] {
 .obra--exemplo .obra-numero {
   color: var(--fg-soft);
 }
+.faltam {
+  margin-top: 1.5rem;
+  font-size: var(--t-16);
+}
 .aviso-exemplo {
   margin-bottom: 1.5rem;
   font-size: var(--t-16);

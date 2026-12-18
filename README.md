@@ -22,16 +22,20 @@ pnpm dev        # http://localhost:4321/opificio/
 | Lema (slogan) | `marca/brand.json` → `slogan.principal` |
 | E-mail e endereço do formulário | `src/config.ts` → `CONTATO` |
 | Selos (Codex, Forma, Machina...) e se mostram o descritivo | `src/config.ts` |
-| Obras do portfólio | `src/data/obras.ts` (os três itens atuais são exemplos) |
+| Obras do portfólio | `src/data/obras.ts` (por enquanto só a Op. 0006, este site; 0001 a 0005 a cadastrar) |
 | Cores e fontes | `marca/css/tokens.css` (tons extras do tema escuro em `src/styles/global.css`) |
 | Páginas | `src/pages/` |
 
 O número da "próxima obra" na página inicial é calculado sozinho: maior número publicado + 1
 (os exemplos não contam).
 
+O favicon (`public/favicon.svg`) é o monograma Op. 0006, com versão própria para o tema escuro.
+
 ## Marca
 
 `marca/` guarda o kit de identidade: BRIEF, logotipos SVG, a fonte Op.0005 e as pranchas.
+Os monogramas `marca/logo/op0006-*` foram gerados a partir dos da Op.0005, trocando só o número
+pelos algarismos da própria fonte, na mesma posição e tamanho.
 No site, o logotipo e os números de obra são texto vivo na Op.0005; o espaçamento de cada letra
 foi medido nos SVGs do kit (`src/components/Logotipo.astro` e `Monograma.astro`).
 

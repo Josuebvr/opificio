@@ -1,8 +1,8 @@
 /**
  * Catálogo de obras. Cada trabalho entregue recebe o próximo número, em ordem.
  *
- * As três entradas abaixo são EXEMPLOS de formato (`exemplo: true`): aparecem marcadas
- * como provisórias e não contam para o número da próxima obra. Troque pelos trabalhos reais.
+ * Uma entrada com `exemplo: true` aparece marcada como provisória e não conta para o número
+ * da próxima obra. As obras 0001 a 0005 ainda não foram cadastradas.
  */
 export type Obra = {
   numero: number;
@@ -16,28 +16,11 @@ export type Obra = {
 
 export const OBRAS: Obra[] = [
   {
-    numero: 1,
-    titulo: '[Título da obra]',
-    selo: '[Selo]',
-    ano: '[Ano]',
-    resumo: '[Uma ou duas frases: o que foi feito e para quem.]',
-    exemplo: true,
-  },
-  {
-    numero: 2,
-    titulo: '[Título da obra]',
-    selo: '[Selo]',
-    ano: '[Ano]',
-    resumo: '[Uma ou duas frases: o que foi feito e para quem.]',
-    exemplo: true,
-  },
-  {
-    numero: 3,
-    titulo: '[Título da obra]',
-    selo: '[Selo]',
-    ano: '[Ano]',
-    resumo: '[Uma ou duas frases: o que foi feito e para quem.]',
-    exemplo: true,
+    numero: 6,
+    titulo: 'Este site',
+    selo: 'codex',
+    ano: '2026',
+    resumo: 'O site do Opifício: catálogo de obras, tema claro e escuro e o monograma Op. 0006 na aba do navegador.',
   },
 ];
 

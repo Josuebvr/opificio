@@ -10,6 +10,9 @@ const nomeDoSelo = (selo: string) => selos.find((s) => s.id === selo)?.nome ?? s
 const obras = [...OBRAS].sort((a, b) => b.numero - a.numero);
 const soExemplos = obras.length > 0 && obras.every((o) => o.exemplo);
 const aDefinir = (texto: string) => texto.startsWith('[');
+// Números abaixo da maior obra que ainda não têm cadastro (ex.: 0001 a 0005).
+const maior = Math.max(0, ...obras.map((o) => o.numero));
+const faltam = Array.from({ length: maior }, (_, i) => i + 1).filter((n) => !obras.some((o) => o.numero === n));
 ---
 
 <Base titulo="Obras" descricao="O catálogo de obras do Opifício, cada uma com seu número.">
@@ -50,6 +53,11 @@ const aDefinir = (texto: string) => texto.startsWith('[');
             </li>
           ))}
         </ol>
+        {faltam.length > 0 && (
+          <p class="faltam a-definir">
+            [Obras <Op numero={faltam[0]} /> a <Op numero={faltam[faltam.length - 1]} />: a cadastrar.]
+          </p>
+        )}
       </>
     )
   }
