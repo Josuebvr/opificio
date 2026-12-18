@@ -17,10 +17,10 @@ export type Obra = {
 export const OBRAS: Obra[] = [
   {
     numero: 6,
-    titulo: 'Site do Opifício',
+    titulo: 'O site do Opifício',
     selo: 'codex',
     ano: '2026',
-    resumo: 'Site institucional do Opifício, com apresentação dos serviços, catálogo de obras numerado e contato direto. Desenvolvido em Astro e publicado no GitHub Pages.',
+    resumo: 'A casa do Opifício na internet: o que fazemos, o catálogo de obras e um botão para falar com a gente. Também foi a primeira obra a entrar no próprio catálogo, sem pedir licença.',
   },
 ];
 

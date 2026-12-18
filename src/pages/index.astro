@@ -4,9 +4,8 @@ import Logotipo from '../components/Logotipo.astro';
 import Monograma from '../components/Monograma.astro';
 import ContatoRapido from '../components/ContatoRapido.astro';
 import Porta from '../components/Porta.astro';
-import { LEMA, SELOS } from '../config';
+import { LEMA, SELOS, linkWhatsapp } from '../config';
 import { proximaObra } from '../data/obras';
-import { url } from '../lib/url';
 
 const proxima = proximaObra();
 ---
@@ -17,14 +16,14 @@ const proxima = proximaObra();
       <h1 id="nome" class="abertura-nome"><Logotipo /></h1>
       <p class="abertura-lema">{LEMA}.</p>
       <p class="abertura-texto">
-        Software, impressão 3D e eletrônica sob medida.
+        Uma oficina que faz uma obra por vez, sob medida. Se dá para fazer, fazemos.
       </p>
     </div>
 
     <div class="proxima">
       <Monograma numero={proxima} />
-      <p class="proxima-legenda">é o número da próxima obra.</p>
-      <a class="botao" href={url('/contato/')}>Encomendar uma obra</a>
+      <p class="proxima-legenda">é o número da próxima obra. Pode ser a sua.</p>
+      <a class="botao" href={linkWhatsapp()} target="_blank" rel="noopener">Encomendar uma obra</a>
     </div>
   </section>
 

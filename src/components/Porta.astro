@@ -1,6 +1,5 @@
 ---
-import { MOSTRAR_DESCRITIVO_DOS_SELOS, type Selo } from '../config';
-import { url } from '../lib/url';
+import { MOSTRAR_DESCRITIVO_DOS_SELOS, linkWhatsapp, type Selo } from '../config';
 
 interface Props {
   selo: Selo;
@@ -12,5 +11,7 @@ const { selo } = Astro.props;
   <h3>{selo.nome}</h3>
   {MOSTRAR_DESCRITIVO_DOS_SELOS && <p class="porta-descritivo">{selo.descritivo}</p>}
   <p class="porta-frase" set:html={selo.frase} />
-  <a href={url(`/contato/?assunto=${selo.id}`)}>{selo.chamada}</a>
+  <a href={linkWhatsapp(`Olá! Vim pelo site do Opifício e gostaria de um orçamento de ${selo.descritivo} (${selo.nome}).`)} target="_blank" rel="noopener">
+    {selo.chamada}
+  </a>
 </li>

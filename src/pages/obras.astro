@@ -1,9 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Op from '../components/Op.astro';
-import { SELOS } from '../config';
+import { SELOS, linkWhatsapp } from '../config';
 import { OBRAS } from '../data/obras';
-import { url } from '../lib/url';
 
 const selos = SELOS;
 const nomeDoSelo = (selo: string) => selos.find((s) => s.id === selo)?.nome ?? selo;
@@ -27,7 +26,7 @@ const faltam = Array.from({ length: maior }, (_, i) => i + 1).filter((n) => !obr
         <p>
           Ainda não publicamos nenhuma obra. A primeira será a <Op numero={1} />.
         </p>
-        <a class="botao" href={url('/contato/')}>Encomendar uma obra</a>
+        <a class="botao" href={linkWhatsapp()} target="_blank" rel="noopener">Encomendar uma obra</a>
       </div>
     ) : (
       <>

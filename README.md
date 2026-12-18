@@ -3,7 +3,7 @@
 Site do Opifício, feito com [Astro](https://astro.build) e publicado no GitHub Pages:
 **https://josuebvr.github.io/opificio/**
 
-Versão provisória: textos, obras, e-mail e envio do formulário ainda estão em aberto
+Versão provisória: a equipe e as obras 0001 a 0005 ainda estão em aberto
 (ver `marca/BRIEF.md`). O que falta aparece no site entre colchetes e sublinhado tracejado.
 
 ## Rodar no computador
@@ -20,7 +20,8 @@ pnpm dev        # http://localhost:4321/opificio/
 | O quê | Onde |
 | --- | --- |
 | Lema (slogan) | `marca/brand.json` → `slogan.principal` |
-| E-mail, WhatsApp e endereço do formulário | `src/config.ts` → `CONTATO` |
+| WhatsApp (o contato do site é só por ele) | `src/config.ts` → `CONTATO` |
+| Equipe (página Estúdio) | `src/config.ts` → `EQUIPE` |
 | Selos (Codex, Forma, Machina...) e se mostram o descritivo | `src/config.ts` |
 | Obras do portfólio | `src/data/obras.ts` (por enquanto só a Op. 0006, o site; 0001 a 0005 a cadastrar) |
 | Cores e fontes | `marca/css/tokens.css` (tons extras do tema escuro em `src/styles/global.css`) |

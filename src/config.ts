@@ -24,16 +24,30 @@ const ORIGENS_DO_LEMA: Record<string, { autor: string; verso: string; obra: stri
 };
 export const ORIGEM_DO_LEMA = ORIGENS_DO_LEMA[LEMA];
 
-/** Contato. Deixe vazio enquanto não houver; o site mostra o marcador. */
+/** Contato: só WhatsApp, com um clique. */
 export const CONTATO = {
-  email: '',
-  /** WhatsApp só com números, com país e DDD (ex.: 5511999998888). Vira o botão de um clique. */
-  whatsapp: '',
+  /** WhatsApp só com números, com país e DDD. */
+  whatsapp: '5519988822112',
   /** Mensagem que já aparece escrita quando a pessoa abre o WhatsApp pelo site. */
   mensagemWhatsapp: 'Olá! Vim pelo site do Opifício e gostaria de conversar sobre um projeto.',
-  /** Endereço que recebe o POST do formulário (Formspree, Netlify Forms, um backend próprio...). */
-  formulario: '',
 };
+
+/** Link do WhatsApp com a mensagem já escrita (por padrão, a de CONTATO). */
+export const linkWhatsapp = (mensagem: string = CONTATO.mensagemWhatsapp) =>
+  `https://wa.me/${CONTATO.whatsapp}?text=${encodeURIComponent(mensagem)}`;
+
+/**
+ * Equipe, na página Estúdio. Texto entre colchetes aparece como marcador "[a definir]".
+ * `foto`: caminho de uma imagem em public/ (ex.: '/equipe/nome.jpg'); vazio = sem foto.
+ */
+export const EQUIPE: { nome: string; papel: string; apresentacao: string; foto: string }[] = [
+  {
+    nome: '[Nome]',
+    papel: '[Função no estúdio]',
+    apresentacao: '[Apresentação: formação, o que faz no Opifício e o que gosta de construir.]',
+    foto: '',
+  },
+];
 
 /**
  * Selos (linhas de trabalho). Propostos, não finais.

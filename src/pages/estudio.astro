@@ -1,6 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import { NOME, LEMA, ORIGEM_DO_LEMA } from '../config';
+import { NOME, LEMA, ORIGEM_DO_LEMA, EQUIPE } from '../config';
+import { url } from '../lib/url';
+
+const aDefinir = (texto: string) => texto.startsWith('[');
 
 ---
 
@@ -14,19 +17,42 @@ import { NOME, LEMA, ORIGEM_DO_LEMA } from '../config';
     <h2 id="quem-somos">Quem somos</h2>
     <div class="texto">
       <p>
-        O {NOME} desenvolve software sob medida, peças impressas em 3D e dispositivos eletrônicos com software
-        próprio. Também fazemos textos, identidade visual e peças gráficas.
+        O {NOME} é uma oficina no sentido antigo da palavra: um lugar onde as coisas são feitas do começo ao fim. A
+        diferença é que as ferramentas mudaram, e hoje o martelo divide a bancada com código, impressora 3D e ferro
+        de solda.
       </p>
       <p>
-        Trabalhamos uma obra por vez: cada projeto é feito para quem o encomendou e recebe um número de obra, em
-        ordem de entrega.
+        Desenvolvemos software sob medida, peças impressas em 3D e dispositivos eletrônicos com software próprio.
+        Também escrevemos textos e cuidamos de identidade visual, porque um bom projeto merece se apresentar bem.
       </p>
-      <p>Se dá para fazer, fazemos. Quando não dá, dizemos com clareza.</p>
       <p>
-        Atendemos pequenas empresas e pessoas físicas em todo o Brasil. Software é entregue a distância; peças e
-        dispositivos são enviados pelo correio.
+        Trabalhamos uma obra por vez. Nada sai em série: cada projeto é feito para quem o encomendou e recebe um
+        número de obra, como as composições de um músico.
+      </p>
+      <p>A regra da casa é simples: se dá para fazer, fazemos. Se não dá, dizemos, o que também é um serviço.</p>
+      <p>
+        Atendemos pequenas empresas e pessoas físicas em todo o Brasil. Software viaja pela internet; peças e
+        aparelhos, pelo correio.
       </p>
     </div>
+  </section>
+
+  <section class="secao-margem" aria-labelledby="equipe">
+    <h2 id="equipe">Sobre a equipe</h2>
+    <ul class="equipe">
+      {
+        EQUIPE.map((pessoa) => (
+          <li class="pessoa">
+            {pessoa.foto && <img class="pessoa-foto" src={url(pessoa.foto)} alt="" width="160" height="160" loading="lazy" />}
+            <div class="pessoa-texto">
+              <h3 class:list={{ 'a-definir': aDefinir(pessoa.nome) }}>{pessoa.nome}</h3>
+              <p class:list={['pessoa-papel', { 'a-definir': aDefinir(pessoa.papel) }]}>{pessoa.papel}</p>
+              <p class:list={{ 'a-definir': aDefinir(pessoa.apresentacao) }}>{pessoa.apresentacao}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
   <section class="secao-margem" aria-labelledby="como-trabalhamos">
