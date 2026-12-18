@@ -1,0 +1,53 @@
+---
+import '@fontsource/ibm-plex-serif/400.css';
+import '@fontsource/ibm-plex-serif/400-italic.css';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '../../marca/css/tokens.css';
+import '../styles/global.css';
+
+import Cabecalho from '../components/Cabecalho.astro';
+import Rodape from '../components/Rodape.astro';
+import { NOME, LEMA } from '../config';
+import { url } from '../lib/url';
+
+interface Props {
+  /** Título da página; vazio na inicial. */
+  titulo?: string;
+  descricao: string;
+}
+
+const { titulo, descricao } = Astro.props;
+const tituloCompleto = titulo ? `${titulo} | ${NOME}` : `${NOME} | ${LEMA}`;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descricao} />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#F4F0E8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14110F" media="(prefers-color-scheme: dark)" />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:locale" content="pt_BR" />
+    <!-- Aplica o tema escolhido antes de pintar, para não piscar. -->
+    <script is:inline>
+      try {
+        const t = localStorage.getItem('tema');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <Cabecalho />
+    <main id="conteudo" class="moldura">
+      <slot />
+    </main>
+    <Rodape />
+  </body>
+</html>

@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Monograma from '../components/Monograma.astro';
+import { url } from '../lib/url';
+---
+
+<Base titulo="Página não encontrada" descricao="Esta página não existe.">
+  <section class="perdido">
+    <Monograma numero={404} />
+    <div class="perdido-texto">
+      <h1>Nenhuma obra com este número.</h1>
+      <p>O endereço que você abriu não leva a nenhuma página. Confira se foi digitado certo ou siga por aqui:</p>
+      <ul class="perdido-links">
+        <li><a href={url('/')}>Início</a></li>
+        <li><a href={url('/obras/')}>Obras</a></li>
+        <li><a href={url('/contato/')}>Contato</a></li>
+      </ul>
+    </div>
+  </section>
+</Base>

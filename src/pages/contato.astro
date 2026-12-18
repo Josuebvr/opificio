@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import { CONTATO, SELOS_EM_DESTAQUE } from '../config';
+
+const envioAtivo = CONTATO.formulario !== '';
+---
+
+<Base titulo="Contato" descricao="Conte o que você quer fazer. Software, impressão 3D, aparelhos eletrônicos ou outra coisa.">
+  <header class="cabeca-pagina">
+    <h1>Contato</h1>
+    <p class="lead">Conte o que você quer fazer. Se ainda não sabe bem, conte o problema.</p>
+  </header>
+
+  <div class="contato">
+    <form class="formulario" method="post" action={envioAtivo ? CONTATO.formulario : undefined}>
+      <div class="campo">
+        <label for="nome">Nome</label>
+        <input id="nome" name="nome" type="text" autocomplete="name" required />
+      </div>
+      <div class="campo">
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" autocomplete="email" required />
+      </div>
+      <div class="campo">
+        <label for="assunto">Assunto</label>
+        <select id="assunto" name="assunto">
+          {SELOS_EM_DESTAQUE.map((s) => <option value={s.id}>{`${s.descritivo[0].toUpperCase()}${s.descritivo.slice(1)} (${s.nome})`}</option>)}
+          <option value="outro" selected>Outra coisa</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="mensagem">Mensagem</label>
+        <textarea id="mensagem" name="mensagem" required></textarea>
+      </div>
+      <div class="formulario-acoes">
+        <button class="botao" type="submit" disabled={!envioAtivo}>Enviar mensagem</button>
+        {!envioAtivo && <p class="formulario-nota a-definir">[Envio do formulário a configurar.]</p>}
+      </div>
+    </form>
+
+    <aside class="contato-lado" aria-labelledby="por-email">
+      <h2 id="por-email">Por e-mail</h2>
+      {
+        CONTATO.email ? (
+          <p>
+            <a href={`mailto:${CONTATO.email}`}>{CONTATO.email}</a>
+          </p>
+        ) : (
+          <p class="a-definir">[E-mail a definir.]</p>
+        )
+      }
+    </aside>
+  </div>
+</Base>
+
+<script>
+  // Vindo de uma das "portas" da inicial (?assunto=codex), já deixa o assunto escolhido.
+  const pedido = new URLSearchParams(location.search).get('assunto');
+  const campo = document.querySelector<HTMLSelectElement>('#assunto');
+  if (pedido && campo && [...campo.options].some((o) => o.value === pedido)) campo.value = pedido;
+</script>

@@ -1,0 +1,48 @@
+---
+import Logotipo from './Logotipo.astro';
+import { NOME, LEMA } from '../config';
+import { url } from '../lib/url';
+
+const ano = new Date().getFullYear();
+---
+
+<footer class="rodape">
+  <div class="moldura rodape-grade">
+    <p class="rodape-assinatura">
+      <span class="rodape-marca"><Logotipo /></span>
+      <span class="rodape-lema">{LEMA}.</span>
+    </p>
+    <ul class="rodape-nav" aria-label="Rodapé">
+      <li><a href={url('/obras/')}>Obras</a></li>
+      <li><a href={url('/estudio/')}>Estúdio</a></li>
+      <li><a href={url('/contato/')}>Contato</a></li>
+    </ul>
+    <div class="rodape-fim">
+      <button type="button" class="tema" data-alternar-tema hidden>Usar tema escuro</button>
+      <p>© {ano} {NOME}</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const botao = document.querySelector<HTMLButtonElement>('[data-alternar-tema]');
+  if (botao) {
+    const raiz = document.documentElement;
+    const sistemaEscuro = matchMedia('(prefers-color-scheme: dark)');
+    const escuro = () => (raiz.dataset.theme ? raiz.dataset.theme === 'dark' : sistemaEscuro.matches);
+    const rotular = () => {
+      botao.textContent = escuro() ? 'Usar tema claro' : 'Usar tema escuro';
+    };
+    botao.addEventListener('click', () => {
+      const novo = escuro() ? 'light' : 'dark';
+      raiz.dataset.theme = novo;
+      try {
+        localStorage.setItem('tema', novo);
+      } catch {}
+      rotular();
+    });
+    sistemaEscuro.addEventListener('change', rotular);
+    rotular();
+    botao.hidden = false;
+  }
+</script>

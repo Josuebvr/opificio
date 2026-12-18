@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import Op from '../components/Op.astro';
+import { SELOS_EM_DESTAQUE, SELOS_TAMBEM } from '../config';
+import { OBRAS } from '../data/obras';
+import { url } from '../lib/url';
+
+const selos = [...SELOS_EM_DESTAQUE, ...SELOS_TAMBEM];
+const nomeDoSelo = (selo: string) => selos.find((s) => s.id === selo)?.nome ?? selo;
+const obras = [...OBRAS].sort((a, b) => b.numero - a.numero);
+const soExemplos = obras.length > 0 && obras.every((o) => o.exemplo);
+const aDefinir = (texto: string) => texto.startsWith('[');
+---
+
+<Base titulo="Obras" descricao="O catálogo de obras do Opifício, cada uma com seu número.">
+  <header class="cabeca-pagina">
+    <h1>Obras</h1>
+    <p class="lead">Cada trabalho entregue recebe um número, na ordem em que sai da oficina.</p>
+  </header>
+
+  {
+    obras.length === 0 ? (
+      <div class="vazio">
+        <p>
+          Ainda não publicamos nenhuma obra. A primeira será a <Op numero={1} />.
+        </p>
+        <a class="botao" href={url('/contato/')}>Encomendar uma obra</a>
+      </div>
+    ) : (
+      <>
+        {soExemplos && (
+          <p class="aviso-exemplo a-definir">[Exemplos de formato. As obras reais entram aqui.]</p>
+        )}
+        <ol class="catalogo" reversed>
+          {obras.map((obra) => (
+            <li class:list={['obra', { 'obra--exemplo': obra.exemplo }]}>
+              <p class="obra-numero">
+                <Op numero={obra.numero} />
+              </p>
+              <div class="obra-corpo">
+                <h2 class:list={['obra-titulo', { 'a-definir': aDefinir(obra.titulo) }]}>{obra.titulo}</h2>
+                <p class:list={['obra-resumo', { 'a-definir': aDefinir(obra.resumo) }]}>{obra.resumo}</p>
+              </div>
+              <dl class="obra-ficha">
+                <dt>Selo</dt>
+                <dd class:list={{ 'a-definir': aDefinir(obra.selo) }}>{nomeDoSelo(obra.selo)}</dd>
+                <dt>Ano</dt>
+                <dd class:list={{ 'a-definir': aDefinir(obra.ano) }}>{obra.ano}</dd>
+              </dl>
+            </li>
+          ))}
+        </ol>
+      </>
+    )
+  }
+</Base>

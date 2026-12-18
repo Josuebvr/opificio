@@ -1,0 +1,16 @@
+---
+/**
+ * Número de obra em linha: "Op. 0007", na fonte Op.0005.
+ * Para o monograma empilhado (Op. sobre filete sobre número), use <Monograma />.
+ */
+import { numeroDeObra } from '../config';
+
+interface Props {
+  numero: number;
+  /** Número em cobre. Use em no máximo um ponto por tela. */
+  cobre?: boolean;
+}
+const { numero, cobre = false } = Astro.props;
+---
+
+<span class="op">Op. <span class:list={['op-n', { 'op-n--cobre': cobre }]}>{numeroDeObra(numero)}</span></span>

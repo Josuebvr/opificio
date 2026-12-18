@@ -1,0 +1,82 @@
+/**
+ * Tudo o que ainda está em aberto no BRIEF (marca/BRIEF.md) fica aqui, num lugar só.
+ * Campo vazio = o site mostra um marcador "[a definir]" em vez de inventar o dado.
+ */
+import brand from '../marca/brand.json';
+
+/** Nome visível, sempre com acento. */
+export const NOME = brand.name;
+
+/**
+ * Lema. Para trocar, mude `slogan.principal` em marca/brand.json
+ * (a alternativa registrada lá é "Do ofício à obra").
+ */
+export const LEMA = brand.slogan.principal;
+
+/** Origem de cada lema candidato; aparece na página Estúdio quando existe. */
+const ORIGENS_DO_LEMA: Record<string, { autor: string; verso: string; obra: string; trecho: string }> = {
+  'Engenho e arte': {
+    autor: 'Camões',
+    verso: 'Se a tanto me ajudar o engenho e arte',
+    obra: 'Os Lusíadas',
+    trecho: 'canto I, estrofe 2',
+  },
+};
+export const ORIGEM_DO_LEMA = ORIGENS_DO_LEMA[LEMA];
+
+/** Contato. Deixe vazio enquanto não houver; o site mostra o marcador. */
+export const CONTATO = {
+  email: '',
+  /** Endereço que recebe o POST do formulário (Formspree, Netlify Forms, um backend próprio...). */
+  formulario: '',
+};
+
+/**
+ * Selos (linhas de trabalho). Propostos, não finais.
+ * Em aberto: latim puro ou latim + descritivo. Para testar só o latim, mude para `false`.
+ */
+export const MOSTRAR_DESCRITIVO_DOS_SELOS = true;
+
+export type Selo = {
+  id: string;
+  nome: string;
+  descritivo: string;
+  /** Frase da "porta" na página inicial (só para os selos em destaque). */
+  frase?: string;
+  /** Texto do link que leva ao formulário com este assunto já escolhido. */
+  chamada?: string;
+};
+
+export const SELOS_EM_DESTAQUE: Selo[] = [
+  {
+    id: 'codex',
+    nome: 'Codex',
+    descritivo: 'software sob medida',
+    frase: 'Programas feitos para o problema que você tem, e não para um parecido.',
+    chamada: 'Falar sobre um software',
+  },
+  {
+    id: 'forma',
+    nome: 'Forma',
+    descritivo: 'impressão 3D',
+    frase: 'Peças impressas em 3D, do protótipo à peça de reposição que ninguém vende mais.',
+    chamada: 'Falar sobre uma peça',
+  },
+  {
+    id: 'machina',
+    nome: 'Machina',
+    descritivo: 'dispositivos eletrônicos',
+    frase: 'Aparelhos eletrônicos com programa próprio, do circuito à caixa.',
+    chamada: 'Falar sobre um aparelho',
+  },
+];
+
+export const SELOS_TAMBEM: Selo[] = [
+  { id: 'verbum', nome: 'Verbum', descritivo: 'escrita' },
+  { id: 'materia', nome: 'Materia', descritivo: 'couro e madeira' },
+  { id: 'pictura', nome: 'Pictura', descritivo: 'pintura' },
+  { id: 'signum', nome: 'Signum', descritivo: 'design e marketing' },
+];
+
+/** "Op. 0007" → "0007". */
+export const numeroDeObra = (n: number) => String(n).padStart(4, '0');

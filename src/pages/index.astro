@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import Logotipo from '../components/Logotipo.astro';
+import Monograma from '../components/Monograma.astro';
+import Op from '../components/Op.astro';
+import { LEMA, SELOS_EM_DESTAQUE, SELOS_TAMBEM, MOSTRAR_DESCRITIVO_DOS_SELOS } from '../config';
+import { proximaObra } from '../data/obras';
+import { url } from '../lib/url';
+
+const proxima = proximaObra();
+---
+
+<Base descricao="Estúdio brasileiro que faz sob medida: software, impressão 3D e dispositivos eletrônicos com programa próprio.">
+  <section class="abertura" aria-labelledby="nome">
+    <div>
+      <h1 id="nome" class="abertura-nome"><Logotipo /></h1>
+      <p class="abertura-lema">{LEMA}.</p>
+      <p class="abertura-texto">
+        Fazemos sob medida o que você precisa: software, peças impressas em 3D e aparelhos eletrônicos com
+        programa próprio.
+      </p>
+    </div>
+
+    <div class="proxima">
+      <Monograma numero={proxima} />
+      <p class="proxima-legenda">é o número da próxima obra que vamos entregar.</p>
+      <a class="botao" href={url('/contato/')}>Encomendar uma obra</a>
+    </div>
+  </section>
+
+  <section class="portas" aria-labelledby="o-que-fazemos">
+    <h2 id="o-que-fazemos">O que fazemos</h2>
+    <ul class="portas-lista">
+      {
+        SELOS_EM_DESTAQUE.map((selo) => (
+          <li class="porta">
+            <h3>{selo.nome}</h3>
+            {MOSTRAR_DESCRITIVO_DOS_SELOS && <p class="porta-descritivo">{selo.descritivo}</p>}
+            <p class="porta-frase">{selo.frase}</p>
+            <a href={url(`/contato/?assunto=${selo.id}`)}>{selo.chamada}</a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="tambem">
+      Também fazemos{' '}
+      {
+        SELOS_TAMBEM.map((selo, i) => (
+          <>
+            <strong>{selo.nome}</strong>
+            {MOSTRAR_DESCRITIVO_DOS_SELOS && ` (${selo.descritivo})`}
+            {i < SELOS_TAMBEM.length - 2 ? ', ' : i === SELOS_TAMBEM.length - 2 ? ' e ' : '.'}
+          </>
+        ))
+      }
+    </p>
+  </section>
+
+  <section class="secao-margem numeracao" aria-labelledby="numero-de-obra">
+    <h2 id="numero-de-obra">Cada obra tem um número</h2>
+    <div class="texto">
+      <p>
+        Todo trabalho que entregamos recebe um número de obra, em ordem, como um compositor numera suas peças:{' '}
+        <Op numero={1} />, <Op numero={2} />, <Op numero={3} /> e assim por diante.
+      </p>
+      <p><a href={url('/obras/')}>Ver as obras</a></p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,46 @@
+# Opifício
+
+Site do Opifício, feito com [Astro](https://astro.build) e publicado no GitHub Pages:
+**https://josuebvr.github.io/opificio/**
+
+Versão provisória: textos, obras, e-mail e envio do formulário ainda estão em aberto
+(ver `marca/BRIEF.md`). O que falta aparece no site entre colchetes e sublinhado tracejado.
+
+## Rodar no computador
+
+```powershell
+pnpm install
+pnpm dev        # http://localhost:4321/opificio/
+```
+
+`pnpm build` gera o site em `dist/`; `pnpm preview` serve esse resultado.
+
+## Onde mudar o quê
+
+| O quê | Onde |
+| --- | --- |
+| Lema (slogan) | `marca/brand.json` → `slogan.principal` |
+| E-mail e endereço do formulário | `src/config.ts` → `CONTATO` |
+| Selos (Codex, Forma, Machina...) e se mostram o descritivo | `src/config.ts` |
+| Obras do portfólio | `src/data/obras.ts` (os três itens atuais são exemplos) |
+| Cores e fontes | `marca/css/tokens.css` (tons extras do tema escuro em `src/styles/global.css`) |
+| Páginas | `src/pages/` |
+
+O número da "próxima obra" na página inicial é calculado sozinho: maior número publicado + 1
+(os exemplos não contam).
+
+## Marca
+
+`marca/` guarda o kit de identidade: BRIEF, logotipos SVG, a fonte Op.0005 e as pranchas.
+No site, o logotipo e os números de obra são texto vivo na Op.0005; o espaçamento de cada letra
+foi medido nos SVGs do kit (`src/components/Logotipo.astro` e `Monograma.astro`).
+
+Os algarismos da Op.0005 derivam do IBM Plex Mono (SIL OFL 1.1). A licença acompanha a fonte
+em `marca/fonts/` e no site publicado (`public/_astro/OFL-IBMPlexMono.txt` vai para a mesma
+pasta dos arquivos de fonte).
+
+## Publicação
+
+Cada push na `main` dispara `.github/workflows/pages.yml`, que gera o site e publica no Pages.
+Com domínio próprio, troque `site` e `base` em `astro.config.mjs` e configure o domínio em
+Settings → Pages.

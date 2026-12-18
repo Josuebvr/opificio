@@ -1,0 +1,667 @@
+/*
+ * Estilos do site. Cores, fontes e tema base vêm de marca/css/tokens.css.
+ * Regras do BRIEF: papel e tinta, muito branco, filetes finos, cobre em no máximo um ponto por tela.
+ * Op.0005 só no logotipo e nos números de obra.
+ */
+
+/* Tons auxiliares por tema (o kit só define os do claro). */
+:root,
+[data-theme='light'] {
+  --fg-soft: var(--ink-soft);
+  --line: var(--rule);
+  --field: #fbf9f4;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: var(--ink);
+    --fg: var(--paper);
+    --accent: var(--copper-on-dark);
+    --fg-soft: #ada59a;
+    --line: #3b3530;
+    --field: #1d1916;
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --fg-soft: #ada59a;
+  --line: #3b3530;
+  --field: #1d1916;
+  color-scheme: dark;
+}
+
+/* Escala tipográfica (base 18px): 14 · 16 · 18 · 21 · 24 · 30 · 36 · 48 · 60 */
+:root {
+  --t-14: 0.875rem;
+  --t-16: 1rem;
+  --t-18: 1.125rem;
+  --t-21: 1.3125rem;
+  --t-24: 1.5rem;
+  --t-30: 1.875rem;
+  --t-36: 2.25rem;
+  --t-48: 3rem;
+  --t-60: 3.75rem;
+  --espaco-secao: clamp(4rem, 9vw, 7.5rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--t-18);
+  line-height: 1.55;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+i[lang='la'] {
+  font-style: italic;
+}
+
+.moldura {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+.pular {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.5rem 1rem;
+  background: var(--fg);
+  color: var(--bg);
+  z-index: 10;
+}
+.pular:focus {
+  top: 1rem;
+}
+
+/* Marcador de conteúdo em aberto: visível, sem parecer texto final. */
+.a-definir {
+  color: var(--fg-soft);
+  text-decoration: underline dashed 1px;
+  text-underline-offset: 0.25em;
+}
+
+/* ---------- Número de obra ---------- */
+
+.op {
+  font-family: var(--font-mark);
+  font-weight: 400;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.op-n--cobre {
+  color: var(--accent);
+}
+
+/* Medidas tiradas de marca/logo/op0005-regular-monograma-positivo.svg, em em do corpo do "Op.". */
+.monograma {
+  display: inline-grid;
+  justify-items: center;
+  font-family: var(--font-mark);
+  font-weight: 400;
+  line-height: 1;
+}
+.monograma-op {
+  /* Centraliza a tinta (e não a caixa de avanço) sobre o filete, como no SVG. */
+  transform: translateX(0.109em);
+}
+.monograma-filete {
+  display: block;
+  width: 1.05em;
+  height: max(0.035em, 2px);
+  margin-top: 0.1em;
+  background: currentColor;
+}
+.monograma-n {
+  font-size: 0.4625em;
+  margin-top: 0.015em;
+  font-variant-numeric: tabular-nums;
+}
+.monograma-n--cobre {
+  color: var(--accent);
+}
+
+/* ---------- Logotipo ---------- */
+
+.logotipo {
+  font-family: var(--font-mark);
+  font-weight: 400;
+  white-space: nowrap;
+}
+.logotipo--bold {
+  font-weight: 700;
+}
+
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Cabeçalho ---------- */
+
+.cabecalho {
+  border-bottom: 1px solid var(--line);
+}
+.cabecalho-linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-block: 1.25rem;
+}
+.marca {
+  font-family: var(--font-mark);
+  font-size: var(--t-24);
+  line-height: 1;
+  text-decoration: none;
+}
+.nav {
+  display: flex;
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-16);
+}
+.nav a {
+  text-decoration: none;
+}
+.nav a:hover,
+.nav a[aria-current='page'] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+/* ---------- Rodapé ---------- */
+
+.rodape {
+  margin-top: var(--espaco-secao);
+  border-top: 1px solid var(--line);
+  font-size: var(--t-16);
+  color: var(--fg-soft);
+}
+.rodape-grade {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 1.5rem 3rem;
+  align-items: start;
+  padding-block: 2.5rem 3rem;
+}
+.rodape-assinatura {
+  display: grid;
+  gap: 0.25rem;
+}
+.rodape-marca {
+  font-family: var(--font-mark);
+  font-size: var(--t-21);
+  color: var(--fg);
+}
+.rodape-lema {
+  font-family: var(--font-display);
+  font-style: italic;
+}
+.rodape-nav {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rodape-fim {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+}
+.tema {
+  font: inherit;
+  color: var(--fg);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.tema:hover {
+  text-decoration-thickness: 2px;
+}
+
+@media (max-width: 44rem) {
+  .rodape-grade {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Peças comuns ---------- */
+
+.botao {
+  display: inline-block;
+  font: 600 var(--t-16) / 1 var(--font-body);
+  padding: 0.95rem 1.4rem;
+  border: 1px solid var(--fg);
+  border-radius: 2px;
+  background: var(--fg);
+  color: var(--bg);
+  text-decoration: none;
+  cursor: pointer;
+}
+.botao:hover {
+  background: transparent;
+  color: var(--fg);
+}
+.botao:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.botao:disabled:hover {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.cabeca-pagina {
+  padding-block: clamp(3rem, 8vw, 6rem) clamp(2rem, 5vw, 3.5rem);
+  display: grid;
+  gap: 1.25rem;
+  max-width: 44rem;
+}
+.cabeca-pagina h1 {
+  font-size: clamp(var(--t-36), 6vw, var(--t-60));
+}
+.lead {
+  font-size: var(--t-21);
+  line-height: 1.5;
+  max-width: 36ch;
+}
+
+/* Seção com título na margem e texto à direita (Estúdio, número de obra). */
+.secao-margem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 1.25rem clamp(2rem, 6vw, 5rem);
+  padding-block: clamp(2.5rem, 6vw, 4rem);
+  border-top: 1px solid var(--line);
+}
+.secao-margem h2 {
+  font-size: var(--t-30);
+}
+.texto {
+  display: grid;
+  gap: 1.1em;
+  max-width: 36rem;
+}
+@media (max-width: 50rem) {
+  .secao-margem {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Início ---------- */
+
+.abertura {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3rem clamp(2rem, 6vw, 6rem);
+  align-items: end;
+  padding-block: clamp(3.5rem, 11vw, 9rem) var(--espaco-secao);
+}
+.abertura-nome {
+  font-size: clamp(4.5rem, 19vw, 12rem);
+  line-height: 0.95;
+  /* Alinha a tinta do "O" (não a caixa) com a margem do texto abaixo. */
+  margin-left: -0.02em;
+}
+.abertura-lema {
+  margin-top: clamp(1rem, 2.5vw, 1.75rem);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(var(--t-30), 4vw, var(--t-48));
+  line-height: 1.1;
+}
+.abertura-texto {
+  margin-top: clamp(1.75rem, 4vw, 2.75rem);
+  font-size: var(--t-21);
+  line-height: 1.5;
+  max-width: 34ch;
+}
+
+.proxima {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  padding-left: clamp(1.5rem, 3vw, 2.5rem);
+  border-left: 1px solid var(--line);
+}
+.proxima .monograma {
+  font-size: clamp(4.5rem, 8vw, 6.5rem);
+}
+.proxima-legenda {
+  font-size: var(--t-16);
+  color: var(--fg-soft);
+  max-width: 16ch;
+}
+
+@media (max-width: 56rem) {
+  .abertura {
+    grid-template-columns: 1fr;
+  }
+  .proxima {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    padding: 2rem 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .proxima .botao {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+.portas {
+  border-top: 1px solid var(--fg);
+  padding-top: clamp(2rem, 4vw, 2.75rem);
+}
+.portas > h2 {
+  font-size: var(--t-30);
+}
+.portas-lista {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.porta {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 0.75rem;
+  padding: 0 clamp(1.25rem, 2.5vw, 2rem);
+  border-left: 1px solid var(--line);
+}
+.porta:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.porta h3 {
+  font-size: var(--t-36);
+}
+.porta-descritivo {
+  color: var(--fg-soft);
+  font-size: var(--t-16);
+}
+.porta-frase {
+  margin-top: 0.5rem;
+  max-width: 28ch;
+}
+.porta a {
+  margin-top: 1rem;
+  font-size: var(--t-16);
+  font-weight: 600;
+}
+.tambem {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  color: var(--fg-soft);
+  max-width: 60ch;
+}
+.tambem strong {
+  font-weight: 400;
+  color: var(--fg);
+}
+
+@media (max-width: 50rem) {
+  .portas-lista {
+    grid-template-columns: 1fr;
+  }
+  .porta,
+  .porta:first-child {
+    padding: 1.75rem 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .porta:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+
+.secao-margem.numeracao {
+  margin-top: var(--espaco-secao);
+}
+
+/* ---------- Obras (catálogo) ---------- */
+
+.catalogo {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+.obra {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr) 14rem;
+  gap: 0.75rem clamp(1.5rem, 4vw, 3rem);
+  padding-block: 1.75rem 2rem;
+  border-top: 1px solid var(--line);
+}
+.obra-numero {
+  font-size: var(--t-30);
+  line-height: 1.1;
+}
+.obra-corpo {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+}
+.obra-titulo {
+  font-size: var(--t-24);
+}
+.obra-resumo {
+  max-width: 52ch;
+}
+.obra-ficha {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  font-size: var(--t-16);
+  align-content: start;
+}
+.obra-ficha dt {
+  color: var(--fg-soft);
+}
+.obra-ficha dd {
+  margin: 0;
+}
+.obra--exemplo .obra-numero {
+  color: var(--fg-soft);
+}
+.aviso-exemplo {
+  margin-bottom: 1.5rem;
+  font-size: var(--t-16);
+}
+.vazio {
+  padding-block: 2rem;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+
+@media (max-width: 56rem) {
+  .obra {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Contato ---------- */
+
+.contato {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 3rem clamp(2rem, 6vw, 6rem);
+  border-top: 1px solid var(--line);
+  padding-top: clamp(2rem, 5vw, 3rem);
+}
+.formulario {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 36rem;
+}
+.campo {
+  display: grid;
+  gap: 0.4rem;
+}
+.campo label {
+  font-size: var(--t-16);
+  font-weight: 600;
+}
+.campo input,
+.campo select,
+.campo textarea {
+  font: inherit;
+  color: var(--fg);
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-bottom-color: var(--fg-soft);
+  border-radius: 2px;
+  padding: 0.7rem 0.85rem;
+  width: 100%;
+}
+.campo textarea {
+  min-height: 10rem;
+  resize: vertical;
+}
+.campo input:focus-visible,
+.campo select:focus-visible,
+.campo textarea:focus-visible {
+  outline-offset: 0;
+}
+.formulario-acoes {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+.formulario-nota {
+  font-size: var(--t-16);
+}
+.contato-lado {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+}
+.contato-lado h2 {
+  font-size: var(--t-24);
+}
+
+@media (max-width: 50rem) {
+  .contato {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 404 ---------- */
+
+.perdido {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2rem clamp(2rem, 6vw, 5rem);
+  align-items: center;
+  padding-block: clamp(4rem, 12vw, 9rem);
+}
+.perdido .monograma {
+  font-size: clamp(4.5rem, 12vw, 8rem);
+}
+.perdido-texto {
+  display: grid;
+  gap: 1rem;
+  max-width: 34rem;
+}
+.perdido-texto h1 {
+  font-size: clamp(var(--t-30), 5vw, var(--t-48));
+}
+.perdido-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 40rem) {
+  .perdido {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

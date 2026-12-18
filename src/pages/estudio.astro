@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import Op from '../components/Op.astro';
+import { NOME, LEMA, ORIGEM_DO_LEMA } from '../config';
+---
+
+<Base titulo="Estúdio" descricao="Quem somos, como trabalhamos e de onde vem o nome Opifício.">
+  <header class="cabeca-pagina">
+    <h1>Estúdio</h1>
+    <p class="lead">Um estúdio criativo brasileiro que faz sob medida.</p>
+  </header>
+
+  <section class="secao-margem" aria-labelledby="quem-somos">
+    <h2 id="quem-somos">Quem somos</h2>
+    <div class="texto">
+      <p>
+        O {NOME} faz software sob medida, peças impressas em 3D e aparelhos eletrônicos com programa próprio. Software
+        é o centro do trabalho; impressão 3D e eletrônica vêm logo ao lado.
+      </p>
+      <p>Trabalhamos para pequenas empresas e para quem procura algo que não encontra pronto.</p>
+      <p class="a-definir">[Manifesto: texto a escrever.]</p>
+    </div>
+  </section>
+
+  <section class="secao-margem" aria-labelledby="como-trabalhamos">
+    <h2 id="como-trabalhamos">Como trabalhamos</h2>
+    <div class="texto">
+      <p>
+        Cada trabalho entregue recebe um número de obra, em ordem: <Op numero={1} />, <Op numero={2} />, e assim por
+        diante, como os compositores numeram suas obras.
+      </p>
+      <p class="a-definir">[Etapas do trabalho, prazos e forma de orçamento: a definir.]</p>
+    </div>
+  </section>
+
+  <section class="secao-margem" aria-labelledby="o-nome">
+    <h2 id="o-nome">De onde vem o nome</h2>
+    <div class="texto">
+      <p>
+        {NOME} vem do latim <i lang="la">opificium</i>: oficina, obra. A palavra junta <i lang="la">opus</i>, obra,
+        e <i lang="la">facere</i>, fazer. É o lugar onde as coisas são feitas.
+      </p>
+      {
+        ORIGEM_DO_LEMA && (
+          <p>
+            O lema, <em>{LEMA.toLowerCase()}</em>, vem de {ORIGEM_DO_LEMA.autor}: “{ORIGEM_DO_LEMA.verso}”
+            {' '}(<cite>{ORIGEM_DO_LEMA.obra}</cite>, {ORIGEM_DO_LEMA.trecho}).
+          </p>
+        )
+      }
+    </div>
+  </section>
+</Base>
