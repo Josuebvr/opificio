@@ -1,36 +1,30 @@
 ---
 import Base from '../layouts/Base.astro';
-import Op from '../components/Op.astro';
 import { NOME, LEMA, ORIGEM_DO_LEMA } from '../config';
-import { proximaObra } from '../data/obras';
 
-const proxima = proximaObra();
 ---
 
-<Base titulo="Estúdio" descricao="Uma oficina brasileira de uma obra por vez: quem somos, como trabalhamos e de onde vem o nome Opifício.">
+<Base titulo="Estúdio" descricao="Quem somos, como trabalhamos e de onde vem o nome Opifício.">
   <header class="cabeca-pagina">
     <h1>Estúdio</h1>
-    <p class="lead">Uma oficina brasileira de uma obra por vez.</p>
+    <p class="lead">Estúdio brasileiro de projetos sob medida.</p>
   </header>
 
   <section class="secao-margem" aria-labelledby="quem-somos">
     <h2 id="quem-somos">Quem somos</h2>
     <div class="texto">
       <p>
-        Somos uma oficina no sentido antigo da palavra: um lugar onde as coisas são feitas inteiras, do começo ao
-        fim. Só que, no lugar de bigorna e formão, quase sempre estão o código, a impressora 3D e o ferro de solda.
+        O {NOME} desenvolve software sob medida, peças impressas em 3D e dispositivos eletrônicos com software
+        próprio. Também fazemos textos, identidade visual e peças gráficas.
       </p>
       <p>
-        Fazemos uma obra por vez. Nada sai em série: cada encomenda é pensada para quem pediu, recebe um número e
-        entra no catálogo. Software é o centro do trabalho; impressão 3D e eletrônica vêm logo ao lado; o resto vem
-        quando a obra pede.
+        Trabalhamos uma obra por vez: cada projeto é feito para quem o encomendou e recebe um número de obra, em
+        ordem de entrega.
       </p>
+      <p>Se dá para fazer, fazemos. Quando não dá, dizemos com clareza.</p>
       <p>
-        A regra da casa é curta: se dá para fazer, fazemos. Se não dá, dizemos, o que também é um serviço.
-      </p>
-      <p>
-        Atendemos pequenas empresas e pessoas, no Brasil todo. Software viaja pela rede; peças e aparelhos, pelo
-        correio. <i lang="la">Nihil obstat.</i>
+        Atendemos pequenas empresas e pessoas físicas em todo o Brasil. Software é entregue a distância; peças e
+        dispositivos são enviados pelo correio.
       </p>
     </div>
   </section>
@@ -38,16 +32,12 @@ const proxima = proximaObra();
   <section class="secao-margem" aria-labelledby="como-trabalhamos">
     <h2 id="como-trabalhamos">Como trabalhamos</h2>
     <div class="texto">
-      <p>
-        <i lang="la">Festina lente</i>, dizia o imperador Augusto: apressa-te devagar. Mostramos cedo, ajustamos
-        rápido e só entregamos quando está certo.
-      </p>
       <ol class="etapas">
-        <li><strong>Conversa.</strong> Você conta o que quer, ou o problema que tem. Conversar e receber um orçamento não custa nada.</li>
-        <li><strong>Proposta.</strong> Mandamos o que vamos fazer, em quanto tempo e por quanto.</li>
-        <li><strong>Protótipo.</strong> Uma primeira versão para você testar, mexer e apontar o que mudar.</li>
-        <li><strong>Obra.</strong> A versão final, entregue com o seu número de obra: <Op numero={proxima} />, <Op numero={proxima + 1} />, e assim por diante.</li>
-        <li><strong>Depois.</strong> Continuamos por perto para ajustes e suporte. Obra entregue não é obra abandonada.</li>
+        <li><strong>Conversa.</strong> Você descreve o que precisa ou o problema a resolver. O orçamento é sem custo.</li>
+        <li><strong>Proposta.</strong> Enviamos escopo, prazo e valor.</li>
+        <li><strong>Protótipo.</strong> Uma primeira versão para você testar e pedir ajustes.</li>
+        <li><strong>Entrega.</strong> A versão final, registrada com o seu número de obra.</li>
+        <li><strong>Suporte.</strong> Seguimos disponíveis para ajustes depois da entrega.</li>
       </ol>
     </div>
   </section>
@@ -56,20 +46,15 @@ const proxima = proximaObra();
     <h2 id="o-nome">De onde vem o nome</h2>
     <div class="texto">
       <p>
-        {NOME} vem do latim <i lang="la">opificium</i>: oficina, obra. A palavra junta <i lang="la">opus</i>, obra,
-        e <i lang="la">facere</i>, fazer. Quem trabalhava num <i lang="la">opificium</i> era o{' '}
-        <i lang="la">opifex</i>, o artífice: alguém que fazia as coisas com as próprias mãos.
-      </p>
-      <p>
-        Do mesmo <i lang="la">opus</i> vem o <i lang="la">Op.</i> dos nossos números de obra, emprestado dos
-        compositores, que assim numeram suas peças desde o século XVII.
+        {NOME} vem do latim <i lang="la">opificium</i>, oficina, que junta <i lang="la">opus</i> (obra) e{' '}
+        <i lang="la">facere</i> (fazer). O “Op.” dos números de obra é a abreviação de <i lang="la">opus</i>, como
+        na numeração das obras de compositores.
       </p>
       {
         ORIGEM_DO_LEMA && (
           <p>
             O lema, <em>{LEMA.toLowerCase()}</em>, vem de {ORIGEM_DO_LEMA.autor}: “{ORIGEM_DO_LEMA.verso}”
-            {' '}(<cite>{ORIGEM_DO_LEMA.obra}</cite>, {ORIGEM_DO_LEMA.trecho}). Ele pedia engenho e arte para
-            cantar; nós pedimos para fazer.
+            {' '}(<cite>{ORIGEM_DO_LEMA.obra}</cite>, {ORIGEM_DO_LEMA.trecho}).
           </p>
         )
       }

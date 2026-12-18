@@ -326,6 +326,35 @@ i[lang='la'] {
   background: transparent;
   color: var(--accent-texto);
 }
+.botao--contorno {
+  background: transparent;
+  color: var(--accent-texto);
+}
+.botao--contorno:hover {
+  background: var(--accent-fundo);
+  color: var(--sobre-accent);
+}
+.botao--inativo,
+.botao--inativo:hover {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.botao--inativo:not(.botao--contorno):hover {
+  background: var(--accent-fundo);
+  color: var(--sobre-accent);
+}
+.botao--contorno.botao--inativo:hover {
+  background: transparent;
+  color: var(--accent-texto);
+}
+.contato-rapido {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+}
+.contato-rapido-nota {
+  font-size: var(--t-16);
+}
 .botao:disabled {
   cursor: not-allowed;
   opacity: 0.45;
@@ -454,7 +483,7 @@ i[lang='la'] {
 .portas > h2 {
   font-size: var(--t-30);
 }
-/* Sete selos: os três principais numa linha, os outros quatro na seguinte, todos no mesmo formato. */
+/* Selos: todos os blocos com a mesma largura, três por linha. */
 .portas-lista {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -462,10 +491,6 @@ i[lang='la'] {
   margin: clamp(2rem, 4vw, 3rem) 0 0;
   padding: 0;
   list-style: none;
-}
-.portas-lista--quatro {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-top: clamp(2.5rem, 5vw, 3.5rem);
 }
 .porta {
   display: grid;
@@ -476,9 +501,6 @@ i[lang='la'] {
 }
 .porta h3 {
   font-size: var(--t-36);
-}
-.portas-lista--quatro .porta h3 {
-  font-size: var(--t-30);
 }
 .porta-descritivo {
   color: var(--fg-soft);
@@ -495,18 +517,17 @@ i[lang='la'] {
 }
 
 @media (max-width: 64rem) {
-  .portas-lista--quatro {
+  .portas-lista {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (max-width: 50rem) {
-  .portas-lista,
-  .portas-lista--quatro {
+@media (max-width: 44rem) {
+  .portas-lista {
     grid-template-columns: 1fr;
   }
 }
 
-.secao-margem.numeracao {
+.secao-margem.fale {
   margin-top: var(--espaco-secao);
 }
 
@@ -633,7 +654,7 @@ i[lang='la'] {
 }
 .contato-lado {
   display: grid;
-  gap: 0.5rem;
+  gap: 1rem;
   align-content: start;
 }
 .contato-lado h2 {

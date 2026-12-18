@@ -20,9 +20,9 @@ pnpm dev        # http://localhost:4321/opificio/
 | O quê | Onde |
 | --- | --- |
 | Lema (slogan) | `marca/brand.json` → `slogan.principal` |
-| E-mail e endereço do formulário | `src/config.ts` → `CONTATO` |
+| E-mail, WhatsApp e endereço do formulário | `src/config.ts` → `CONTATO` |
 | Selos (Codex, Forma, Machina...) e se mostram o descritivo | `src/config.ts` |
-| Obras do portfólio | `src/data/obras.ts` (por enquanto só a Op. 0006, este site; 0001 a 0005 a cadastrar) |
+| Obras do portfólio | `src/data/obras.ts` (por enquanto só a Op. 0006, o site; 0001 a 0005 a cadastrar) |
 | Cores e fontes | `marca/css/tokens.css` (tons extras do tema escuro em `src/styles/global.css`) |
 | Páginas | `src/pages/` |
 

@@ -2,29 +2,28 @@
 import Base from '../layouts/Base.astro';
 import Logotipo from '../components/Logotipo.astro';
 import Monograma from '../components/Monograma.astro';
-import Op from '../components/Op.astro';
+import ContatoRapido from '../components/ContatoRapido.astro';
 import Porta from '../components/Porta.astro';
-import { LEMA, SELOS_EM_DESTAQUE, SELOS_TAMBEM } from '../config';
+import { LEMA, SELOS } from '../config';
 import { proximaObra } from '../data/obras';
 import { url } from '../lib/url';
 
 const proxima = proximaObra();
 ---
 
-<Base descricao="Oficina brasileira que faz uma obra por vez, sob medida: software, impressão 3D, aparelhos eletrônicos e o que mais a obra pedir. Se dá para fazer, fazemos.">
+<Base descricao="Software, impressão 3D e eletrônica sob medida. Estúdio brasileiro com atendimento em todo o Brasil.">
   <section class="abertura" aria-labelledby="nome">
     <div>
       <h1 id="nome" class="abertura-nome"><Logotipo /></h1>
       <p class="abertura-lema">{LEMA}.</p>
       <p class="abertura-texto">
-        Uma oficina que faz uma obra por vez, sob medida: software, peças impressas em 3D, aparelhos
-        eletrônicos e o que mais a obra pedir. Se dá para fazer, fazemos.
+        Software, impressão 3D e eletrônica sob medida.
       </p>
     </div>
 
     <div class="proxima">
       <Monograma numero={proxima} />
-      <p class="proxima-legenda">é o número da próxima obra. Pode ser a sua.</p>
+      <p class="proxima-legenda">é o número da próxima obra.</p>
       <a class="botao" href={url('/contato/')}>Encomendar uma obra</a>
     </div>
   </section>
@@ -32,24 +31,15 @@ const proxima = proximaObra();
   <section class="portas" aria-labelledby="o-que-fazemos">
     <h2 id="o-que-fazemos">O que fazemos</h2>
     <ul class="portas-lista">
-      {SELOS_EM_DESTAQUE.map((selo) => <Porta selo={selo} />)}
-    </ul>
-    <ul class="portas-lista portas-lista--quatro">
-      {SELOS_TAMBEM.map((selo) => <Porta selo={selo} />)}
+      {SELOS.map((selo) => <Porta selo={selo} />)}
     </ul>
   </section>
 
-  <section class="secao-margem numeracao" aria-labelledby="numero-de-obra">
-    <h2 id="numero-de-obra">Cada obra tem um número</h2>
+  <section class="secao-margem fale" aria-labelledby="fale-conosco">
+    <h2 id="fale-conosco">Fale com a gente</h2>
     <div class="texto">
-      <p>
-        Como os compositores, numeramos o que entregamos, em ordem: <Op numero={1} />, <Op numero={2} />,{' '}
-        <Op numero={3} /> e assim por diante. <i lang="la">Op.</i> é abreviação de <i lang="la">opus</i>, obra.
-      </p>
-      <p>
-        O número acompanha a obra para sempre. Este site, por exemplo, é a <Op numero={6} />. O seu vem a seguir.
-      </p>
-      <p><a href={url('/obras/')}>Ver as obras</a></p>
+      <p>Conte o que você precisa. O orçamento é sem custo e atendemos todo o Brasil.</p>
+      <ContatoRapido />
     </div>
   </section>
 </Base>

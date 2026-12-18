@@ -1,0 +1,31 @@
+---
+/**
+ * Contato de um clique: WhatsApp e e-mail. Os dados vêm de CONTATO em src/config.ts;
+ * enquanto um deles estiver vazio, o botão aparece desativado com o marcador "[a definir]".
+ */
+import { CONTATO } from '../config';
+
+const whatsapp = CONTATO.whatsapp
+  ? `https://wa.me/${CONTATO.whatsapp}?text=${encodeURIComponent(CONTATO.mensagemWhatsapp)}`
+  : '';
+const email = CONTATO.email ? `mailto:${CONTATO.email}` : '';
+const faltando = [!whatsapp && 'número do WhatsApp', !email && 'e-mail'].filter(Boolean);
+---
+
+<div class="contato-rapido">
+  {
+    whatsapp ? (
+      <a class="botao" href={whatsapp} target="_blank" rel="noopener">Conversar no WhatsApp</a>
+    ) : (
+      <span class="botao botao--inativo" aria-disabled="true">Conversar no WhatsApp</span>
+    )
+  }
+  {
+    email ? (
+      <a class="botao botao--contorno" href={email}>Enviar e-mail</a>
+    ) : (
+      <span class="botao botao--contorno botao--inativo" aria-disabled="true">Enviar e-mail</span>
+    )
+  }
+</div>
+{faltando.length > 0 && <p class="contato-rapido-nota a-definir">[{faltando.join(' e ')} a definir.]</p>}

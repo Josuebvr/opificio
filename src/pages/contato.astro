@@ -1,15 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
+import ContatoRapido from '../components/ContatoRapido.astro';
 import { CONTATO, SELOS } from '../config';
 
 const envioAtivo = CONTATO.formulario !== '';
 ---
 
-<Base titulo="Contato" descricao="Conte o que você quer fazer. Conversar e receber um orçamento não custa nada.">
+<Base titulo="Contato" descricao="Fale com o Opifício. O orçamento é sem custo e atendemos todo o Brasil.">
   <header class="cabeca-pagina">
     <h1>Contato</h1>
-    <p class="lead">Conte o que você quer fazer. Se ainda não sabe bem, conte o problema: descobrir a obra também faz parte do ofício.</p>
-    <p>Conversar e receber um orçamento não custa nada. Respondemos do Brasil para o Brasil todo.</p>
+    <p class="lead">Conte o que você precisa. Se ainda não estiver tudo definido, descreva o problema e ajudamos a chegar na solução.</p>
+    <p>O orçamento é sem custo e atendemos todo o Brasil.</p>
   </header>
 
   <div class="contato">
@@ -39,17 +40,10 @@ const envioAtivo = CONTATO.formulario !== '';
       </div>
     </form>
 
-    <aside class="contato-lado" aria-labelledby="por-email">
-      <h2 id="por-email">Por e-mail</h2>
-      {
-        CONTATO.email ? (
-          <p>
-            <a href={`mailto:${CONTATO.email}`}>{CONTATO.email}</a>
-          </p>
-        ) : (
-          <p class="a-definir">[E-mail a definir.]</p>
-        )
-      }
+    <aside class="contato-lado" aria-labelledby="direto">
+      <h2 id="direto">Fale direto</h2>
+      <p>Prefere não preencher o formulário? Fale com a gente em um clique.</p>
+      <ContatoRapido />
     </aside>
   </div>
 </Base>
