@@ -11,6 +11,7 @@
   --font-body:"IBM Plex Sans",system-ui,sans-serif;
   --font-mono:"IBM Plex Mono",ui-monospace,monospace;
 }
-[data-theme="dark"]{ --bg:var(--ink); --fg:var(--paper); --accent:var(--copper-on-dark); }
+/* O claro vem antes: as duas regras têm a mesma especificidade, então a última vence. */
 :root,[data-theme="light"]{ --bg:var(--paper); --fg:var(--ink); --accent:var(--copper); }
+[data-theme="dark"]{ --bg:var(--ink); --fg:var(--paper); --accent:var(--copper-on-dark); }
 /* Cobre sobre papel tem contraste 4,32:1: use só em texto grande (>=24px) ou detalhes, nunca em texto corrido. */
