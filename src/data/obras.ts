@@ -5,7 +5,7 @@ import { SELOS, numeroDeObra } from '../config';
  * Catálogo de obras. Cada trabalho entregue recebe o próximo número, em ordem.
  *
  * Uma entrada com `exemplo: true` aparece marcada como provisória e não conta para o número
- * da próxima obra. A obra 0005 ainda não foi cadastrada.
+ * da próxima obra.
  */
 export type Obra = {
   numero: number;
@@ -59,6 +59,15 @@ export const OBRAS: Obra[] = [
     autor: 'Josué Rios',
     resumo: 'Este aplicativo para Android monta planos de lubrificação industrial a partir da fala. O técnico descreve em voz alta cada máquina, e o programa transcreve a descrição no próprio celular, sem internet, e a organiza em um plano que pode ser editado no computador e segue para o sistema de manutenção da empresa.',
     pagina: '/obras/0004/',
+  },
+  {
+    numero: 5,
+    titulo: 'Adegator',
+    selos: ['codex'],
+    ano: '2026',
+    autor: 'Josué Rios',
+    resumo: 'Este aplicativo para Android organiza uma adega de vinhos e ajuda a escolher a garrafa de cada ocasião. O rótulo fotografado é lido no próprio celular e conferido em uma base pública de vinhos guardada no aplicativo, e a escolha pode ficar a cargo do acaso ou de um breve questionário sobre a refeição, o tempo e o gosto do momento.',
+    pagina: '/obras/0005/',
   },
   {
     numero: 6,

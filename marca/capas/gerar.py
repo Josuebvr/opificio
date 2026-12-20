@@ -30,6 +30,7 @@ OBRAS = {
     '0002': 'O Robô de Sumô',
     '0003': 'Companheiro de Bolso',
     '0004': 'Lubrisound',
+    '0005': 'Adegator',
     '0006': 'A fonte do Opifício',
     '0007': 'O site do Opifício',
 }
@@ -40,7 +41,7 @@ def dados(conteudo: bytes, tipo: str) -> str:
 
 
 def arquivo(caminho: str) -> str:
-    tipos = {'.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2'}
+    tipos = {'.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2'}
     p = RAIZ / caminho
     return dados(p.read_bytes(), tipos[p.suffix])
 
@@ -83,6 +84,11 @@ def capa(nav, n: str) -> bytes:
             f'<img class="abs" src="{arquivo(f"src/obras/0004/{nome}.webp")}" '
             f'style="width:330px;left:{x}px;top:{y}px;border-radius:26px">')
         return fotografar(nav, '<body style="background:#DCE3EA">' + tela('inicial', 70, 150) + tela('plano', 435, 60) + tela('falado', 800, 150))
+    if n == '0005':
+        tela = lambda nome, x, y: (
+            f'<img class="abs" src="{arquivo(f"src/obras/0005/{nome}.png")}" '
+            f'style="width:330px;left:{x}px;top:{y}px;border-radius:26px">')
+        return fotografar(nav, '<body style="background:#3A1620">' + tela('inicial', 70, 150) + tela('recomendacao', 435, 60) + tela('sorteio', 800, 150))
     if n == '0006':
         return fotografar(nav, f'''<body style="background:{TINTA};color:{PAPEL}">
           <div class="abs" style="left:66px;top:34px;font-size:520px;line-height:1">Ag</div>

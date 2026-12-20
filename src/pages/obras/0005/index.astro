@@ -1,0 +1,111 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Op from '../../../components/Op.astro';
+import Convite from '../../../components/Convite.astro';
+import Foto from '../../../components/Foto.astro';
+import { url } from '../../../lib/url';
+import inicial from '../../../obras/0005/inicial.png';
+import sorteio from '../../../obras/0005/sorteio.png';
+import pergunta from '../../../obras/0005/pergunta.png';
+import recomendacao from '../../../obras/0005/recomendacao.png';
+import ficha from '../../../obras/0005/ficha.png';
+
+const dados = [
+  ['Selo', 'Codex'],
+  ['Ano', '2026'],
+  ['Autor', 'Josué Rios'],
+  ['Plataforma', 'Android'],
+  ['Aplicativo', 'Flutter, em Dart'],
+  ['Leitura do rótulo', 'ML Kit, executado no próprio celular'],
+  ['Base de vinhos', 'X-Wines, de domínio público, guardada no aplicativo'],
+  ['Dados', 'SQLite no celular, com cópia em um repositório privado'],
+  ['Acesso', 'Projeto privado, com código e dados fechados'],
+];
+
+const ligacoes = [
+  ['Rótulo e celular', 'O texto impresso na garrafa', 'Câmera, com leitura no próprio aparelho'],
+  ['Celular e base de vinhos', 'Uva, região, corpo e harmonização', 'Consulta interna, sem internet'],
+  ['Celular e repositório', 'A adega, o histórico, a lista de compras e as fotos', 'Internet, com chave de acesso'],
+  ['Celular e celular', 'Os mesmos dados, por meio do repositório', 'Internet, em intervalos regulares'],
+  ['Repositório e celular', 'As versões novas do aplicativo', 'Internet, com chave de acesso'],
+];
+---
+
+<Base titulo="Adegator" cartao="0005" descricao="O Adegator, aplicativo que organiza uma adega de vinhos e ajuda a escolher a garrafa de cada ocasião: como funciona e como se liga aos outros sistemas.">
+  <header class="cabeca-pagina obra-cabeca">
+    <p class="obra-numero"><Op numero={5} /></p>
+    <h1 class="titulo-com-logo"><img src={url('/obras/0005/logo.webp')} alt="" width="100" height="100" />Adegator</h1>
+    <p class="lead">O Adegator é um aplicativo para Android que organiza uma adega de vinhos e ajuda a escolher a garrafa de cada ocasião. As garrafas entram pela fotografia do rótulo, lida no próprio celular, e a escolha pode ser entregue ao acaso ou a um breve questionário sobre a refeição, o tempo e o gosto do momento.</p>
+  </header>
+
+  <div class="telas" tabindex="0" role="group" aria-label="Telas do aplicativo">
+    <Foto src={inicial} alt="Tela inicial do Adegator, com a saudação, os botões Surpreenda-me e Recomende-me e a lista de garrafas" legenda="A adega e os dois caminhos da escolha." />
+    <Foto src={sorteio} alt="Tela Sugestão da casa, com um Malbec sorteado e os botões Outra sugestão e Abrir esta" legenda="A garrafa sorteada." />
+    <Foto src={recomendacao} alt="Recomendação do sommelier, com o vinho indicado, as razões da escolha e outras opções" legenda="A recomendação, com as suas razões." />
+  </div>
+
+  <section class="secao-margem obra-primeira-secao">
+    <h2>Ficha técnica</h2>
+    <dl class="ficha">
+      {dados.map(([nome, valor]) => (
+        <div>
+          <dt>{nome}</dt>
+          <dd>{valor}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="secao-margem">
+    <h2>A adega</h2>
+    <div class="obra-conteudo obra-conteudo--tela">
+      <div class="texto">
+        <p>Cada garrafa guarda a uva, a safra, a origem, o corpo, a doçura e os pratos que a acompanham, além do preço, da nota e das anotações de quem a provou. A lista pode ser filtrada pelo estilo do vinho e pesquisada pelo nome, pelo produtor ou pela região, e as garrafas que se esgotaram permanecem registradas, à espera de reposição.</p>
+        <p>Um histórico reúne as garrafas que entraram, as que foram abertas e as que deixaram a adega, e uma lista à parte guarda os vinhos provados fora de casa ou recomendados por alguém, que passam à adega no dia em que forem comprados.</p>
+      </div>
+      <Foto src={ficha} alt="Ficha de um Malbec, com estilo, uva, produtor, origem, corpo, doçura e preço" legenda="A ficha de uma garrafa." />
+    </div>
+  </section>
+
+  <section class="secao-margem">
+    <h2>O rótulo</h2>
+    <div class="texto">
+      <p>Para registrar uma garrafa, basta fotografar o rótulo. O texto é lido no próprio celular, sem internet e sem custo, e um conjunto de regras separa o nome do vinho, o produtor, a uva, a safra e o país, distinguindo-os do lote, do endereço e do importador impressos ao lado. O resultado é então procurado em uma base pública de vinhos guardada dentro do aplicativo, que completa a região, o corpo e as harmonizações. Quando o vinho não consta da base, o cadastro pode ser feito pelo nome ou inteiramente à mão.</p>
+    </div>
+  </section>
+
+  <section class="secao-margem">
+    <h2>A escolha</h2>
+    <div class="obra-conteudo obra-conteudo--tela">
+      <div class="texto">
+        <p>Surpreenda-me sorteia uma garrafa da adega, sem repetir a anterior. Recomende-me percorre seis perguntas, sobre a ocasião, a comida, o tempo, o corpo, a cor e a doçura, pondera as respostas diante do que há na adega e apresenta a garrafa indicada, acompanhada das razões da escolha e de outras boas opções.</p>
+        <p>No dia seguinte à abertura de uma garrafa, a tela inicial pede uma nota para o vinho, e essas notas passam a pesar nas recomendações seguintes. Todo o texto do aplicativo adota o tratamento formal de um sommelier, com a saudação ajustada à hora do dia.</p>
+      </div>
+      <Foto src={pergunta} alt="Segunda pergunta do questionário, O que o senhor vai comer, com opções como carne vermelha, massa, peixe e queijos" legenda="Uma das perguntas do questionário." />
+    </div>
+  </section>
+
+  <section class="secao-margem">
+    <h2>As conexões</h2>
+    <div class="obra-conteudo">
+      <div class="texto">
+        <p>A adega fica gravada no celular e, depois de cada mudança, é copiada para um repositório privado, que serve também para manter dois aparelhos com o mesmo conteúdo: o que um registra, abre ou avalia aparece no outro, e quando ambos alteram a mesma garrafa prevalece a mudança mais recente. As versões novas do aplicativo são publicadas no mesmo lugar, e o celular as encontra, baixa e instala sem precisar de cabo nem de loja.</p>
+      </div>
+      <div class="tabela-rolagem">
+        <table class="tabela">
+          <caption>O que passa por cada ligação</caption>
+          <thead><tr><th scope="col">Ligação</th><th scope="col">O que leva</th><th scope="col">Por onde</th></tr></thead>
+          <tbody>
+            {ligacoes.map(([nome, leva, meio]) => <tr><td>{nome}</td><td>{leva}</td><td>{meio}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <Convite mensagem="Olá! Conheci o Adegator no site do Opifício e gostaria de conversar sobre um projeto.">
+    Se você cuida de uma coleção, de um estoque ou de um acervo que merecia um registro mais preciso, conte-nos como ele é mantido hoje, e nós estudaremos o aplicativo capaz de organizá-lo e prepararemos um orçamento sem custo.
+  </Convite>
+
+  <p class="obra-volta"><a href={url('/obras/')}>Voltar ao catálogo</a></p>
+</Base>

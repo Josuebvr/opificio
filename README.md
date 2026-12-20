@@ -3,8 +3,7 @@
 Site do Opifício, feito com [Astro](https://astro.build) e publicado no GitHub Pages:
 **https://josuebvr.github.io/opificio/**
 
-Versão provisória: a obra 0005 ainda está em aberto
-(ver `marca/BRIEF.md`). O que falta aparece no site entre colchetes e sublinhado tracejado.
+O que ainda falta aparece no site entre colchetes e sublinhado tracejado (ver `marca/BRIEF.md`).
 
 ## Rodar no computador
 
@@ -23,11 +22,11 @@ pnpm dev        # http://localhost:4321/opificio/
 | WhatsApp (o contato do site é só por ele) | `src/config.ts` → `CONTATO` |
 | Equipe (página Estúdio) | `src/config.ts` → `EQUIPE` |
 | Selos (Codex, Forma, Machina...) e se mostram o descritivo | `src/config.ts` |
-| Obras do portfólio | `src/data/obras.ts` (0005 a cadastrar) |
+| Obras do portfólio | `src/data/obras.ts` |
 | Carrossel da página inicial | `src/components/Carrossel.astro`; mostra toda obra que tem capa |
 | Capas das obras, cartões de compartilhamento e ícone do celular | `marca/capas/gerar.py` |
 | Cores e fontes | `marca/css/tokens.css` (tons extras do tema escuro em `src/styles/global.css`) |
-| Páginas | `src/pages/` (as Op. 0002, 0003, 0004 e 0006 têm página própria em `obras/`) |
+| Páginas | `src/pages/` (as Op. 0002, 0003, 0004, 0005 e 0006 têm página própria em `obras/`) |
 | Robô em 3D | `src/components/Giro360.astro` e `src/lib/modelo3d.ts`; modelo e arquivos em `public/obras/0002/` |
 
 O número da "próxima obra" na página inicial é calculado sozinho: maior número publicado + 1
