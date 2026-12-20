@@ -1,8 +1,7 @@
 ---
 /**
- * Monograma da marca: "Op." sobre um filete sobre o número, como em
- * marca/logo/op0005-regular-monograma-*.svg. Proporções medidas no SVG (em relação ao corpo do "Op."):
- * ponto aproximado do "p" em 0,212 em; filete de 1,05 × 0,035 em; número com 46,25% do corpo.
+ * Monograma da marca: "Op." sobre um filete sobre o número, como em marca/logo/op0006-*-monograma-*.svg.
+ * Em relação ao corpo do "Op.": filete de 1,05 × 0,035 em; número com 46,25%.
  */
 import { numeroDeObra } from '../config';
 
@@ -16,9 +15,7 @@ const n = numeroDeObra(numero);
 ---
 
 <span class:list={['monograma', classe]} role="img" aria-label={`Op. ${n}`}>
-  <span class="monograma-op" aria-hidden="true"
-    ><span style="letter-spacing:-0.008em">O</span><span style="letter-spacing:-0.212em">p</span><span>.</span></span
-  >
+  <span class="monograma-op" aria-hidden="true">Op.</span>
   <span class="monograma-filete" aria-hidden="true"></span>
   <span class:list={['monograma-n', { 'monograma-n--cobre': cobre }]} aria-hidden="true">{n}</span>
 </span>

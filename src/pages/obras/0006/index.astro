@@ -1,0 +1,261 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Op from '../../../components/Op.astro';
+import { url } from '../../../lib/url';
+
+const ficha = [
+  ['Selo', 'Signum'],
+  ['Ano', '2026'],
+  ['Pesos', 'Regular e Bold'],
+  ['Caracteres', '240, com os acentos do português e das principais línguas da Europa ocidental'],
+  ['Formatos', 'TTF, para programas de texto e de desenho, e WOFF2, para sites'],
+  ['Versão', '1.000'],
+  ['Licença', 'SIL Open Font License 1.1'],
+];
+
+const conjunto = [
+  ['Maiúsculas', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'],
+  ['Minúsculas', 'abcdefghijklmnopqrstuvwxyz'],
+  ['Algarismos', '0123456789'],
+  ['Acentos do português', 'ÁÀÂÃÇÉÊÍÓÔÕÚÜáàâãçéêíóôõúü'],
+  ['Outras línguas', 'ÄÅÆÈËÌÎÏÐÑÒÖØŒÙÛÝŸÞŠŽŁäåæèëìîïðñòöøœùûýÿþßšžł'],
+  ['Pontuação', '.,:;!?¡¿…·•‘’“”„«»‹›\'"-–—()[]{}/\\|@&§¶†‡*'],
+  ['Moedas, medidas e cálculo', '$€£¥¢ªº°%‰#+−=±×÷<>≤≥≠¼½¾¹²³©®™'],
+].map(([nome, sinais]) => ({ nome, sinais: [...sinais] }));
+---
+
+<Base titulo="A fonte do Opifício" descricao="A Op. 0006, fonte oficial do Opifício: o desenho das letras, o conjunto de caracteres e o arquivo para baixar.">
+  <header class="cabeca-pagina obra-cabeca">
+    <p class="obra-numero"><Op numero={6} /></p>
+    <h1>A fonte do Opifício</h1>
+    <p class="lead">A Op. 0006 é a fonte oficial do Opifício. Foi desenhada a partir das letras do logotipo e compõe hoje o nome do estúdio, os títulos deste site e os números que identificam cada obra do catálogo.</p>
+  </header>
+
+  <prova-fonte class="prova">
+    <div class="prova-controles">
+      <fieldset>
+        <legend>Peso</legend>
+        <label><input type="radio" name="peso" value="400" checked /> Regular</label>
+        <label><input type="radio" name="peso" value="700" /> Bold</label>
+      </fieldset>
+      <label class="prova-corpo">Tamanho <input type="range" name="corpo" min="20" max="200" value="104" /></label>
+    </div>
+    <p class="prova-texto" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="Texto de prova: escreva para ver a fonte" spellcheck="false">Engenho e arte</p>
+    <p class="prova-dica">Clique no texto e escreva o que quiser.</p>
+  </prova-fonte>
+
+  <section class="secao-margem obra-primeira-secao">
+    <h2>Ficha técnica</h2>
+    <dl class="ficha">
+      {ficha.map(([nome, valor]) => (
+        <div>
+          <dt>{nome}</dt>
+          <dd>{valor}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="secao-margem">
+    <h2>O desenho</h2>
+    <div class="obra-conteudo">
+      <div class="texto">
+        <p>O ponto de partida foi a palavra Opifício, cujas letras têm serifas retas, com os cantos arredondados, e curvas que se afinam no alto e na base. Delas foram tiradas as medidas que orientam todo o alfabeto, como a espessura das hastes e a altura das serifas, e por isso qualquer palavra escrita com a fonte conserva as proporções do logotipo.</p>
+      </div>
+      <figure class="pauta">
+        <div class="pauta-palco" aria-hidden="true">
+          <span class="pauta-linha" style="--y:0.72"><i>maiúsculas</i></span>
+          <span class="pauta-linha" style="--y:0.5"><i>minúsculas</i></span>
+          <span class="pauta-linha pauta-linha--base" style="--y:0"><i>linha de base</i></span>
+          <span class="pauta-linha" style="--y:-0.22"><i>descendentes</i></span>
+          <span class="pauta-palavra">Obrigado</span>
+        </div>
+        <figcaption>As linhas marcam as alturas comuns a todas as letras. As curvas as ultrapassam um pouco, para que pareçam ter a mesma altura das formas retas.</figcaption>
+      </figure>
+      <div class="texto">
+        <p>Os algarismos ocupam todos a mesma largura, de modo que os números das obras se alinham quando aparecem em lista, e o zero traz um ponto no centro, que o distingue da letra O. Derivam do IBM Plex Mono, fonte de licença aberta, e tiveram a espessura ajustada à das letras.</p>
+      </div>
+      <p class="algarismos" aria-hidden="true">0123456789</p>
+    </div>
+  </section>
+
+  <section class="secao-margem">
+    <h2>Os caracteres</h2>
+    <div class="conjunto">
+      {conjunto.map(({ nome, sinais }) => (
+        <div>
+          <h3>{nome}</h3>
+          <ul>{sinais.map((s) => <li>{s}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="secao-margem">
+    <h2>O arquivo</h2>
+    <div class="texto">
+      <p>A fonte é distribuída sob a SIL Open Font License, que permite usá-la em trabalhos pessoais e comerciais, modificá-la e redistribuí-la, desde que a licença a acompanhe e que ela não seja vendida isoladamente.</p>
+      <p><a class="obra-link" href={url('/obras/0006/op0006.zip')} download="op0006.zip">Baixar a fonte</a></p>
+    </div>
+  </section>
+
+  <p class="obra-volta"><a href={url('/obras/')}>Voltar ao catálogo</a></p>
+</Base>
+
+<script>
+  class ProvaFonte extends HTMLElement {
+    connectedCallback() {
+      const texto = this.querySelector<HTMLElement>('.prova-texto')!;
+      const corpo = this.querySelector<HTMLInputElement>('[name=corpo]')!;
+      const aplicar = () => texto.style.setProperty('--corpo', `${Number(corpo.value) / 16}rem`);
+      corpo.addEventListener('input', aplicar);
+      this.querySelectorAll<HTMLInputElement>('[name=peso]').forEach((r) =>
+        r.addEventListener('change', () => (texto.style.fontWeight = r.value)),
+      );
+      // Em tela estreita, começa num tamanho em que a frase inteira cabe na linha.
+      if (innerWidth < 800) corpo.value = String(Math.round(innerWidth / 8.5));
+      aplicar();
+    }
+  }
+  customElements.define('prova-fonte', ProvaFonte);
+</script>
+
+<style>
+  .prova {
+    display: block;
+    border-top: 1px solid var(--line);
+    padding-block: 1.25rem;
+  }
+  .prova-controles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 2.5rem;
+    font-size: var(--t-16);
+  }
+  .prova fieldset {
+    display: flex;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .prova legend {
+    float: left;
+    line-height: 2.75rem;
+    padding: 0;
+    margin-right: 1.25rem;
+    color: var(--fg-soft);
+  }
+  .prova label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+  }
+  .prova input {
+    accent-color: var(--accent);
+  }
+  .prova-corpo {
+    color: var(--fg-soft);
+  }
+  .prova-corpo input {
+    width: 11rem;
+  }
+  .prova-texto {
+    font-family: var(--font-mark);
+    font-size: var(--corpo, 6.5rem);
+    line-height: 1.15;
+    max-width: none;
+    padding-block: 1.25rem;
+    overflow-wrap: anywhere;
+    cursor: text;
+  }
+  .prova-texto:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 0.25rem;
+  }
+  .prova-dica {
+    font-size: var(--t-16);
+    color: var(--fg-soft);
+  }
+
+  .pauta {
+    margin: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .pauta figcaption {
+    font-size: var(--t-14);
+    color: var(--fg-soft);
+  }
+  /* A linha de base fica a 1 em do topo; cada linha sobe --y em. */
+  .pauta-palco {
+    position: relative;
+    height: 1.4em;
+    font-family: var(--font-mark);
+    font-size: clamp(3.5rem, 11vw, 8.5rem);
+    line-height: 1;
+  }
+  .pauta-linha {
+    position: absolute;
+    inset-inline: 0;
+    top: calc((1 - var(--y)) * 1em);
+    border-top: 1px solid var(--line);
+  }
+  .pauta-linha--base {
+    border-color: var(--accent);
+  }
+  .pauta-linha i {
+    position: absolute;
+    right: 0;
+    bottom: 0.15rem;
+    font: 400 var(--t-14) / 1.2 var(--font-body);
+    color: var(--fg-soft);
+  }
+  .pauta-palavra {
+    position: absolute;
+    left: 0;
+    /* com line-height 1, a base fica a 0,825 em do topo da caixa: (1 + 0,95 - 0,3) / 2 */
+    top: 0.175em;
+  }
+  .algarismos {
+    font-family: var(--font-mark);
+    font-size: clamp(2.5rem, 8.4vw, 6.5rem);
+    line-height: 1;
+    color: var(--accent);
+    white-space: nowrap;
+    max-width: none;
+  }
+
+  .conjunto {
+    display: grid;
+    gap: 2rem;
+  }
+  .conjunto h3 {
+    font: 400 var(--t-16) / 1.4 var(--font-body);
+    color: var(--fg-soft);
+    margin-bottom: 0.5rem;
+  }
+  .conjunto ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(3.25rem, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-mark);
+    font-size: var(--t-30);
+    line-height: 1;
+  }
+  .conjunto li {
+    display: grid;
+    place-items: center;
+    height: 3.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+  @media (max-width: 44rem) {
+    .pauta-linha i {
+      display: none;
+    }
+  }
+</style>

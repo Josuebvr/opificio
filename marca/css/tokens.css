@@ -1,12 +1,13 @@
 /* Opifício — tokens provisórios (v0, 18/12/2026) */
-@font-face{font-family:"Op.0005";src:url("../fonts/Op0005-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
-@font-face{font-family:"Op.0005";src:url("../fonts/Op0005-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Op.0006";src:url("../fonts/Op0006-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Op.0006";src:url("../fonts/Op0006-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
 :root{
   --ink:#14110F; --paper:#F4F0E8; --copper:#B4552D; --copper-on-dark:#E08A62;
   --ink-soft:#4A433D; --rule:#D9D2C5;
-  /* Fonte própria: SÓ logotipo e números de obra (tem apenas 20 glifos: O o c p i í f . 0-9) */
-  --font-mark:"Op.0005",ui-monospace,monospace;
-  /* Texto: ver BRIEF.md (provisório) */
+  /* Fonte oficial do Opifício (marca/fonte-op0006): logotipo, números de obra e títulos */
+  --font-mark:"Op.0006",Georgia,serif;
+  --font-title:var(--font-mark);
+  /* Lema, em itálico, que a Op.0006 não tem */
   --font-display:"IBM Plex Serif",Georgia,serif;
   --font-body:"IBM Plex Sans",system-ui,sans-serif;
   --font-mono:"IBM Plex Mono",ui-monospace,monospace;

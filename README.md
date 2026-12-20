@@ -23,9 +23,9 @@ pnpm dev        # http://localhost:4321/opificio/
 | WhatsApp (o contato do site é só por ele) | `src/config.ts` → `CONTATO` |
 | Equipe (página Estúdio) | `src/config.ts` → `EQUIPE` |
 | Selos (Codex, Forma, Machina...) e se mostram o descritivo | `src/config.ts` |
-| Obras do portfólio | `src/data/obras.ts` (Op. 0001, Op. 0002 e Op. 0006; 0003 a 0005 a cadastrar) |
+| Obras do portfólio | `src/data/obras.ts` (0003 a 0005 a cadastrar) |
 | Cores e fontes | `marca/css/tokens.css` (tons extras do tema escuro em `src/styles/global.css`) |
-| Páginas | `src/pages/` (a Op. 0002 tem página própria em `obras/0002/`) |
+| Páginas | `src/pages/` (as Op. 0002 e 0006 têm página própria em `obras/`) |
 | Robô em 3D | `src/components/Giro360.astro` e `src/lib/modelo3d.ts`; modelo e arquivos em `public/obras/0002/` |
 
 O número da "próxima obra" na página inicial é calculado sozinho: maior número publicado + 1
@@ -35,15 +35,16 @@ O favicon (`public/favicon-op0006.svg`) é "Op." sobre "06", com fundo transpare
 
 ## Marca
 
-`marca/` guarda o kit de identidade: BRIEF, logotipos SVG, a fonte Op.0005 e as pranchas.
+`marca/` guarda o kit de identidade: BRIEF, logotipos SVG, a fonte Op.0006 e as pranchas do rascunho.
 Os monogramas `marca/logo/op0006-*` foram gerados a partir dos da Op.0005, trocando só o número
 pelos algarismos da própria fonte, na mesma posição e tamanho.
-No site, o logotipo e os números de obra são texto vivo na Op.0005; o espaçamento de cada letra
-foi medido nos SVGs do kit (`src/components/Logotipo.astro` e `Monograma.astro`).
 
-Os algarismos da Op.0005 derivam do IBM Plex Mono (SIL OFL 1.1). A licença acompanha a fonte
-em `marca/fonts/` e no site publicado (`public/_astro/OFL-IBMPlexMono.txt` vai para a mesma
-pasta dos arquivos de fonte).
+A **Op.0006** é a fonte oficial e está registrada como a obra Op. 0006. No site, compõe o logotipo, os
+números de obra e os títulos (`--font-mark` e `--font-title` em `marca/css/tokens.css`). Os arquivos
+prontos ficam em `marca/fonts/`; o código que os gera e as instruções, em `marca/fonte-op0006/`.
+
+Os algarismos derivam do IBM Plex Mono, e por isso a fonte segue a SIL OFL 1.1. A licença acompanha a
+fonte em `marca/fonts/OFL.txt`, no zip para baixar e na pasta dos arquivos publicados (`public/_astro/OFL.txt`).
 
 ## Publicação
 

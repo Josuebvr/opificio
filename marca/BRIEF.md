@@ -19,12 +19,12 @@ Cada trabalho entregue recebe um **número de obra** ("Op. 0001"), como um compo
 ## Identidade
 - **Cores:** tinta `#14110F`, papel `#F4F0E8` (fundo padrão, claro), cobre `#B4552D` (acento; `#E08A62` no escuro). Cobre sobre papel só em texto grande ou detalhes (contraste 4,32:1). Tinta sobre papel: 16,5:1.
 - **Modo escuro:** tinta de fundo, papel de texto, cobre claro de acento. Suportar os dois (`css/tokens.css`).
-- **Fonte própria `Op.0005`** (`fonts/`, Regular e Bold, monoespaçada serifada): tem só 20 glifos (`O o c p i í f .` e `0–9`). Use **apenas** para o logotipo em texto vivo e para números de obra. Nunca para parágrafos nem títulos gerais (faltam letras).
-- **Texto do site (provisório, não é decisão final):** IBM Plex Serif para títulos, Plex Sans para corpo, Plex Mono para detalhes técnicos; combina com os algarismos da Op.0005, que derivam do Plex Mono. Carregar do Google Fonts ou local.
+- **Fonte oficial `Op.0006`** (`fonts/`, Regular e Bold; código em `fonte-op0006/`): alfabeto completo, com os acentos do português. Use no logotipo, nos números de obra e nos títulos. Sem itálico. Substitui o rascunho Op.0005, que tinha só 20 letras.
+- **Texto do site:** títulos na Op.0006, corpo em IBM Plex Sans, detalhes técnicos em Plex Mono, lema em Plex Serif itálico.
 - **Estética:** papel e tinta, muito espaço em branco, filetes finos (`--rule`), cobre usado com economia (um ponto de cor por tela). Nada de gradientes, ilustrações genéricas de IA ou mockups de laptop flutuando.
 
 ## Logotipo (`logo/`)
-Arquivos SVG: `op0005-{regular|bold}-{logotipo|monograma}-{positivo|negativo|cobre|gravacao}.svg`.
+Arquivos SVG (contornos iguais aos da Op.0006; `op0005` no nome é o do rascunho): `op0005-{regular|bold}-{logotipo|monograma}-{positivo|negativo|cobre|gravacao}.svg`.
 - `positivo`: tinta no papel · `negativo`: papel na tinta · `cobre`: variante com número em cobre · `gravacao`: para laser/gravação, não usar no site.
 - **Atenção:** os SVGs trazem um retângulo de fundo embutido. Para usar sobre outros fundos, remova o `<rect>` de fundo ou envolva em contêiner com a mesma cor.
 - Para o cabeçalho, prefira o logotipo Regular. Bold para tamanhos pequenos (favicon, avatar).
@@ -49,8 +49,8 @@ Principal provisório: **"Engenho e arte"** (Camões, *Os Lusíadas*, I, 2). Alt
 - Seus selos: latim puro ou latim + descritivo em português.
 - Domínio (`opificio.com.br` e `opifício.com.br` estavam livres no Registro.br; ainda não registrados), e-mail, redes sociais.
 - Portfólio real, depoimentos, preços: **não inventar**; usar placeholders.
-- Fonte Op.0005 é rascunho (contornos poligonais, sem kerning). Os algarismos derivam do IBM Plex Mono sob SIL OFL 1.1; mantenha `fonts/OFL-IBMPlexMono.txt` junto da fonte e não use "Plex" no nome dela.
+- A Op.0006 está sob SIL OFL 1.1, porque os algarismos derivam do IBM Plex Mono; mantenha `fonts/OFL.txt` junto da fonte e não use "Plex" no nome dela.
 - Marca ainda não depositada no INPI; empresa passando de VRM para Opifício (CNPJ/nome fantasia a definir).
 
 ## Arquivos
-`css/tokens.css` (variáveis e @font-face) · `brand.json` · `fonts/` · `logo/` · `previews/` (pranchas PNG para consulta visual).
+`css/tokens.css` (variáveis e @font-face) · `brand.json` · `fonts/` · `logo/` · `fonte-op0006/` (código da fonte; pranchas do rascunho em `origem/`).

@@ -1,7 +1,7 @@
 /*
  * Estilos do site. Cores, fontes e tema base vêm de marca/css/tokens.css.
  * Regras do BRIEF: papel e tinta, muito branco, filetes finos, cobre em no máximo um ponto por tela.
- * Op.0005 só no logotipo e nos números de obra.
+ * Op.0006 no logotipo, nos números de obra e nos títulos.
  */
 
 /*
@@ -85,7 +85,7 @@ main {
 h1,
 h2,
 h3 {
-  font-family: var(--font-display);
+  font-family: var(--font-title);
   font-weight: 400;
   line-height: 1.15;
   margin: 0;
@@ -154,7 +154,7 @@ i[lang='la'] {
   color: var(--accent);
 }
 
-/* Medidas tiradas de marca/logo/op0005-regular-monograma-positivo.svg, em em do corpo do "Op.". */
+/* Proporções do monograma da marca, em em do corpo do "Op.". */
 .monograma {
   display: inline-grid;
   justify-items: center;
@@ -164,7 +164,7 @@ i[lang='la'] {
 }
 .monograma-op {
   /* Centraliza a tinta (e não a caixa de avanço) sobre o filete, como no SVG. */
-  transform: translateX(0.109em);
+  transform: translateX(0.015em);
 }
 .monograma-filete {
   display: block;

@@ -37,6 +37,14 @@ export const OBRAS: Obra[] = [
   },
   {
     numero: 6,
+    titulo: 'A fonte do Opifício',
+    selos: ['signum'],
+    ano: '2026',
+    resumo: 'O nome do Opifício já era escrito com letras desenhadas para ele, e foi a partir dessas letras que se desenhou o restante do alfabeto, com os acentos da língua portuguesa e os sinais de pontuação. É com esta fonte que se compõem os títulos deste site e os números que identificam cada obra do catálogo.',
+    pagina: '/obras/0006/',
+  },
+  {
+    numero: 7,
     titulo: 'O site do Opifício',
     selos: ['codex'],
     ano: '2026',

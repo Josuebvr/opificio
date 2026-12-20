@@ -1,26 +1,10 @@
 ---
-/**
- * Logotipo em texto vivo, na fonte Op.0005.
- *
- * A fonte é monoespaçada (toda letra ocupa 600 unidades); o logotipo do kit não é.
- * Os ajustes abaixo, em em, vêm de medir a posição de cada letra nos SVGs de marca/logo/
- * (op0005-{regular,bold}-logotipo-positivo.svg): espaço a somar depois de cada letra.
- */
+/** Logotipo em texto vivo. O espaço entre as letras vem do kerning da própria fonte, a Op.0006. */
 interface Props {
   peso?: 'regular' | 'bold';
   class?: string;
 }
 const { peso = 'regular', class: classe } = Astro.props;
-
-const LETRAS = ['O', 'p', 'i', 'f', 'í', 'c', 'i', 'o'];
-const AJUSTES = {
-  regular: [-0.004, -0.148, -0.293, -0.337, -0.21, -0.229, -0.204, 0],
-  bold: [-0.011, -0.125, -0.27, -0.314, -0.187, -0.218, -0.181, 0],
-};
 ---
 
-<span class:list={['logotipo', `logotipo--${peso}`, classe]}>
-  <span class="so-leitor">Opifício</span><span aria-hidden="true"
-    >{LETRAS.map((letra, i) => <span style={`letter-spacing:${AJUSTES[peso][i]}em`}>{letra}</span>)}</span
-  >
-</span>
+<span class:list={['logotipo', `logotipo--${peso}`, classe]}>Opifício</span>
