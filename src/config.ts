@@ -31,9 +31,21 @@ export const linkWhatsapp = (mensagem: string = CONTATO.mensagemWhatsapp) =>
  */
 export const EQUIPE: { nome: string; papel: string; apresentacao: string; foto: string }[] = [
   {
-    nome: '[Nome]',
-    papel: '[Função no estúdio]',
-    apresentacao: '[Apresentação: formação, o que faz no Opifício e o que gosta de construir.]',
+    nome: 'Josué Rios',
+    papel: 'Software, impressão 3D, dispositivos eletrônicos e escrita',
+    apresentacao: 'Fundador do Opifício, conclui a graduação em Ciência da Computação e cursa Engenharia Mecânica, ambas na UNIP, e é formado em Mecânica pelo SENAI. Essa formação lhe permite projetar um aparelho por inteiro, da estrutura ao programa que o faz funcionar, e por isso responde no estúdio pelo Codex, pelo Forma, pelo Machina e pelo Verbum, acompanhando cada projeto desde o estudo do problema até os últimos testes.',
+    foto: '',
+  },
+  {
+    nome: 'Nicoly Cristine',
+    papel: 'Design de interiores e impressão 3D',
+    apresentacao: 'Formada em Design de Interiores pela Unicesumar, cursa Arquitetura e Urbanismo na UNIP e traz para os projetos um olhar formado também pelo desenho, pela pintura e pela escultura. No Opifício, responde pelo Atrium, projetando os ambientes que o cliente poderá conhecer antes da obra, e divide com Josué a responsabilidade pelo Forma, em que modela as peças que serão impressas.',
+    foto: '',
+  },
+  {
+    nome: 'Joel Rios',
+    papel: 'Design gráfico',
+    apresentacao: 'Estuda Publicidade e Propaganda no UNASP e encontrou no desenho a sua maneira de dar forma às ideias. No Opifício, responde pelo Signum, criando as identidades visuais e as peças gráficas, e dedica-se a compreender a história de cada cliente até encontrar as formas, as cores e as letras que a representem com clareza.',
     foto: '',
   },
 ];

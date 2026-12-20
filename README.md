@@ -3,7 +3,7 @@
 Site do Opifício, feito com [Astro](https://astro.build) e publicado no GitHub Pages:
 **https://josuebvr.github.io/opificio/**
 
-Versão provisória: a equipe e as obras 0001 a 0005 ainda estão em aberto
+Versão provisória: as obras 0001 a 0005 ainda estão em aberto
 (ver `marca/BRIEF.md`). O que falta aparece no site entre colchetes e sublinhado tracejado.
 
 ## Rodar no computador
