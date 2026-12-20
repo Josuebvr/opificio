@@ -1,0 +1,34 @@
+---
+/** Diagrama das conexões: rede em linha fina, ligação direta entre celulares em laranja. */
+const blocos = [
+  { x: 4, y: 4, l: 150, t: 'Celular', s: 'aplicativo' },
+  { x: 266, y: 4, l: 150, t: 'Celular', s: 'aplicativo' },
+  { x: 4, y: 126, l: 412, t: 'Servidor', s: 'planos, fotos e vocabulário' },
+  { x: 4, y: 248, l: 124, t: 'Site', s: 'edição' },
+  { x: 148, y: 248, l: 124, t: 'Ficha', s: 'etiqueta QR' },
+  { x: 292, y: 248, l: 124, t: 'Sistema', s: 'manutenção' },
+];
+const duplas = ['M79 74V118', 'M341 74V118', 'M66 196V240'];
+const simples = ['M210 192V240', 'M354 192V240'];
+---
+
+<figure class="foto diagrama">
+  <svg viewBox="0 0 420 314" role="img" aria-label="Diagrama: os celulares trocam dados com o servidor e também entre si, sem internet; o servidor troca dados com o site e alimenta a ficha do equipamento e o sistema de manutenção.">
+    <defs>
+      <marker id="seta" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+        <path d="M0 0L8 4L0 8Z" fill="context-stroke" />
+      </marker>
+    </defs>
+    {blocos.map((b) => (
+      <g>
+        <rect x={b.x} y={b.y} width={b.l} height="62" />
+        <text class="t" x={b.x + b.l / 2} y={b.y + 27}>{b.t}</text>
+        <text class="s" x={b.x + b.l / 2} y={b.y + 47}>{b.s}</text>
+      </g>
+    ))}
+    {duplas.map((d) => <path class="comando" d={d} marker-start="url(#seta)" marker-end="url(#seta)" />)}
+    {simples.map((d) => <path class="comando" d={d} marker-end="url(#seta)" />)}
+    <path class="energia" d="M162 35H258" marker-start="url(#seta)" marker-end="url(#seta)" />
+  </svg>
+  <figcaption>Caminho dos dados e, em laranja, a ligação direta entre dois celulares.</figcaption>
+</figure>

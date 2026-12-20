@@ -10,7 +10,7 @@ const nomeDoSelo = (selo: string) => selos.find((s) => s.id === selo)?.nome ?? s
 const obras = [...OBRAS].sort((a, b) => b.numero - a.numero);
 const soExemplos = obras.length > 0 && obras.every((o) => o.exemplo);
 const aDefinir = (texto: string) => texto.startsWith('[');
-// Números abaixo da maior obra que ainda não têm cadastro (ex.: 0003 a 0005).
+// Números abaixo da maior obra que ainda não têm cadastro (ex.: 0003 e 0005).
 const maior = Math.max(0, ...obras.map((o) => o.numero));
 const faltam = Array.from({ length: maior }, (_, i) => i + 1).filter((n) => !obras.some((o) => o.numero === n));
 ---
@@ -67,7 +67,7 @@ const faltam = Array.from({ length: maior }, (_, i) => i + 1).filter((n) => !obr
         </ol>
         {faltam.length > 0 && (
           <p class="faltam a-definir">
-            [Obras <Op numero={faltam[0]} /> a <Op numero={faltam[faltam.length - 1]} />: a cadastrar.]
+            [{faltam.length > 1 ? 'Obras' : 'Obra'} {faltam.map((n, i) => <>{i > 0 && (i === faltam.length - 1 ? ' e ' : ', ')}<Op numero={n} /></>)}: a cadastrar.]
           </p>
         )}
       </>

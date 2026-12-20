@@ -851,6 +851,36 @@ i[lang='la'] {
 .codigo code {
   font-family: inherit;
 }
+/* Logo do produto ao lado do nome, na página da obra. */
+.titulo-com-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+}
+.titulo-com-logo img {
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
+/* Telas de celular lado a lado; em tela estreita, deslizam. */
+.telas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  max-width: 58rem;
+}
+.telas .foto img,
+.obra-conteudo--tela .foto img {
+  border-radius: 0.75rem;
+}
+.telas-nota {
+  margin-top: 1rem;
+  font-size: var(--t-14);
+  color: var(--fg-soft);
+}
+.obra-conteudo--tela {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+}
 .obra-volta {
   padding-top: 2rem;
   border-top: 1px solid var(--line);
@@ -858,8 +888,20 @@ i[lang='la'] {
 
 @media (max-width: 44rem) {
   .fotos,
-  .fotos--eletronica {
+  .fotos--eletronica,
+  .obra-conteudo--tela {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .obra-conteudo--tela .foto {
+    max-width: 18rem;
+  }
+  .telas {
+    grid-template-columns: repeat(3, 15rem);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+  }
+  .telas .foto {
+    scroll-snap-align: start;
   }
   .ficha > div {
     grid-template-columns: 1fr;

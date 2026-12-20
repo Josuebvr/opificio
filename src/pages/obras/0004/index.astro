@@ -1,0 +1,149 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Op from '../../../components/Op.astro';
+import Foto from '../../../components/Foto.astro';
+import Diagrama from '../../../obras/0004/Diagrama.astro';
+import { url } from '../../../lib/url';
+import inicial from '../../../obras/0004/inicial.webp';
+import plano from '../../../obras/0004/plano.webp';
+import falado from '../../../obras/0004/falado.webp';
+import guiado from '../../../obras/0004/guiado.webp';
+import ficha from '../../../obras/0004/ficha.webp';
+import editor from '../../../obras/0004/editor.webp';
+import site from '../../../obras/0004/site.webp';
+
+const dados = [
+  ['Selo', 'Codex'],
+  ['Ano', '2026'],
+  ['Autor', 'Josué Rios'],
+  ['Plataformas', 'Android, com um site para edição no computador'],
+  ['Aplicativo', 'Flutter, em Dart, com módulos em Kotlin'],
+  ['Voz', 'Whisper, executado no próprio celular'],
+  ['Servidor', 'PHP e MySQL'],
+  ['Site', 'HTML, CSS e JavaScript'],
+  ['Acesso', 'Projeto privado, com código e dados fechados'],
+];
+
+const ligacoes = [
+  ['Celular e servidor', 'Planos, fotos e vocabulário aprendido', 'Internet, com chave de acesso'],
+  ['Celular e celular', 'Os mesmos dados', 'Ligação direta, sem internet'],
+  ['Site e servidor', 'Planos e fotos, para consulta e edição', 'Internet, com chave de acesso'],
+  ['Servidor e sistema de manutenção', 'Serviços do plano, um por linha, com as fotos', 'Banco de dados'],
+  ['Etiqueta e ficha', 'Dados do equipamento', 'QR code, lido pela câmera do celular'],
+];
+---
+
+<Base titulo="Lubrisound" descricao="O Lubrisound, aplicativo que monta planos de lubrificação industrial por voz: como funciona, como foi construído e como se liga aos outros sistemas.">
+  <header class="cabeca-pagina obra-cabeca">
+    <p class="obra-numero"><Op numero={4} /></p>
+    <h1 class="titulo-com-logo"><img src={url('/obras/0004/logo.svg')} alt="" width="100" height="100" />Lubrisound</h1>
+    <p class="lead">O Lubrisound é um aplicativo para Android que monta planos de lubrificação industrial a partir da fala. O técnico descreve em voz alta o que encontra em cada máquina, e o programa transcreve a descrição e a organiza no plano, sem depender de internet.</p>
+  </header>
+
+  <div class="telas" tabindex="0" role="group" aria-label="Telas do aplicativo">
+    <Foto src={inicial} alt="Tela inicial do Lubrisound, com três planos de exemplo" legenda="Os planos guardados no celular." />
+    <Foto src={plano} alt="Plano de exemplo aberto, com área, setor, conjunto, equipamentos, itens e serviços" legenda="O plano, da área até o serviço." />
+    <Foto src={falado} alt="Plano depois de uma nova descrição, com o resumo do que foi acrescentado e os botões Desfazer e Corrigir" legenda="O resumo do que acabou de entrar." />
+  </div>
+  <p class="telas-nota">Os dados mostrados nas telas desta página são fictícios.</p>
+
+  <section class="secao-margem obra-primeira-secao">
+    <h2>Ficha técnica</h2>
+    <dl class="ficha">
+      {dados.map(([nome, valor]) => (
+        <div>
+          <dt>{nome}</dt>
+          <dd>{valor}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="secao-margem">
+    <h2>O problema</h2>
+    <div class="texto">
+      <p>Um plano de lubrificação registra cada ponto de uma fábrica que precisa de graxa ou de óleo, com o produto indicado, a quantidade e o intervalo entre as aplicações. Para montá-lo, o técnico percorre as máquinas uma a uma e anota dezenas de informações sobre cada equipamento, que depois precisam ser digitadas no sistema de manutenção. O Lubrisound nasceu para que esse registro fosse feito uma única vez, diante da própria máquina.</p>
+    </div>
+  </section>
+
+  <section class="secao-margem">
+    <h2>Da fala ao plano</h2>
+    <div class="texto">
+      <p>Basta dizer, por exemplo, “próximo equipamento transmissão, 4 mancais, graxa de lítio, 15 gramas a cada 7 dias”. O programa reconhece que se trata de um novo equipamento, cria o item com a sua quantidade e preenche o serviço com o lubrificante, a dose e a frequência. O que o técnico não diz é completado por uma biblioteca de itens padrão, que traz a norma do lubrificante, a ferramenta e o tempo de execução mais comuns, e o volume total é calculado em seguida.</p>
+      <p>Cada registro ocupa o seu lugar em uma hierarquia que desce da área ao setor, ao conjunto, ao equipamento, ao item e ao serviço. Quando um valor foge do habitual, como uma frequência que ninguém utiliza, o aplicativo avisa imediatamente, e o técnico pode corrigir o texto ou desfazer o último áudio antes de seguir adiante.</p>
+    </div>
+  </section>
+
+  <section class="secao-margem">
+    <h2>O reconhecimento da voz</h2>
+    <div class="obra-conteudo obra-conteudo--tela">
+      <div class="texto">
+        <p>A transcrição é feita pelo Whisper, modelo de reconhecimento de fala de código aberto, que funciona inteiramente dentro do celular. Como ele foi treinado para a linguagem comum, erra com frequência os termos de oficina, e por isso o texto passa por uma segunda etapa, que compara cada palavra com os nomes conhecidos, pela escrita e pelo som, e escreve “mancal” onde a transcrição trouxe “mancão”.</p>
+        <p>O aplicativo também aprende com o uso. Cada correção feita pelo técnico pode ser incorporada ao vocabulário, e um treino guiado propõe frases de trabalho para leitura e mede quantas delas seriam registradas corretamente no plano.</p>
+      </div>
+      <Foto src={guiado} alt="Tela do treino da voz, com uma frase para ler e o botão de gravar" legenda="O treino da voz." />
+    </div>
+  </section>
+
+  <section class="secao-margem">
+    <h2>As conexões</h2>
+    <div class="obra-conteudo">
+      <div class="texto">
+        <p>O plano é gravado primeiro no celular e segue para o servidor assim que houver rede. Se duas pessoas alteram o mesmo plano, o programa compara as duas versões com a última que tinham em comum e reúne as mudanças de ambas. Onde não há sinal, dois celulares podem ligar-se diretamente um ao outro e trabalhar no mesmo plano.</p>
+        <p>Do servidor, os serviços passam ao sistema de manutenção já utilizado pela empresa, sem que ninguém precise digitá-los de novo.</p>
+      </div>
+      <Diagrama />
+      <div class="tabela-rolagem">
+        <table class="tabela">
+          <caption>O que passa por cada ligação</caption>
+          <thead><tr><th scope="col">Ligação</th><th scope="col">O que leva</th><th scope="col">Por onde</th></tr></thead>
+          <tbody>
+            {ligacoes.map(([nome, leva, meio]) => <tr><td>{nome}</td><td>{leva}</td><td>{meio}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao-margem">
+    <h2>O site</h2>
+    <div class="obra-conteudo">
+      <div class="texto">
+        <p>No computador, o mesmo plano pode ser consultado e editado em um site de acesso restrito. O que se altera ali chega aos celulares, e o que se registra na fábrica aparece na tela de quem está no escritório.</p>
+      </div>
+      <Foto src={site} alt="Site do Lubrisound com o plano de exemplo aberto e os serviços em tabela" legenda="O plano aberto no computador." larga />
+    </div>
+  </section>
+
+  <section class="secao-margem">
+    <h2>A edição das fotos</h2>
+    <div class="obra-conteudo">
+      <div class="texto">
+        <p>As fotos são tiradas dentro do próprio plano e abertas em um editor, que divide a imagem em quadrados e mostra ao lado a lista de itens do equipamento. O técnico escolhe um item, toca nos quadrados em que ele aparece, e o programa desenha o círculo com o número correspondente e uma seta até cada ponto marcado, dispondo os círculos de modo que não encubram a peça nem se sobreponham.</p>
+        <p>O tamanho dos quadrados e das setas pode ser ajustado, e cada círculo pode ser arrastado para outro lugar. As marcações ficam guardadas separadamente, e assim a fotografia original permanece intacta e pode ser editada novamente a qualquer momento, no celular ou no computador.</p>
+      </div>
+      <Foto src={editor} alt="Editor de fotos, com a lista de três itens à esquerda e, à direita, a foto de uma esteira com os números 1, 2 e 3 e setas até os eixos das rodas" legenda="O editor, com uma fotografia do Robô de Sumô, a Op. 0002." larga />
+    </div>
+  </section>
+
+  <section class="secao-margem">
+    <h2>As etiquetas</h2>
+    <div class="obra-conteudo obra-conteudo--tela">
+      <div class="texto">
+        <p>Para cada equipamento, o aplicativo gera uma etiqueta com QR code, que é fixada na máquina. Ao apontar para ela a câmera do celular, o lubrificador abre uma ficha com os serviços, os produtos e as quantidades daquele equipamento, acompanhados das fotos numeradas.</p>
+      </div>
+      <Foto src={ficha} alt="Ficha de um ventilador de exemplo, com os serviços de engraxar mancais e motor" legenda="A ficha aberta pela etiqueta." />
+    </div>
+  </section>
+
+  <section class="secao-margem">
+    <h2>A construção</h2>
+    <div class="texto">
+      <p>A primeira versão ficou pronta em novembro de 2026, e desde então cada decisão sobre a voz foi tomada a partir de medições feitas nos celulares em que o aplicativo é usado. No início, um áudio de onze segundos levava vinte e seis para ser transcrito. O motor de voz foi então recompilado para o processador do aparelho, e o tempo caiu para dez segundos.</p>
+      <p>As medições também mostraram o que convinha retirar. Um filtro de ruído, acrescentado para o ambiente de fábrica, reduziu o acerto em vez de aumentá-lo e foi removido. Os áudios longos passaram a ser divididos nos momentos de silêncio, e com isso o reconhecimento chegou a 93% das palavras nos ensaios.</p>
+      <p>Em dezembro, os planos, as fotos e o site foram reunidos em um servidor próprio, que também distribui as novas versões do aplicativo.</p>
+    </div>
+  </section>
+
+  <p class="obra-volta"><a href={url('/obras/')}>Voltar ao catálogo</a></p>
+</Base>

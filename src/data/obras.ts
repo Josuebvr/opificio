@@ -2,7 +2,7 @@
  * Catálogo de obras. Cada trabalho entregue recebe o próximo número, em ordem.
  *
  * Uma entrada com `exemplo: true` aparece marcada como provisória e não conta para o número
- * da próxima obra. As obras 0003 a 0005 ainda não foram cadastradas.
+ * da próxima obra. As obras 0003 e 0005 ainda não foram cadastradas.
  */
 export type Obra = {
   numero: number;
@@ -38,6 +38,15 @@ export const OBRAS: Obra[] = [
     autor: 'Josué Rios',
     resumo: 'O Robô Tanque foi construído pela equipe Target para o RoboQuest 2026, a competição de sumô de robôs da Universidade Paulista, e venceu a sua primeira partida. A estrutura e as esteiras foram impressas em 3D, e um ESP32 recebe pelo Wi-Fi os comandos do celular, com os quais o operador conduz cada esteira separadamente.',
     pagina: '/obras/0002/',
+  },
+  {
+    numero: 4,
+    titulo: 'Lubrisound',
+    selos: ['codex'],
+    ano: '2026',
+    autor: 'Josué Rios',
+    resumo: 'Este aplicativo para Android monta planos de lubrificação industrial a partir da fala. O técnico descreve em voz alta cada máquina, e o programa transcreve a descrição no próprio celular, sem internet, e a organiza em um plano que pode ser editado no computador e segue para o sistema de manutenção da empresa.',
+    pagina: '/obras/0004/',
   },
   {
     numero: 6,
