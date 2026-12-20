@@ -25,7 +25,8 @@ pnpm dev        # http://localhost:4321/opificio/
 | Selos (Codex, Forma, Machina...) e se mostram o descritivo | `src/config.ts` |
 | Obras do portfólio | `src/data/obras.ts` (Op. 0001, Op. 0002 e Op. 0006; 0003 a 0005 a cadastrar) |
 | Cores e fontes | `marca/css/tokens.css` (tons extras do tema escuro em `src/styles/global.css`) |
-| Páginas | `src/pages/` |
+| Páginas | `src/pages/` (a Op. 0002 tem página própria em `obras/0002/`) |
+| Robô em 3D | `src/components/Giro360.astro` e `src/lib/modelo3d.ts`; modelo e arquivos em `public/obras/0002/` |
 
 O número da "próxima obra" na página inicial é calculado sozinho: maior número publicado + 1
 (os exemplos não contam).

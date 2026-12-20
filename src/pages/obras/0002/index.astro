@@ -3,6 +3,7 @@ import '@fontsource/ibm-plex-mono/400.css';
 import { Code } from 'astro:components';
 import Base from '../../../layouts/Base.astro';
 import Op from '../../../components/Op.astro';
+import Giro360 from '../../../components/Giro360.astro';
 import Foto from '../../../components/Foto.astro';
 import DiagramaRobo from '../../../obras/0002/Diagrama.astro';
 import { url } from '../../../lib/url';
@@ -41,10 +42,12 @@ const ligacoes = [
   <header class="cabeca-pagina obra-cabeca">
     <p class="obra-numero"><Op numero={2} /></p>
     <h1>O Robô de Sumô</h1>
-    <p class="lead">O Robô Tanque foi projetado e construído para o RoboQuest 2026, a competição de sumô de robôs da Universidade Paulista, em que dois robôs se enfrentam sobre uma arena circular até que um deles seja empurrado para fora.</p>
+    <p class="lead">O Robô Tanque foi construído para o RoboQuest 2026, a competição de sumô de robôs da Universidade Paulista, em que dois robôs se enfrentam sobre uma arena circular até que um deles seja empurrado para fora.</p>
   </header>
 
-  <Foto src={lateral} alt="Vista lateral do robô, com a esteira articulada, a roda dentada, as rodas de apoio e as molas da suspensão" legenda="Vista lateral, com a suspensão de balancins e molas." larga />
+  <Giro360 pasta={url('/obras/0002/giro')} quadros={36} modelo={url('/obras/0002/robo-tanque.glb')} sombra={url('/obras/0002/robo-tanque-sombra.webp')} largura={1200} altura={600} rotulo="Reconstrução em 3D do Robô Tanque, visto por todos os lados.">
+    Reconstrução em 3D a partir dos arquivos usados na impressão.
+  </Giro360>
 
   <section class="secao-margem obra-primeira-secao">
     <h2>Ficha técnica</h2>
@@ -70,7 +73,9 @@ const ligacoes = [
     <div class="obra-conteudo">
       <div class="texto">
         <p>Toda a estrutura foi impressa em 3D, da carcaça aos elos que formam as esteiras, em camadas de 0,12 mm, e só a carcaça levou vinte e quatro horas para ficar pronta. De cada lado, uma roda dentada move a esteira, que se mantém assentada no piso graças às rodas de apoio, montadas sobre balancins com molas de aço, e que recebeu na face externa tiras de borracha para aderir à madeira da arena.</p>
+        <p><a class="obra-link" href={url('/obras/0002/robo-tanque.3mf')} download="robo-tanque.3mf">Baixar o arquivo 3D</a></p>
       </div>
+      <Foto src={lateral} alt="Vista lateral do robô, com a esteira articulada, a roda dentada, as rodas de apoio e as molas da suspensão" legenda="Vista lateral, com a suspensão de balancins e molas." larga />
       <div class="fotos fotos--panorama">
         <Foto src={frente} alt="Vista frontal do robô, com as tiras de borracha sobre as duas esteiras" legenda="Vista frontal, com a plataforma para o número de identificação." />
         <Foto src={traseira} alt="Vista traseira do robô, com a chave de ligar e desligar" legenda="Vista traseira, com a chave geral." />

@@ -1,0 +1,214 @@
+---
+/**
+ * Objeto que se gira ao arrastar. Mostra o modelo 3D (.glb) e, onde o navegador não consegue abri-lo,
+ * uma sequência de imagens numeradas em public/ (00.webp, 01.webp..., uma a cada 360/quadros graus).
+ * Sem JavaScript, fica só a primeira imagem. Teclado: as setas giram, + e - aproximam.
+ */
+interface Props {
+  /** Pasta das imagens, já com a base (use url()). */
+  pasta: string;
+  quadros: number;
+  largura: number;
+  altura: number;
+  /** Descreve o objeto para quem não vê a imagem. */
+  rotulo: string;
+  /** Endereços do modelo .glb e da imagem da sombra no chão. */
+  modelo: string;
+  sombra: string;
+}
+const { pasta, quadros, largura, altura, rotulo, modelo, sombra } = Astro.props;
+---
+
+<giro-360 class="giro" data-pasta={pasta} data-quadros={quadros} data-modelo={modelo} data-sombra={sombra}>
+  <figure class="foto">
+    <div class="giro-palco" style={`--proporcao:${largura}/${altura}`}>
+      <img src={`${pasta}/00.webp`} width={largura} height={altura} alt={rotulo} draggable="false" />
+      <span class="giro-dica" aria-hidden="true">
+        <svg viewBox="0 0 48 16" width="48" height="16"><path d="M9 3 3 8l6 5M39 3l6 5-6 5M3 8h42" /></svg>
+        Arraste para girar
+      </span>
+      <div class="giro-zoom">
+        <button type="button" data-fator="0.8" aria-label="Aproximar">+</button>
+        <button type="button" data-fator="1.25" aria-label="Afastar">−</button>
+      </div>
+    </div>
+    <figcaption><slot /></figcaption>
+  </figure>
+</giro-360>
+
+<script>
+  class Giro360 extends HTMLElement {
+    connectedCallback() {
+      const palco = this.querySelector<HTMLElement>('.giro-palco')!;
+      const capa = palco.querySelector('img')!;
+      palco.tabIndex = 0;
+      const tocar = () => this.classList.add('giro--tocado');
+      const abrir = async () => {
+        try {
+          const { montarModelo } = await import('../lib/modelo3d');
+          const { modelo, sombra } = this.dataset;
+          const controle = await montarModelo(palco, modelo!, sombra!, tocar);
+          palco.setAttribute('role', 'application');
+          palco.setAttribute('aria-label', `${capa.alt} Use as setas para girar, mais e menos para aproximar.`);
+          for (const botao of this.querySelectorAll<HTMLButtonElement>('.giro-zoom button'))
+            botao.addEventListener('click', () => controle.aproximar(Number(botao.dataset.fator)));
+          this.classList.add('giro--ativo', 'giro--pronto', 'giro--3d');
+        } catch (erro) {
+          console.warn('Modelo 3D indisponível; usando as imagens.', erro);
+          this.usarImagens(palco, capa);
+        }
+      };
+      new IntersectionObserver(
+        (itens, obs) => {
+          if (!itens.some((i) => i.isIntersecting)) return;
+          obs.disconnect();
+          abrir();
+        },
+        { rootMargin: '200px' },
+      ).observe(this);
+    }
+
+    /** Reserva: a volta completa em imagens, para navegador sem WebGL ou modelo que não carregou. */
+    usarImagens(palco: HTMLElement, capa: HTMLImageElement) {
+      const total = Number(this.dataset.quadros);
+      const canvas = document.createElement('canvas');
+      canvas.width = Number(capa.getAttribute('width'));
+      canvas.height = Number(capa.getAttribute('height'));
+      canvas.setAttribute('aria-hidden', 'true');
+      palco.append(canvas);
+      const ctx = canvas.getContext('2d')!;
+      const semMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const imagens: (HTMLImageElement | undefined)[] = [];
+      let posicao = 0; // em quadros, com fração
+      let velocidade = 0; // quadros por milissegundo
+      let arrastando = false;
+      let tocado = false;
+      let animacao = 0;
+      let desenhado = -1;
+
+      const volta = (n: number) => ((n % total) + total) % total;
+      /** Quadro carregado mais próximo do pedido, para girar antes de tudo chegar. */
+      const proximo = (n: number) => {
+        for (let d = 0; d <= total / 2; d++) {
+          if (imagens[volta(n - d)]) return volta(n - d);
+          if (imagens[volta(n + d)]) return volta(n + d);
+        }
+        return -1;
+      };
+      const desenhar = () => {
+        const alvo = volta(Math.round(posicao));
+        const n = proximo(alvo);
+        if (n >= 0 && n !== desenhado) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(imagens[n]!, 0, 0, canvas.width, canvas.height);
+          desenhado = n;
+          this.classList.add('giro--pronto');
+        }
+        palco.setAttribute('aria-valuenow', String(Math.round((alvo * 360) / total)));
+      };
+      const parar = () => {
+        cancelAnimationFrame(animacao);
+        velocidade = 0;
+      };
+      const marcarToque = () => {
+        tocado = true;
+        this.classList.add('giro--tocado');
+      };
+
+      palco.setAttribute('role', 'slider');
+      palco.setAttribute('aria-label', `${capa.alt} Use as setas para girar.`);
+      palco.setAttribute('aria-valuemin', '0');
+      palco.setAttribute('aria-valuemax', '359');
+      palco.setAttribute('aria-valuenow', '0');
+      this.classList.add('giro--ativo');
+
+      let xAnterior = 0;
+      let tAnterior = 0;
+      palco.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        parar();
+        marcarToque();
+        arrastando = true;
+        xAnterior = e.clientX;
+        tAnterior = e.timeStamp;
+        palco.setPointerCapture(e.pointerId);
+      });
+      palco.addEventListener('pointermove', (e) => {
+        if (!arrastando) return;
+        // Atravessar o palco de ponta a ponta dá uma volta; o objeto acompanha o dedo.
+        const passo = (-(e.clientX - xAnterior) / palco.clientWidth) * total;
+        const dt = Math.max(e.timeStamp - tAnterior, 1);
+        velocidade = velocidade * 0.6 + (passo / dt) * 0.4;
+        posicao += passo;
+        xAnterior = e.clientX;
+        tAnterior = e.timeStamp;
+        desenhar();
+      });
+      const soltar = (e: PointerEvent) => {
+        if (!arrastando) return;
+        arrastando = false;
+        if (semMovimento || e.timeStamp - tAnterior > 80) return;
+        let antes = performance.now();
+        const deslizar = (agora: number) => {
+          const dt = Math.min(Math.max(agora - antes, 0), 50);
+          antes = agora;
+          posicao += velocidade * dt;
+          velocidade *= Math.exp(-dt / 260);
+          desenhar();
+          if (Math.abs(velocidade) > 0.001) animacao = requestAnimationFrame(deslizar);
+        };
+        animacao = requestAnimationFrame(deslizar);
+      };
+      palco.addEventListener('pointerup', soltar);
+      palco.addEventListener('pointercancel', soltar);
+      palco.addEventListener('keydown', (e) => {
+        const passo = { ArrowLeft: 1, ArrowDown: 1, ArrowRight: -1, ArrowUp: -1 }[e.key];
+        if (passo === undefined && e.key !== 'Home') return;
+        e.preventDefault();
+        parar();
+        marcarToque();
+        posicao = e.key === 'Home' ? 0 : posicao + passo!;
+        desenhar();
+      });
+
+      /** Uma volta lenta, uma vez só, para mostrar que o objeto gira. */
+      const apresentar = () => {
+        if (tocado || semMovimento) return;
+        const inicio = performance.now();
+        const passo = (agora: number) => {
+          if (tocado) return;
+          const t = Math.min(Math.max((agora - inicio) / 4200, 0), 1);
+          posicao = total * (t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2);
+          desenhar();
+          if (t < 1) animacao = requestAnimationFrame(passo);
+          else posicao = 0;
+        };
+        animacao = requestAnimationFrame(passo);
+      };
+
+      // Primeiro um quadro a cada quatro, depois os do meio: dá para girar cedo, e o giro vai ficando liso.
+      const ordem: number[] = [];
+      for (const salto of [4, 2, 1]) for (let n = 0; n < total; n += salto) if (!ordem.includes(n)) ordem.push(n);
+      const carregar = async () => {
+        const fila = [...ordem];
+        const um = async () => {
+          for (let n = fila.shift(); n !== undefined; n = fila.shift()) {
+            const img = new Image();
+            img.src = `${this.dataset.pasta}/${String(n).padStart(2, '0')}.webp`;
+            try {
+              await img.decode();
+              imagens[n] = img;
+              if (arrastando || n === 0) desenhar();
+            } catch {
+              // Quadro que não chegou: o giro usa o vizinho.
+            }
+          }
+        };
+        await Promise.all(Array.from({ length: 6 }, um));
+        apresentar();
+      };
+      carregar();
+    }
+  }
+  customElements.define('giro-360', Giro360);
+</script>
