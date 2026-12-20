@@ -33,7 +33,7 @@ export const EQUIPE: { nome: string; papel: string; apresentacao: string; foto: 
   {
     nome: 'Josué Rios',
     papel: 'Software, impressão 3D, dispositivos eletrônicos e escrita',
-    apresentacao: 'Fundador do Opifício, está concluindo a graduação em Ciência da Computação e cursa Engenharia Mecânica, ambas na UNIP, e é formado em Mecânica pelo SENAI. Essa formação lhe permite projetar um aparelho por inteiro, da estrutura ao programa que o faz funcionar, e por isso responde no estúdio pelo Codex, pelo Forma, pelo Machina e pelo Verbum, acompanhando cada projeto desde o estudo do problema até os últimos testes.',
+    apresentacao: 'Fundador do Opifício, concluiu a graduação em Ciência da Computação e cursa Engenharia Mecânica, ambas na UNIP, e é formado em Mecânica pelo SENAI. Essa formação lhe permite projetar um aparelho por inteiro, da estrutura ao programa que o faz funcionar, e por isso responde no estúdio pelo Codex, pelo Forma, pelo Machina e pelo Verbum, acompanhando cada projeto desde o estudo do problema até os últimos testes.',
     foto: '',
   },
   {
