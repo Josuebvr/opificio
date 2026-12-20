@@ -1,7 +1,7 @@
 /*
  * Estilos do site. Cores, fontes e tema base vêm de marca/css/tokens.css.
  * Regras do BRIEF: papel e tinta, muito branco, filetes finos, cobre em no máximo um ponto por tela.
- * Op.0006 no logotipo, nos números de obra e nos títulos.
+ * Todo o texto é composto na Op.0006, a fonte oficial (pesos 400 e 700, sem itálico).
  */
 
 /*
@@ -71,6 +71,7 @@ body {
   font-size: var(--t-18);
   line-height: 1.55;
   font-kerning: normal;
+  font-synthesis: none; /* a Op.0006 não tem itálico: nada de inclinar à força */
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
@@ -111,8 +112,19 @@ a:hover {
   outline-offset: 3px;
 }
 
-i[lang='la'] {
-  font-style: italic;
+/* Sem itálico na fonte, as palavras citadas vão entre aspas. */
+i,
+em,
+cite {
+  font-style: normal;
+}
+i[lang='la']::before,
+em::before {
+  content: '“';
+}
+i[lang='la']::after,
+em::after {
+  content: '”';
 }
 
 .moldura {
@@ -274,7 +286,7 @@ i[lang='la'] {
 }
 .rodape-lema {
   font-family: var(--font-display);
-  font-style: italic;
+  font-style: normal;
 }
 .rodape-nav {
   display: grid;
@@ -313,7 +325,7 @@ i[lang='la'] {
 
 .botao {
   display: inline-block;
-  font: 600 var(--t-16) / 1 var(--font-body);
+  font: 700 var(--t-16) / 1 var(--font-body);
   padding: 0.95rem 1.4rem;
   border: 1px solid var(--accent-fundo);
   border-radius: 2px;
@@ -430,7 +442,7 @@ i[lang='la'] {
 .abertura-lema {
   margin-top: clamp(1rem, 2.5vw, 1.75rem);
   font-family: var(--font-display);
-  font-style: italic;
+  font-style: normal;
   font-size: clamp(var(--t-30), 4vw, var(--t-48));
   line-height: 1.1;
   color: var(--accent);
@@ -517,7 +529,7 @@ i[lang='la'] {
 .porta a {
   margin-top: 1rem;
   font-size: var(--t-16);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 @media (max-width: 64rem) {
@@ -570,7 +582,7 @@ i[lang='la'] {
   justify-self: start;
   margin-top: 0.5rem;
   font-size: var(--t-16);
-  font-weight: 600;
+  font-weight: 700;
 }
 .obra-ficha {
   display: grid;
@@ -793,7 +805,7 @@ i[lang='la'] {
 }
 .diagrama .t {
   font-size: 17px;
-  font-weight: 600;
+  font-weight: 700;
 }
 .diagrama path {
   fill: none;

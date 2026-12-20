@@ -20,7 +20,7 @@ Cada trabalho entregue recebe um **número de obra** ("Op. 0001"), como um compo
 - **Cores:** tinta `#14110F`, papel `#F4F0E8` (fundo padrão, claro), cobre `#B4552D` (acento; `#E08A62` no escuro). Cobre sobre papel só em texto grande ou detalhes (contraste 4,32:1). Tinta sobre papel: 16,5:1.
 - **Modo escuro:** tinta de fundo, papel de texto, cobre claro de acento. Suportar os dois (`css/tokens.css`).
 - **Fonte oficial `Op.0006`** (`fonts/`, Regular e Bold; código em `fonte-op0006/`): alfabeto completo, com os acentos do português. Use no logotipo, nos números de obra e nos títulos. Sem itálico. Substitui o rascunho Op.0005, que tinha só 20 letras.
-- **Texto do site:** títulos na Op.0006, corpo em IBM Plex Sans, detalhes técnicos em Plex Mono, lema em Plex Serif itálico.
+- **Texto do site:** todo na Op.0006 (Regular e Bold), inclusive o lema e os trechos de código. A fonte não tem itálico.
 - **Estética:** papel e tinta, muito espaço em branco, filetes finos (`--rule`), cobre usado com economia (um ponto de cor por tela). Nada de gradientes, ilustrações genéricas de IA ou mockups de laptop flutuando.
 
 ## Logotipo (`logo/`)

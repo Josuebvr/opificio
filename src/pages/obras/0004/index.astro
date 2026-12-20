@@ -33,7 +33,7 @@ const ligacoes = [
 ];
 ---
 
-<Base titulo="Lubrisound" descricao="O Lubrisound, aplicativo que monta planos de lubrificação industrial por voz: como funciona, como foi construído e como se liga aos outros sistemas.">
+<Base titulo="Lubrisound" descricao="O Lubrisound, aplicativo que monta planos de lubrificação industrial por voz: como funciona e como se liga aos outros sistemas.">
   <header class="cabeca-pagina obra-cabeca">
     <p class="obra-numero"><Op numero={4} /></p>
     <h1 class="titulo-com-logo"><img src={url('/obras/0004/logo.svg')} alt="" width="100" height="100" />Lubrisound</h1>
@@ -133,15 +133,6 @@ const ligacoes = [
         <p>Para cada equipamento, o aplicativo gera uma etiqueta com QR code, que é fixada na máquina. Ao apontar para ela a câmera do celular, o lubrificador abre uma ficha com os serviços, os produtos e as quantidades daquele equipamento, acompanhados das fotos numeradas.</p>
       </div>
       <Foto src={ficha} alt="Ficha de um ventilador de exemplo, com os serviços de engraxar mancais e motor" legenda="A ficha aberta pela etiqueta." />
-    </div>
-  </section>
-
-  <section class="secao-margem">
-    <h2>A construção</h2>
-    <div class="texto">
-      <p>A primeira versão ficou pronta em novembro de 2026, e desde então cada decisão sobre a voz foi tomada a partir de medições feitas nos celulares em que o aplicativo é usado. No início, um áudio de onze segundos levava vinte e seis para ser transcrito. O motor de voz foi então recompilado para o processador do aparelho, e o tempo caiu para dez segundos.</p>
-      <p>As medições também mostraram o que convinha retirar. Um filtro de ruído, acrescentado para o ambiente de fábrica, reduziu o acerto em vez de aumentá-lo e foi removido. Os áudios longos passaram a ser divididos nos momentos de silêncio, e com isso o reconhecimento chegou a 93% das palavras nos ensaios.</p>
-      <p>Em dezembro, os planos, as fotos e o site foram reunidos em um servidor próprio, que também distribui as novas versões do aplicativo.</p>
     </div>
   </section>
 

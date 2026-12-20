@@ -54,7 +54,7 @@ export const OBRAS: Obra[] = [
     selos: ['signum'],
     ano: '2026',
     autor: 'Josué Rios',
-    resumo: 'O nome do Opifício já era escrito com letras desenhadas para ele, e foi a partir dessas letras que se desenhou o restante do alfabeto, com os acentos da língua portuguesa e os sinais de pontuação. É com esta fonte que se compõem os títulos deste site e os números que identificam cada obra do catálogo.',
+    resumo: 'O nome do Opifício já era escrito com letras desenhadas para ele, e foi a partir dessas letras que se desenhou o restante do alfabeto, com os acentos da língua portuguesa e os sinais de pontuação. É com esta fonte que se compõem todos os textos deste site e os números que identificam cada obra do catálogo.',
     pagina: '/obras/0006/',
   },
   {

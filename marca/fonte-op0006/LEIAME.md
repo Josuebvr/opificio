@@ -1,6 +1,6 @@
 # Op.0006
 
-Fonte oficial do Opifício, em Regular e Bold, versão 1.000.
+Fonte oficial do Opifício, em Regular e Bold, versão 1.001.
 
 Os arquivos prontos ficam em `marca/fonts/`. Para gerá-los de novo depois de mudar um desenho:
 

@@ -4,13 +4,12 @@
 :root{
   --ink:#14110F; --paper:#F4F0E8; --copper:#B4552D; --copper-on-dark:#E08A62;
   --ink-soft:#4A433D; --rule:#D9D2C5;
-  /* Fonte oficial do Opifício (marca/fonte-op0006): logotipo, números de obra e títulos */
+  /* Fonte oficial do Opifício (marca/fonte-op0006): compõe todo o texto, inclusive o código */
   --font-mark:"Op.0006",Georgia,serif;
   --font-title:var(--font-mark);
-  /* Lema, em itálico, que a Op.0006 não tem */
-  --font-display:"IBM Plex Serif",Georgia,serif;
-  --font-body:"IBM Plex Sans",system-ui,sans-serif;
-  --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --font-display:var(--font-mark);
+  --font-body:var(--font-mark);
+  --font-mono:var(--font-mark);
 }
 /* O claro vem antes: as duas regras têm a mesma especificidade, então a última vence. */
 :root,[data-theme="light"]{ --bg:var(--paper); --fg:var(--ink); --accent:var(--copper); }

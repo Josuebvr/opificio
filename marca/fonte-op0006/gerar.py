@@ -20,7 +20,7 @@ from geometria import Polygon, unary_union
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 SAIDA = sys.argv[1] if len(sys.argv) > 1 else os.path.join(AQUI, '..', 'fonts')
-VERSAO = '1.000'
+VERSAO = '1.001'
 FAMILIA = 'Op.0006'
 ASC, DESC = 950, -300
 COPYRIGHT = ('Copyright 2026 The Op.0006 Project Authors (https://github.com/Josuebvr/opificio). '
@@ -301,6 +301,8 @@ def kerning(p, f):
     print('  logotipo:', pares)
     t += [f'  pos {x} {y} {v};' for (x, y), v in pares.items() if v]
     t += [f'  pos f {c} {pares["f", "iacute"]};' for c in ('igrave', 'icircumflex', 'idieresis')]
+    # texto corrido: 'oficina', 'final', 'fluido'
+    t += [f'  pos f {c} -44;' for c in ('i', 'l', 'h', 'k', 'b', 'j')]
     t += [f'  pos @e_{x} @d_{y} {v};' for x, m in PARES.items() for y, v in m.items()]
     return '\n'.join(t + ['} kern;'])
 

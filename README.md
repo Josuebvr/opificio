@@ -39,8 +39,8 @@ O favicon (`public/favicon-op0007.svg`) é "Op." sobre "07", o número do site, 
 Os monogramas `marca/logo/op0006-*` foram gerados a partir dos da Op.0005, trocando só o número
 pelos algarismos da própria fonte, na mesma posição e tamanho.
 
-A **Op.0006** é a fonte oficial e está registrada como a obra Op. 0006. No site, compõe o logotipo, os
-números de obra e os títulos (`--font-mark` e `--font-title` em `marca/css/tokens.css`). Os arquivos
+A **Op.0006** é a fonte oficial e está registrada como a obra Op. 0006. No site, compõe todo o
+texto (variáveis `--font-*` em `marca/css/tokens.css`). Os arquivos
 prontos ficam em `marca/fonts/`; o código que os gera e as instruções, em `marca/fonte-op0006/`.
 
 Os algarismos derivam do IBM Plex Mono, e por isso a fonte segue a SIL OFL 1.1. A licença acompanha a

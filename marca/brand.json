@@ -1,5 +1,5 @@
 {"name":"Opifício","ascii":"opificio","version":"0.1-provisorio","date":"2026-12-18",
 "colors":{"ink":"#14110F","paper":"#F4F0E8","copper":"#B4552D","copperOnDark":"#E08A62"},
-"fonts":{"mark":"Op.0006 (logotipo, números e títulos)","text":["IBM Plex Serif","IBM Plex Sans","IBM Plex Mono"]},
+"fonts":{"mark":"Op.0006","text":["Op.0006"]},
 "slogan":{"principal":"Engenho e arte","alternativa":"Do ofício à obra","status":"em avaliação"},
 "seals":["Codex (software)","Forma (3D)","Machina (dispositivos)","Verbum (escrita)","Materia (couro, madeira)","Pictura (pintura)","Signum (design, marketing)"]}
