@@ -9,7 +9,7 @@ const nomeDoSelo = (selo: string) => selos.find((s) => s.id === selo)?.nome ?? s
 const obras = [...OBRAS].sort((a, b) => b.numero - a.numero);
 const soExemplos = obras.length > 0 && obras.every((o) => o.exemplo);
 const aDefinir = (texto: string) => texto.startsWith('[');
-// Números abaixo da maior obra que ainda não têm cadastro (ex.: 0001 a 0005).
+// Números abaixo da maior obra que ainda não têm cadastro (ex.: 0002 a 0005).
 const maior = Math.max(0, ...obras.map((o) => o.numero));
 const faltam = Array.from({ length: maior }, (_, i) => i + 1).filter((n) => !obras.some((o) => o.numero === n));
 ---
@@ -42,10 +42,15 @@ const faltam = Array.from({ length: maior }, (_, i) => i + 1).filter((n) => !obr
               <div class="obra-corpo">
                 <h2 class:list={['obra-titulo', { 'a-definir': aDefinir(obra.titulo) }]}>{obra.titulo}</h2>
                 <p class:list={['obra-resumo', { 'a-definir': aDefinir(obra.resumo) }]}>{obra.resumo}</p>
+                {obra.link && (
+                  <a class="obra-link" href={obra.link} target="_blank" rel="noopener" aria-label={`Visitar o site: ${obra.titulo}`}>
+                    Visitar o site
+                  </a>
+                )}
               </div>
               <dl class="obra-ficha">
-                <dt>Selo</dt>
-                <dd class:list={{ 'a-definir': aDefinir(obra.selo) }}>{nomeDoSelo(obra.selo)}</dd>
+                <dt>{obra.selos.length > 1 ? 'Selos' : 'Selo'}</dt>
+                <dd class:list={{ 'a-definir': obra.selos.some(aDefinir) }}>{obra.selos.map(nomeDoSelo).join(', ')}</dd>
                 <dt>Ano</dt>
                 <dd class:list={{ 'a-definir': aDefinir(obra.ano) }}>{obra.ano}</dd>
               </dl>

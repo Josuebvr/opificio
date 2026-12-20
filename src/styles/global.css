@@ -566,6 +566,12 @@ i[lang='la'] {
 .obra-resumo {
   max-width: 52ch;
 }
+.obra-link {
+  justify-self: start;
+  margin-top: 0.5rem;
+  font-size: var(--t-16);
+  font-weight: 600;
+}
 .obra-ficha {
   display: grid;
   grid-template-columns: auto 1fr;

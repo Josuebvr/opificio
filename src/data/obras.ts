@@ -2,23 +2,33 @@
  * Catálogo de obras. Cada trabalho entregue recebe o próximo número, em ordem.
  *
  * Uma entrada com `exemplo: true` aparece marcada como provisória e não conta para o número
- * da próxima obra. As obras 0001 a 0005 ainda não foram cadastradas.
+ * da próxima obra. As obras 0002 a 0005 ainda não foram cadastradas.
  */
 export type Obra = {
   numero: number;
   titulo: string;
-  /** id de um selo em src/config.ts (codex, forma, machina...) ou texto livre. */
-  selo: string;
+  /** ids dos selos em src/config.ts (codex, forma, machina...) ou texto livre; um ou mais. */
+  selos: string[];
   ano: string;
   resumo: string;
+  /** Endereço da obra, quando ela está na internet; mostra o link "Visitar o site". */
+  link?: string;
   exemplo?: boolean;
 };
 
 export const OBRAS: Obra[] = [
   {
+    numero: 1,
+    titulo: 'O portfólio de Nicoly Cristine',
+    selos: ['codex', 'signum'],
+    ano: '2026',
+    resumo: 'Este site reúne projetos de arquitetura e de interiores assinados por Nicoly Cristine, e dedica a cada um deles uma página própria, em que as imagens são acompanhadas pelo texto que explica a sua concepção. O desenho parte da Bauhaus, escola que aproximou a arte da arquitetura e do ofício, e por isso as páginas se organizam em formas geométricas, cores primárias e letras de grande presença, que conduzem o visitante pelos projetos e lhe apresentam, ao mesmo tempo, a formação e o percurso de sua autora.',
+    link: 'https://nicolycjorge.github.io/portifolio/',
+  },
+  {
     numero: 6,
     titulo: 'O site do Opifício',
-    selo: 'codex',
+    selos: ['codex'],
     ano: '2026',
     resumo: 'Este site foi concebido para reunir em um só lugar o trabalho do Opifício, e por isso apresenta os nossos serviços e guarda o catálogo das obras entregues. As letras do nome e os algarismos que numeram as obras pertencem a uma fonte desenhada para a marca, e dão a estas páginas a mesma assinatura que acompanhará tudo o que ainda vamos construir.',
   },
