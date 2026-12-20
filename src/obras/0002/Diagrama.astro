@@ -1,0 +1,37 @@
+---
+/** Diagrama de blocos do robô: comando em linha fina, energia em laranja. */
+const blocos = [
+  { x: 4, y: 4, l: 174, t: 'Celular', s: 'aplicativo RemoteXY' },
+  { x: 242, y: 4, l: 174, t: 'ESP32', s: 'rede Wi-Fi própria' },
+  { x: 4, y: 106, l: 174, t: 'LM2596', s: 'regulador de tensão' },
+  { x: 242, y: 106, l: 174, t: 'TB6612FNG', s: 'driver dos motores' },
+  { x: 4, y: 208, l: 174, t: 'Chave geral', s: 'na traseira' },
+  { x: 242, y: 208, l: 82, t: 'Motor', s: 'esquerdo' },
+  { x: 334, y: 208, l: 82, t: 'Motor', s: 'direito' },
+  { x: 4, y: 310, l: 174, t: 'Bateria', s: '2 × 18650, 7,4 V' },
+  { x: 242, y: 310, l: 82, t: 'Esteira', s: 'esquerda' },
+  { x: 334, y: 310, l: 82, t: 'Esteira', s: 'direita' },
+];
+const comando = ['M184 35H234', 'M329 70V98', 'M283 172V200', 'M375 172V200', 'M283 274V302', 'M375 274V302'];
+const energia = ['M91 306V278', 'M91 204V176', 'M182 137H234'];
+---
+
+<figure class="foto diagrama">
+  <svg viewBox="0 0 420 378" role="img" aria-label="Diagrama: o celular envia comandos ao ESP32, que aciona o driver, os motores e as esteiras; a bateria alimenta o driver pela chave geral e pelo regulador.">
+    <defs>
+      <marker id="seta" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+        <path d="M0 0L8 4L0 8Z" fill="context-stroke" />
+      </marker>
+    </defs>
+    {blocos.map((b) => (
+      <g>
+        <rect x={b.x} y={b.y} width={b.l} height="62" />
+        <text class="t" x={b.x + b.l / 2} y={b.y + 27}>{b.t}</text>
+        <text class="s" x={b.x + b.l / 2} y={b.y + 47}>{b.s}</text>
+      </g>
+    ))}
+    {comando.map((d) => <path class="comando" d={d} marker-end="url(#seta)" />)}
+    {energia.map((d) => <path class="energia" d={d} marker-end="url(#seta)" />)}
+  </svg>
+  <figcaption>Caminho dos comandos e, em laranja, o da energia.</figcaption>
+</figure>

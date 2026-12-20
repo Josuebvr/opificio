@@ -611,6 +611,165 @@ i[lang='la'] {
   }
 }
 
+/* ---------- Página de uma obra ---------- */
+
+.obra-cabeca {
+  max-width: 52rem;
+}
+.obra-cabeca .lead {
+  max-width: 52ch;
+}
+.foto {
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+}
+.foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+.foto figcaption,
+.tabela caption {
+  font-size: var(--t-14);
+  color: var(--fg-soft);
+}
+.obra-primeira-secao {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+.obra-conteudo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.25rem;
+}
+.fotos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 1.5rem;
+}
+.fotos .foto:not(.diagrama) img {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.fotos--panorama .foto:not(.diagrama) img {
+  aspect-ratio: 2 / 1;
+}
+.fotos--eletronica {
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+}
+.fotos--eletronica .foto:not(.diagrama) img {
+  aspect-ratio: auto;
+}
+.ficha {
+  margin: 0;
+}
+.ficha > div {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 0.15rem 1.5rem;
+  padding-block: 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+.ficha > div:first-child {
+  padding-top: 0;
+}
+.ficha dt {
+  color: var(--fg-soft);
+}
+.ficha dd {
+  margin: 0;
+}
+.diagrama svg {
+  width: 100%;
+  height: auto;
+  font-family: var(--font-body);
+  text-anchor: middle;
+}
+.diagrama rect {
+  fill: var(--field);
+  stroke: var(--fg-soft);
+}
+.diagrama text {
+  fill: var(--fg);
+  font-size: 15px;
+}
+.diagrama .t {
+  font-size: 17px;
+  font-weight: 600;
+}
+.diagrama path {
+  fill: none;
+  stroke-width: 1.5;
+}
+.diagrama .comando {
+  stroke: var(--fg-soft);
+}
+.diagrama .energia {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.diagrama marker path {
+  fill: context-stroke;
+}
+.tabela-rolagem {
+  overflow-x: auto;
+}
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-16);
+}
+.tabela caption {
+  text-align: left;
+  padding-bottom: 0.6rem;
+}
+.tabela th,
+.tabela td {
+  text-align: left;
+  padding: 0.45rem 1rem 0.45rem 0;
+  border-bottom: 1px solid var(--line);
+}
+/* O Code do Astro escreve cores em linha a partir destas variáveis. */
+.codigo {
+  --astro-code-background: var(--field);
+  --astro-code-foreground: var(--fg);
+  --astro-code-token-comment: var(--fg-soft);
+  --astro-code-token-keyword: var(--accent-texto);
+  --astro-code-token-constant: var(--fg);
+  --astro-code-token-string: var(--accent-texto);
+  --astro-code-token-string-expression: var(--accent-texto);
+  --astro-code-token-function: var(--fg);
+  --astro-code-token-parameter: var(--fg);
+  --astro-code-token-punctuation: var(--fg);
+  --astro-code-token-link: var(--accent-texto);
+  margin: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: var(--t-14);
+  line-height: 1.6;
+}
+.codigo code {
+  font-family: inherit;
+}
+.obra-volta {
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 44rem) {
+  .fotos,
+  .fotos--eletronica {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ficha > div {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------- Equipe ---------- */
 
 .equipe {

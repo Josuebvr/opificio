@@ -1,0 +1,136 @@
+---
+import '@fontsource/ibm-plex-mono/400.css';
+import { Code } from 'astro:components';
+import Base from '../../../layouts/Base.astro';
+import Op from '../../../components/Op.astro';
+import Foto from '../../../components/Foto.astro';
+import DiagramaRobo from '../../../obras/0002/Diagrama.astro';
+import { url } from '../../../lib/url';
+import lateral from '../../../obras/0002/lateral.jpg';
+import frente from '../../../obras/0002/frente.jpg';
+import traseira from '../../../obras/0002/traseira.jpg';
+import eletronica from '../../../obras/0002/eletronica.jpg';
+import v1Estrutura from '../../../obras/0002/v1-estrutura.jpg';
+import v1Montada from '../../../obras/0002/v1-montada.jpg';
+import codigo from '../../../obras/0002/robo-tanque.ino?raw';
+
+const ficha = [
+  ['Selos', 'Machina, Forma, Codex'],
+  ['Ano', '2026'],
+  ['Realização', 'Equipe Target, formada por Josué Rios e quatro colegas da UNIP'],
+  ['Dimensões', '19 × 16 cm, com cerca de 7 cm de altura'],
+  ['Massa', '1,6 kg'],
+  ['Estrutura', 'PETG HF transparente, impresso em uma Bambu Lab A1'],
+  ['Tração', 'Dois motores DC com redução 1:48'],
+  ['Comando', 'ESP32, driver TB6612FNG e aplicativo RemoteXY por Wi-Fi'],
+  ['Energia', 'Duas células 18650 em série, 7,4 V e 2600 mAh'],
+];
+
+const ligacoes = [
+  ['GPIO25', 'PWMA', 'Velocidade do motor esquerdo'],
+  ['GPIO26', 'AIN1', 'Sentido do motor esquerdo'],
+  ['GPIO27', 'AIN2', 'Sentido do motor esquerdo'],
+  ['GPIO14', 'PWMB', 'Velocidade do motor direito'],
+  ['GPIO32', 'BIN1', 'Sentido do motor direito'],
+  ['GPIO33', 'BIN2', 'Sentido do motor direito'],
+  ['GPIO13', 'STBY', 'Habilitação do driver'],
+];
+---
+
+<Base titulo="O Robô de Sumô" descricao="O Robô Tanque, construído para o RoboQuest 2026: fotos, projeto mecânico, eletrônica e código do programa.">
+  <header class="cabeca-pagina obra-cabeca">
+    <p class="obra-numero"><Op numero={2} /></p>
+    <h1>O Robô de Sumô</h1>
+    <p class="lead">O Robô Tanque foi projetado e construído para o RoboQuest 2026, a competição de sumô de robôs da Universidade Paulista, em que dois robôs se enfrentam sobre uma arena circular até que um deles seja empurrado para fora.</p>
+  </header>
+
+  <Foto src={lateral} alt="Vista lateral do robô, com a esteira articulada, a roda dentada, as rodas de apoio e as molas da suspensão" legenda="Vista lateral, com a suspensão de balancins e molas." larga />
+
+  <section class="secao-margem obra-primeira-secao">
+    <h2>Ficha técnica</h2>
+    <dl class="ficha">
+      {ficha.map(([nome, valor]) => (
+        <div>
+          <dt>{nome}</dt>
+          <dd>{valor}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="secao-margem">
+    <h2>O desafio</h2>
+    <div class="texto">
+      <p>O regulamento pede que cada robô caiba em um quadrado de 20 cm de lado, pese no máximo 2 kg e dispense qualquer tipo de arma, de modo que a disputa se decide pela força com que ele consegue empurrar o adversário sem perder a aderência ao piso. Como esses limites restringem também o tamanho dos motores e da bateria, cada escolha de projeto interfere em todas as outras, e foi esse estudo que levou a equipe a adotar esteiras no lugar das rodas que costumam equipar os robôs dessa modalidade.</p>
+    </div>
+  </section>
+
+  <section class="secao-margem">
+    <h2>A estrutura</h2>
+    <div class="obra-conteudo">
+      <div class="texto">
+        <p>Toda a estrutura foi impressa em 3D, da carcaça aos elos que formam as esteiras, em camadas de 0,12 mm, e só a carcaça levou vinte e quatro horas para ficar pronta. De cada lado, uma roda dentada move a esteira, que se mantém assentada no piso graças às rodas de apoio, montadas sobre balancins com molas de aço, e que recebeu na face externa tiras de borracha para aderir à madeira da arena.</p>
+      </div>
+      <div class="fotos fotos--panorama">
+        <Foto src={frente} alt="Vista frontal do robô, com as tiras de borracha sobre as duas esteiras" legenda="Vista frontal, com a plataforma para o número de identificação." />
+        <Foto src={traseira} alt="Vista traseira do robô, com a chave de ligar e desligar" legenda="Vista traseira, com a chave geral." />
+      </div>
+    </div>
+  </section>
+
+  <section class="secao-margem">
+    <h2>A eletrônica</h2>
+    <div class="obra-conteudo">
+      <div class="texto">
+        <p>Um ESP32 cria a sua própria rede Wi-Fi, recebe os comandos enviados pelo celular e os transmite ao driver TB6612FNG, que regula a velocidade e o sentido de cada um dos dois motores. A energia vem de duas células 18650 ligadas em série, passa pela chave instalada na traseira e chega aos motores por um regulador LM2596, que ajusta a tensão. O robô não tem sensores, e por isso é o operador quem observa a arena e conduz cada movimento pelo aplicativo.</p>
+      </div>
+      <div class="fotos fotos--eletronica">
+        <DiagramaRobo />
+        <Foto src={eletronica} alt="Bateria, regulador, ESP32, driver e os dois motores ligados por cabos sobre a bancada" legenda="Montagem de bancada." />
+      </div>
+      <div class="tabela-rolagem">
+        <table class="tabela">
+          <caption>Ligações entre o ESP32 e o driver</caption>
+          <thead><tr><th scope="col">ESP32</th><th scope="col">TB6612FNG</th><th scope="col">Função</th></tr></thead>
+          <tbody>
+            {ligacoes.map(([pino, driver, funcao]) => <tr><td>{pino}</td><td>{driver}</td><td>{funcao}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao-margem">
+    <h2>As versões</h2>
+    <div class="obra-conteudo">
+      <div class="texto">
+        <p>O robô que entrou na arena é o resultado de sucessivas revisões. As primeiras esteiras, impressas em PLA preto, ficaram grandes demais, e o material foi reciclado em novo filamento. A versão seguinte, em PETG branco, não tinha espaço interno para a eletrônica, o que levou a equipe a rever as medidas e a imprimir a versão final.</p>
+        <p>Nos testes sobre madeira, as sapatas de TPU escorregaram e foram trocadas pela borracha usada em bancadas de oficina. Os eixos e as engrenagens, também impressos, precisaram ser substituídos três vezes ao longo dos ensaios.</p>
+      </div>
+      <div class="fotos">
+        <Foto src={v1Estrutura} alt="Estrutura branca da primeira versão, sem esteiras, com rodas dentadas e molas" legenda="Primeira versão, com a estrutura aberta." />
+        <Foto src={v1Montada} alt="Primeira versão montada, com a tampa branca, sem esteiras" legenda="Primeira versão montada." />
+      </div>
+    </div>
+  </section>
+
+  <section class="secao-margem">
+    <h2>A competição</h2>
+    <div class="texto">
+      <p>Na primeira partida, com os motores a 6 V, o robô se moveu devagar e venceu. Para a segunda, a equipe elevou a tensão a 7,4 V e retirou metade das sapatas de borracha, em busca de mais torque e menos peso. Empurrado pela traseira, porém, o robô exigiu tanta corrente que o ESP32, alimentado pela mesma fonte dos motores, reiniciou no meio do confronto, e sem comando ele saiu da arena.</p>
+    </div>
+  </section>
+
+  <section class="secao-margem">
+    <h2>O programa</h2>
+    <div class="obra-conteudo">
+      <div class="texto">
+        <p>A tela do aplicativo tem dois controles deslizantes, um para cada esteira, com valores de −100 a 100. O programa converte cada valor em sentido de rotação e em velocidade, e repete a leitura continuamente, de modo que basta mover as esteiras em velocidades diferentes para que o robô faça a curva. O código está completo abaixo, sem a senha da rede.</p>
+        <p><a class="obra-link" href={url('/obras/0002/robo-tanque.ino')} download="robo-tanque.ino">Baixar o código</a></p>
+      </div>
+      <Code code={codigo.trim()} lang="cpp" theme="css-variables" class="codigo" />
+    </div>
+  </section>
+
+  <p class="obra-volta"><a href={url('/obras/')}>Voltar ao catálogo</a></p>
+</Base>

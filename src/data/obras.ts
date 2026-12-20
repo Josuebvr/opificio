@@ -2,7 +2,7 @@
  * Catálogo de obras. Cada trabalho entregue recebe o próximo número, em ordem.
  *
  * Uma entrada com `exemplo: true` aparece marcada como provisória e não conta para o número
- * da próxima obra. As obras 0002 a 0005 ainda não foram cadastradas.
+ * da próxima obra. As obras 0003 a 0005 ainda não foram cadastradas.
  */
 export type Obra = {
   numero: number;
@@ -13,6 +13,8 @@ export type Obra = {
   resumo: string;
   /** Endereço da obra, quando ela está na internet; mostra o link "Visitar o site". */
   link?: string;
+  /** Página própria da obra no site; mostra o link "Conhecer a obra". */
+  pagina?: string;
   exemplo?: boolean;
 };
 
@@ -24,6 +26,14 @@ export const OBRAS: Obra[] = [
     ano: '2026',
     resumo: 'Este site reúne projetos de arquitetura e de interiores assinados por Nicoly Cristine, e dedica a cada um deles uma página própria, em que as imagens são acompanhadas pelo texto que explica a sua concepção. O desenho parte da Bauhaus, escola que aproximou a arte da arquitetura e do ofício, e por isso as páginas se organizam em formas geométricas, cores primárias e letras de grande presença, que conduzem o visitante pelos projetos e lhe apresentam, ao mesmo tempo, a formação e o percurso de sua autora.',
     link: 'https://nicolycjorge.github.io/portifolio/',
+  },
+  {
+    numero: 2,
+    titulo: 'O Robô de Sumô',
+    selos: ['machina', 'forma', 'codex'],
+    ano: '2026',
+    resumo: 'O Robô Tanque foi construído pela equipe Target para o RoboQuest 2026, a competição de sumô de robôs da Universidade Paulista, e venceu a sua primeira partida. A estrutura e as esteiras foram impressas em 3D, e um ESP32 recebe pelo Wi-Fi os comandos do celular, com os quais o operador conduz cada esteira separadamente.',
+    pagina: '/obras/0002/',
   },
   {
     numero: 6,

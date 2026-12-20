@@ -1,0 +1,25 @@
+---
+/** Foto com legenda, em tamanhos adequados a cada tela. `larga`: ocupa a moldura inteira e carrega primeiro. */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  legenda: string;
+  larga?: boolean;
+}
+const { src, alt, legenda, larga = false } = Astro.props;
+const larguras = [400, 700, 1040].filter((l) => l < src.width).concat(src.width);
+---
+
+<figure class:list={['foto', { 'foto--larga': larga }]}>
+  <Image
+    src={src}
+    alt={alt}
+    widths={larguras}
+    sizes={larga ? '(max-width: 76rem) 92vw, 70rem' : '(max-width: 50rem) 92vw, 24rem'}
+    loading={larga ? 'eager' : 'lazy'}
+  />
+  <figcaption>{legenda}</figcaption>
+</figure>
