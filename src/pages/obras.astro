@@ -59,6 +59,8 @@ const faltam = Array.from({ length: maior }, (_, i) => i + 1).filter((n) => !obr
                 <dd class:list={{ 'a-definir': obra.selos.some(aDefinir) }}>{obra.selos.map(nomeDoSelo).join(', ')}</dd>
                 <dt>Ano</dt>
                 <dd class:list={{ 'a-definir': aDefinir(obra.ano) }}>{obra.ano}</dd>
+                <dt>Autor</dt>
+                <dd class:list={{ 'a-definir': aDefinir(obra.autor) }}>{obra.autor}</dd>
               </dl>
             </li>
           ))}

@@ -10,6 +10,8 @@ export type Obra = {
   /** ids dos selos em src/config.ts (codex, forma, machina...) ou texto livre; um ou mais. */
   selos: string[];
   ano: string;
+  /** Quem fez a obra. */
+  autor: string;
   resumo: string;
   /** Endereço da obra, quando ela está na internet; mostra o link "Visitar o site". */
   link?: string;
@@ -24,6 +26,7 @@ export const OBRAS: Obra[] = [
     titulo: 'O portfólio de Nicoly Cristine',
     selos: ['codex', 'signum'],
     ano: '2026',
+    autor: 'Josué Rios',
     resumo: 'Este site reúne projetos de arquitetura e de interiores assinados por Nicoly Cristine, e dedica a cada um deles uma página própria, em que as imagens são acompanhadas pelo texto que explica a sua concepção. O desenho parte da Bauhaus, escola que aproximou a arte da arquitetura e do ofício, e por isso as páginas se organizam em formas geométricas, cores primárias e letras de grande presença, que conduzem o visitante pelos projetos e lhe apresentam, ao mesmo tempo, a formação e o percurso de sua autora.',
     link: 'https://nicolycjorge.github.io/portifolio/',
   },
@@ -32,6 +35,7 @@ export const OBRAS: Obra[] = [
     titulo: 'O Robô de Sumô',
     selos: ['machina', 'forma', 'codex'],
     ano: '2026',
+    autor: 'Josué Rios',
     resumo: 'O Robô Tanque foi construído pela equipe Target para o RoboQuest 2026, a competição de sumô de robôs da Universidade Paulista, e venceu a sua primeira partida. A estrutura e as esteiras foram impressas em 3D, e um ESP32 recebe pelo Wi-Fi os comandos do celular, com os quais o operador conduz cada esteira separadamente.',
     pagina: '/obras/0002/',
   },
@@ -40,6 +44,7 @@ export const OBRAS: Obra[] = [
     titulo: 'A fonte do Opifício',
     selos: ['signum'],
     ano: '2026',
+    autor: 'Josué Rios',
     resumo: 'O nome do Opifício já era escrito com letras desenhadas para ele, e foi a partir dessas letras que se desenhou o restante do alfabeto, com os acentos da língua portuguesa e os sinais de pontuação. É com esta fonte que se compõem os títulos deste site e os números que identificam cada obra do catálogo.',
     pagina: '/obras/0006/',
   },
@@ -48,6 +53,7 @@ export const OBRAS: Obra[] = [
     titulo: 'O site do Opifício',
     selos: ['codex'],
     ano: '2026',
+    autor: 'Josué Rios',
     resumo: 'Este site foi concebido para reunir em um só lugar o trabalho do Opifício, e por isso apresenta os nossos serviços e guarda o catálogo das obras entregues. As letras do nome e os algarismos que numeram as obras pertencem a uma fonte desenhada para a marca, e dão a estas páginas a mesma assinatura que acompanhará tudo o que ainda vamos construir.',
   },
 ];
