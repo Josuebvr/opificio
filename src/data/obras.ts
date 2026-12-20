@@ -5,7 +5,7 @@ import { SELOS, numeroDeObra } from '../config';
  * Catálogo de obras. Cada trabalho entregue recebe o próximo número, em ordem.
  *
  * Uma entrada com `exemplo: true` aparece marcada como provisória e não conta para o número
- * da próxima obra. As obras 0003 e 0005 ainda não foram cadastradas.
+ * da próxima obra. A obra 0005 ainda não foi cadastrada.
  */
 export type Obra = {
   numero: number;
@@ -41,6 +41,15 @@ export const OBRAS: Obra[] = [
     autor: 'Josué Rios',
     resumo: 'O Robô Tanque foi construído pela equipe Target para o RoboQuest 2026, a competição de sumô de robôs da Universidade Paulista, e venceu a sua primeira partida. A estrutura e as esteiras foram impressas em 3D, e um ESP32 recebe pelo Wi-Fi os comandos do celular, com os quais o operador conduz cada esteira separadamente.',
     pagina: '/obras/0002/',
+  },
+  {
+    numero: 3,
+    titulo: 'Companheiro de Bolso',
+    selos: ['machina', 'codex', 'forma'],
+    ano: '2026',
+    autor: 'Josué Rios',
+    resumo: 'Este pequeno aparelho, com tela de papel eletrônico, grava pensamentos falados e os guarda por escrito, depois de transcrevê-los pela internet, e recebe de uma página as mensagens, as fotografias e as datas que devem aparecer na tela. O programa da placa foi escrito do início ao fim para ele, e a caixa que a protege foi impressa em 3D.',
+    pagina: '/obras/0003/',
   },
   {
     numero: 4,

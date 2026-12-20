@@ -1,0 +1,141 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Op from '../../../components/Op.astro';
+import Convite from '../../../components/Convite.astro';
+import Giro360 from '../../../components/Giro360.astro';
+import Foto from '../../../components/Foto.astro';
+import { url } from '../../../lib/url';
+import menu from '../../../obras/0003/menu.png';
+import frente from '../../../obras/0003/frente.jpg';
+import lateral from '../../../obras/0003/lateral.jpg';
+import base from '../../../obras/0003/base.jpg';
+import verso from '../../../obras/0003/verso.jpg';
+
+const ficha = [
+  ['Selos', 'Machina, Codex, Forma'],
+  ['Ano', '2026'],
+  ['Autor', 'Josué Rios'],
+  ['Placa', 'Waveshare ESP32-S3, com tela de papel eletrônico de 3,97 polegadas'],
+  ['Tela', '800 × 480 pontos em preto e branco, usada na vertical'],
+  ['Programa', 'C++, na plataforma Arduino'],
+  ['Voz', 'Transcrição pela API do Google Gemini'],
+  ['Página', 'HTML e JavaScript, publicada no GitHub Pages'],
+  ['Caixa', 'Impressa em 3D em uma Bambu Lab A1'],
+];
+
+const ligacoes = [
+  ['Aparelho e Google Gemini', 'O áudio das gravações e o texto transcrito', 'Wi-Fi, por conexão segura'],
+  ['Página e repositório privado', 'Mensagens, cartas, fotografias, datas e ajustes', 'Internet, com chave de acesso'],
+  ['Repositório e aparelho', 'As novidades da página e, de volta, o que já foi lido e a carga da bateria', 'Wi-Fi, a cada meia hora'],
+  ['Aparelho e serviço de clima', 'A temperatura da cidade, com a máxima e a mínima do dia', 'Wi-Fi'],
+  ['Página do projeto e aparelho', 'As versões novas do programa', 'Wi-Fi, a cada seis horas'],
+];
+---
+
+<Base titulo="Companheiro de Bolso" cartao="0003" descricao="O Companheiro de Bolso, pequeno aparelho com tela de papel eletrônico que grava pensamentos falados e os guarda por escrito: como funciona, como se conecta e a caixa em 3D.">
+  <header class="cabeca-pagina obra-cabeca">
+    <p class="obra-numero"><Op numero={3} /></p>
+    <h1>Companheiro de Bolso</h1>
+    <p class="lead">O Companheiro de Bolso é um pequeno aparelho com tela de papel eletrônico que grava pensamentos falados e os guarda por escrito. Basta um clique na roda lateral para iniciar a gravação, e o texto transcrito passa a ocupar a tela ao lado das mensagens, das fotografias e dos lembretes que chegam por uma página na internet.</p>
+  </header>
+
+  <Giro360
+    pasta={url('/obras/0003/giro')}
+    quadros={36}
+    modelo={url('/obras/0003/caixinha.glb')}
+    sombra={url('/obras/0003/caixinha-sombra.webp')}
+    largura={1200}
+    altura={600}
+    vista={{ alvoY: 5, distancia: 330, elevacao: 32, azimute: 40, chao: 200, perto: 150, longe: 420 }}
+    rotulo="Reconstrução em 3D do Companheiro de Bolso, com o menu na tela, visto por todos os lados."
+  >
+    Reconstrução em 3D a partir do arquivo usado na impressão da caixa.
+  </Giro360>
+
+  <section class="secao-margem obra-primeira-secao">
+    <h2>Ficha técnica</h2>
+    <dl class="ficha">
+      {ficha.map(([nome, valor]) => (
+        <div>
+          <dt>{nome}</dt>
+          <dd>{valor}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="secao-margem">
+    <h2>O menu</h2>
+    <div class="obra-conteudo obra-conteudo--tela">
+      <div class="texto">
+        <p>Ao ser ligado, o aparelho abre um menu de dezesseis blocos, percorrido pela roda da lateral, que se gira para escolher e se aperta para abrir. O cabeçalho traz uma saudação conforme a hora do dia, a data, a temperatura da cidade e a carga da bateria, e alguns blocos exibem avisos, como o número de mensagens ainda não lidas ou os dias que faltam para uma data marcada.</p>
+        <p>Os blocos reúnem os registros falados, separados em pensamentos, gratidões, tarefas e lembretes, e também o que chega da página, como mensagens, cartas e fotografias. Há ainda um resumo da semana, redigido a partir dos próprios registros, e uma seção de lembranças, que traz de volta o que foi gravado há uma semana, um mês ou um ano.</p>
+      </div>
+      <Foto src={menu} alt="Menu do aparelho, com a saudação, a data, o clima e dezesseis blocos: Gravar, Bichinho, Pensamentos, Mensagens, Cartas, Tarefas, Lembretes, Gratidão, Lembranças, Resumo, Contagens, Cupons, Carinho, Favoritos, Ajustes e Dormir" legenda="O menu, desenhado pelo programa do aparelho, com dados fictícios." />
+    </div>
+  </section>
+
+  <section class="secao-margem">
+    <h2>Da voz ao texto</h2>
+    <div class="texto">
+      <p>Um clique na roda inicia a gravação e outro a encerra, e nesse intervalo o microfone registra a fala a dezesseis mil amostras por segundo. O áudio segue pelo Wi-Fi diretamente para a API do Google Gemini, que devolve a transcrição palavra por palavra, sem resumir nem corrigir o que foi dito, e o aparelho a guarda na sua memória como uma nota datada.</p>
+      <p>Quando a gravação é uma lista de tarefas, o mesmo serviço converte a fala em itens curtos, um por linha, e quando é um lembrete, interpreta a data e a hora mencionadas, de modo que o aparelho desperta no momento marcado e toca um aviso sonoro. Sem conexão, as gravações aguardam numa fila e são transcritas assim que a rede retorna.</p>
+    </div>
+  </section>
+
+  <section class="secao-margem">
+    <h2>A página e os dados</h2>
+    <div class="obra-conteudo">
+      <div class="texto">
+        <p>As mensagens, as cartas, as fotografias e as datas marcadas são escritas em uma página publicada no GitHub Pages, que não guarda nada por conta própria e grava tudo em um repositório privado, de onde o aparelho busca as novidades a cada meia hora. O caminho de volta é o mesmo, e por ele a página sabe quando uma mensagem foi lida ou uma carta foi aberta.</p>
+        <p>As fotografias são convertidas ainda na página para os dois tons da tela, pelo pontilhado de Atkinson, que reproduz as passagens de luz e sombra com pontos pretos dispersos, e assim chegam ao aparelho prontas para serem exibidas.</p>
+      </div>
+      <div class="tabela-rolagem">
+        <table class="tabela">
+          <caption>O que passa por cada ligação</caption>
+          <thead><tr><th scope="col">Ligação</th><th scope="col">O que leva</th><th scope="col">Por onde</th></tr></thead>
+          <tbody>
+            {ligacoes.map(([nome, leva, meio]) => <tr><td>{nome}</td><td>{leva}</td><td>{meio}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao-margem">
+    <h2>A tela e a bateria</h2>
+    <div class="texto">
+      <p>A tela de papel eletrônico conserva a imagem sem consumir energia, e por isso o aparelho entra em repouso depois de um minuto e meio sem uso, retoma o menu ao toque de qualquer botão e prolonga a espera enquanto o acelerômetro indica que ele está sendo segurado. Em espera, o processador trabalha a 80 MHz e só passa a 240 MHz para gravar, tocar um som ou usar a rede, e entre as 23 horas e as 5 horas a tela de repouso deixa de se renovar.</p>
+      <p>Todos os desenhos, dos ícones do menu ao dachshund que serve de bichinho virtual, são gerados pelo próprio programa em pontos pretos e brancos, e as letras vêm das fontes Nunito e Caveat, convertidas para a resolução da tela.</p>
+    </div>
+  </section>
+
+  <section class="secao-margem">
+    <h2>As atualizações</h2>
+    <div class="texto">
+      <p>As versões novas do programa chegam pelo Wi-Fi. O aparelho consulta a página do projeto a cada seis horas e instala a atualização quando está parado e com carga suficiente, mas só a confirma depois que ela funciona sem erro, e se houver uma falha antes disso, retorna automaticamente à versão anterior.</p>
+    </div>
+  </section>
+
+  <section class="secao-margem">
+    <h2>A caixa</h2>
+    <div class="obra-conteudo">
+      <div class="texto">
+        <p>A placa fica protegida por uma caixa impressa em 3D, formada pela moldura da tela e pelo fundo, que se fecham com dois parafusos na extremidade inferior. As peças rosadas, impressas à parte, cobrem a roda e as teclas da lateral, e as aberturas da base dão acesso à entrada USB-C e ao cartão de memória.</p>
+        <p><a class="obra-link" href={url('/obras/0003/caixinha.3mf')} download="companheiro-de-bolso-caixa.3mf">Baixar o arquivo 3D (3MF, 1,7 MB)</a></p>
+      </div>
+      <div class="fotos fotos--retrato">
+        <Foto src={frente} alt="O aparelho visto de frente, com o menu aberto na tela e a caixa branca presa por dois parafusos de latão" legenda="O aparelho com o menu aberto." />
+        <Foto src={lateral} alt="O aparelho visto de lado, com os dois botões rosados na lateral direita" legenda="Os botões da lateral." />
+        <Foto src={base} alt="A extremidade inferior da caixa, com a entrada USB-C e a abertura do cartão de memória" legenda="A base, com a entrada USB-C e o cartão de memória." />
+        <Foto src={verso} alt="O fundo da caixa, branco, com frisos horizontais perto da base" legenda="O fundo da caixa." />
+      </div>
+    </div>
+  </section>
+
+  <Convite mensagem="Olá! Conheci o Companheiro de Bolso no site do Opifício e gostaria de conversar sobre um projeto.">
+    Se há um hábito que você gostaria de entregar a um aparelho feito sob medida, como anotar o que pensa ou lembrar o que precisa ser feito, conte-nos como ele acontece hoje, e nós estudaremos o objeto capaz de cumpri-lo e prepararemos um orçamento sem custo.
+  </Convite>
+
+  <p class="obra-volta"><a href={url('/obras/')}>Voltar ao catálogo</a></p>
+</Base>

@@ -8,7 +8,7 @@ Uso, dentro desta pasta (precisa do Chrome instalado e de internet, para fotogra
   uv run --with playwright,pillow python gerar.py            # tudo
   uv run --with playwright,pillow python gerar.py 0002 0004  # só as capas e os cartões destas obras
 
-Obra nova: acrescente o título em OBRAS e a composição em capa().
+Obra nova: acrescente o título em OBRAS e a composição em capa() (e, se quiser outro recorte no cartão, em quadro()).
 """
 import base64
 import io
@@ -28,6 +28,7 @@ NUMERO_DO_SITE = "document.querySelectorAll('.monograma-n').forEach(e => e.textC
 OBRAS = {
     '0001': 'O portfólio de Nicoly Cristine',
     '0002': 'O Robô de Sumô',
+    '0003': 'Companheiro de Bolso',
     '0004': 'Lubrisound',
     '0006': 'A fonte do Opifício',
     '0007': 'O site do Opifício',
@@ -74,6 +75,9 @@ def capa(nav, n: str) -> bytes:
     if n == '0002':
         robo = arquivo('public/obras/0002/giro/00.webp')
         return fotografar(nav, f'<body style="background:{PAINEL}"><img class="abs" src="{robo}" style="width:1380px;left:-105px;top:52px">')
+    if n == '0003':
+        caixa = arquivo('public/obras/0003/giro/00.webp')
+        return fotografar(nav, f'<body style="background:{PAINEL}"><img class="abs" src="{caixa}" style="width:1800px;left:-315px;top:-88px">')
     if n == '0004':
         tela = lambda nome, x, y: (
             f'<img class="abs" src="{arquivo(f"src/obras/0004/{nome}.webp")}" '
@@ -103,6 +107,9 @@ def quadro(nav, n: str, capa_pronta: bytes) -> str:
     elif n == '0002':
         robo = arquivo('public/obras/0002/giro/00.webp')
         png = fotografar(nav, f'<body style="background:{PAINEL}"><img class="abs" src="{robo}" style="width:880px;left:-112px;top:88px">', **medidas)
+    elif n == '0003':
+        caixa = arquivo('public/obras/0003/giro/00.webp')
+        png = fotografar(nav, f'<body style="background:{PAINEL}"><img class="abs" src="{caixa}" style="width:960px;left:-200px;top:44px">', **medidas)
     elif n == '0006':
         png = fotografar(nav, f'''<body style="background:{TINTA};color:{PAPEL}">
           <div class="abs" style="left:44px;top:-18px;font-size:470px;line-height:1">Ag</div>

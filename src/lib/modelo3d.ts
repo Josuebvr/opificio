@@ -13,11 +13,24 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
 const GRAU = Math.PI / 180;
-/** Mesmo enquadramento da imagem de capa, para a troca não dar salto. */
-const ALVO = new Vector3(0, 37, 0);
-const DISTANCIA = 585;
-const POLAR = (90 - 13) * GRAU;
-const AZIMUTE = -35 * GRAU;
+
+/**
+ * Enquadramento de cada modelo, igual ao das imagens do giro, para a troca não dar salto.
+ * Medidas em milímetros e ângulos em graus; o azimute é o do quadro 00.
+ */
+export type Vista = {
+  alvoY: number;
+  distancia: number;
+  elevacao: number;
+  azimute: number;
+  /** Lado do quadrado da sombra no chão. */
+  chao: number;
+  perto: number;
+  longe: number;
+};
+
+/** O Robô de Sumô, a primeira obra com 3D. */
+export const VISTA_PADRAO: Vista = { alvoY: 37, distancia: 585, elevacao: 13, azimute: -35, chao: 430, perto: 260, longe: 700 };
 
 /** PETG translúcido: linhas das camadas e, na carcaça, a retícula do preenchimento. */
 function petg(carcaca: boolean) {
@@ -54,6 +67,11 @@ const MATERIAIS: Record<string, () => Material> = {
   mola: () => new MeshStandardMaterial({ color: 0x4a4642, metalness: 0.9, roughness: 0.42 }),
   plastico: () => new MeshPhysicalMaterial({ color: 0x0c0c0d, roughness: 0.42, clearcoat: 0.2 }),
   branco: () => new MeshStandardMaterial({ color: 0xf2f2f2, roughness: 0.6 }),
+  // Op. 0003: a caixinha em PLA branco, os botões em PLA rosa e o vidro do papel eletrônico
+  caixa: () => new MeshPhysicalMaterial({ color: 0xf3f2ee, roughness: 0.72, sheen: 0.3, sheenColor: new Color(0xffffff), sheenRoughness: 0.8 }),
+  rosa: () => new MeshPhysicalMaterial({ color: 0xf0a49b, roughness: 0.66, sheen: 0.3, sheenColor: new Color(0xffe4de) }),
+  painel: () => new MeshPhysicalMaterial({ color: 0xd9d9d3, roughness: 0.32, clearcoat: 0.6, clearcoatRoughness: 0.2 }),
+  placa: () => new MeshStandardMaterial({ color: 0x2a2b2d, roughness: 0.7 }),
 };
 
 export type Modelo3D = { aproximar(fator: number): void };
@@ -63,7 +81,12 @@ export async function montarModelo(
   modelo: string,
   sombra: string,
   aoTocar: () => void,
+  vista: Vista = VISTA_PADRAO,
 ): Promise<Modelo3D> {
+  const ALVO = new Vector3(0, vista.alvoY, 0);
+  const DISTANCIA = vista.distancia;
+  const POLAR = (90 - vista.elevacao) * GRAU;
+  const AZIMUTE = vista.azimute * GRAU;
   const renderer = new WebGLRenderer({ antialias: true, alpha: true });
   const tela = renderer.domElement;
   try {
@@ -84,12 +107,13 @@ export async function montarModelo(
     cena.environmentIntensity = 0.28;
     pmrem.dispose();
 
-    // As malhas trazem só um lado da esteira e da suspensão; o outro é o reflexo dele.
+    // No robô, as malhas trazem só um lado da esteira e da suspensão; o outro é o reflexo dele.
     const lado = gltf.scene.getObjectByName('lado');
-    if (!lado) throw new Error('modelo sem o grupo "lado"');
-    const outro = lado.clone();
-    outro.scale.z *= -1;
-    lado.parent!.add(outro);
+    if (lado) {
+      const outro = lado.clone();
+      outro.scale.z *= -1;
+      lado.parent!.add(outro);
+    }
     const prontos: Record<string, Material> = {};
     gltf.scene.traverse((o) => {
       if (!(o instanceof Mesh)) return;
@@ -97,11 +121,14 @@ export async function montarModelo(
       if (nome in MATERIAIS) prontos[nome] ??= MATERIAIS[nome]();
       o.material = prontos[nome] ?? o.material;
       o.castShadow = o.receiveShadow = true;
+      // Imagem desenhada no modelo (a tela da Op. 0003): nítida também quando vista de lado.
+      const { map } = o.material as MeshStandardMaterial;
+      if (map) map.anisotropy = renderer.capabilities.getMaxAnisotropy();
     });
     cena.add(gltf.scene);
 
     const chao = new Mesh(
-      new PlaneGeometry(430, 430),
+      new PlaneGeometry(vista.chao, vista.chao),
       new MeshBasicMaterial({ map: texturaSombra, transparent: true, depthWrite: false, toneMapped: false }),
     );
     chao.rotation.x = -Math.PI / 2;
@@ -131,7 +158,7 @@ export async function montarModelo(
     }
 
     const camera = new PerspectiveCamera(19, 2, 60, 1600);
-    // Na tela estreita o palco é mais alto que largo: um passo atrás, para o robô caber ao girar.
+    // Na tela estreita o palco é mais alto que largo: um passo atrás, para o objeto caber ao girar.
     camera.position.setFromSpherical(new Spherical(DISTANCIA * (estreita ? 1.1 : 1), POLAR, AZIMUTE)).add(ALVO);
 
     const controles = new OrbitControls(camera, tela);
@@ -140,8 +167,8 @@ export async function montarModelo(
     controles.enableDamping = true;
     controles.dampingFactor = 0.07;
     controles.rotateSpeed = 0.9;
-    controles.minDistance = 260;
-    controles.maxDistance = 700;
+    controles.minDistance = vista.perto;
+    controles.maxDistance = vista.longe;
     controles.minPolarAngle = 12 * GRAU;
     controles.maxPolarAngle = 89 * GRAU;
     controles.mouseButtons = { LEFT: MOUSE.ROTATE, MIDDLE: null, RIGHT: null };
@@ -170,7 +197,7 @@ export async function montarModelo(
       camera.updateProjectionMatrix();
       renderer.render(cena, camera);
     };
-    // As luzes e o robô não se mexem: as sombras são calculadas uma vez.
+    // As luzes e o objeto não se mexem: as sombras são calculadas uma vez.
     await renderer.compileAsync(cena, camera);
     medir();
     renderer.shadowMap.autoUpdate = false;
@@ -210,7 +237,7 @@ export async function montarModelo(
 
     palco.append(tela);
 
-    // Uma volta lenta, uma vez só, para mostrar que o robô gira.
+    // Uma volta lenta, uma vez só, para mostrar que o objeto gira.
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const inicio = performance.now();
       let feito = 0;

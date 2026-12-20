@@ -757,6 +757,9 @@ em::after {
 .fotos--eletronica {
   grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
 }
+.fotos--retrato .foto:not(.diagrama) img {
+  aspect-ratio: 3 / 4;
+}
 .fotos--eletronica .foto:not(.diagrama) img {
   aspect-ratio: auto;
 }

@@ -15,11 +15,13 @@ interface Props {
   /** Endereços do modelo .glb e da imagem da sombra no chão. */
   modelo: string;
   sombra: string;
+  /** Enquadramento do modelo, igual ao das imagens (ver lib/modelo3d.ts); sem ele, o do robô. */
+  vista?: import('../lib/modelo3d').Vista;
 }
-const { pasta, quadros, largura, altura, rotulo, modelo, sombra } = Astro.props;
+const { pasta, quadros, largura, altura, rotulo, modelo, sombra, vista } = Astro.props;
 ---
 
-<giro-360 class="giro" data-pasta={pasta} data-quadros={quadros} data-modelo={modelo} data-sombra={sombra}>
+<giro-360 class="giro" data-pasta={pasta} data-quadros={quadros} data-modelo={modelo} data-sombra={sombra} data-vista={vista ? JSON.stringify(vista) : undefined}>
   <figure class="foto">
     <div class="giro-palco" style={`--proporcao:${largura}/${altura}`}>
       <img src={`${pasta}/00.webp`} width={largura} height={altura} alt={rotulo} draggable="false" />
@@ -46,8 +48,8 @@ const { pasta, quadros, largura, altura, rotulo, modelo, sombra } = Astro.props;
       const abrir = async () => {
         try {
           const { montarModelo } = await import('../lib/modelo3d');
-          const { modelo, sombra } = this.dataset;
-          const controle = await montarModelo(palco, modelo!, sombra!, tocar);
+          const { modelo, sombra, vista } = this.dataset;
+          const controle = await montarModelo(palco, modelo!, sombra!, tocar, vista ? JSON.parse(vista) : undefined);
           palco.setAttribute('role', 'application');
           palco.setAttribute('aria-label', `${capa.alt} Use as setas para girar, mais e menos para aproximar.`);
           for (const botao of this.querySelectorAll<HTMLButtonElement>('.giro-zoom button'))
