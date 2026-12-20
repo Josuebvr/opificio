@@ -1,0 +1,4 @@
+# O svgo, usado pelo Astro só na montagem do site, ainda pede uma versão do css-what com alerta de segurança
+# (GHSA-9j36-46c5-8qff). Retire esta linha quando o Astro trouxer a versão corrigida.
+overrides:
+  css-what: '>=8.1.0'

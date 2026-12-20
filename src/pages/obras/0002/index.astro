@@ -2,6 +2,7 @@
 import { Code } from 'astro:components';
 import Base from '../../../layouts/Base.astro';
 import Op from '../../../components/Op.astro';
+import Convite from '../../../components/Convite.astro';
 import Giro360 from '../../../components/Giro360.astro';
 import Foto from '../../../components/Foto.astro';
 import DiagramaRobo from '../../../obras/0002/Diagrama.astro';
@@ -37,7 +38,7 @@ const ligacoes = [
 ];
 ---
 
-<Base titulo="O Robô de Sumô" descricao="O Robô Tanque, construído para o RoboQuest 2026: fotos, projeto mecânico, eletrônica e código do programa.">
+<Base titulo="O Robô de Sumô" cartao="0002" descricao="O Robô Tanque, construído para o RoboQuest 2026: fotos, projeto mecânico, eletrônica e código do programa.">
   <header class="cabeca-pagina obra-cabeca">
     <p class="obra-numero"><Op numero={2} /></p>
     <h1>O Robô de Sumô</h1>
@@ -72,7 +73,7 @@ const ligacoes = [
     <div class="obra-conteudo">
       <div class="texto">
         <p>Toda a estrutura foi impressa em 3D, da carcaça aos elos que formam as esteiras, em camadas de 0,12 mm, e só a carcaça levou vinte e quatro horas para ficar pronta. De cada lado, uma roda dentada move a esteira, que se mantém assentada no piso graças às rodas de apoio, montadas sobre balancins com molas de aço, e que recebeu na face externa tiras de borracha para aderir à madeira da arena.</p>
-        <p><a class="obra-link" href={url('/obras/0002/robo-tanque.3mf')} download="robo-tanque.3mf">Baixar o arquivo 3D</a></p>
+        <p><a class="obra-link" href={url('/obras/0002/robo-tanque.3mf')} download="robo-tanque.3mf">Baixar o arquivo 3D (3MF, 16 MB)</a></p>
       </div>
       <Foto src={lateral} alt="Vista lateral do robô, com a esteira articulada, a roda dentada, as rodas de apoio e as molas da suspensão" legenda="Vista lateral, com a suspensão de balancins e molas." larga />
       <div class="fotos fotos--panorama">
@@ -135,6 +136,10 @@ const ligacoes = [
       <Code code={codigo.trim()} lang="cpp" theme="css-variables" class="codigo" />
     </div>
   </section>
+
+  <Convite mensagem="Olá! Conheci o Robô de Sumô no site do Opifício e gostaria de conversar sobre um projeto.">
+    Se você precisa de um aparelho que reúna estrutura, circuito e programa, conte-nos para que ele deve servir, e nós estudaremos o seu pedido e prepararemos um orçamento sem custo.
+  </Convite>
 
   <p class="obra-volta"><a href={url('/obras/')}>Voltar ao catálogo</a></p>
 </Base>

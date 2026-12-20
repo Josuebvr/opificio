@@ -1,0 +1,17 @@
+---
+/** Convite para conversar, no fim das páginas. O texto vai no conteúdo; `mensagem` é a que abre no WhatsApp. */
+import ContatoRapido from './ContatoRapido.astro';
+
+interface Props {
+  mensagem?: string;
+}
+const { mensagem } = Astro.props;
+---
+
+<section class="secao-margem">
+  <h2>Fale com a gente</h2>
+  <div class="texto">
+    <p><slot /></p>
+    <ContatoRapido mensagem={mensagem} />
+  </div>
+</section>

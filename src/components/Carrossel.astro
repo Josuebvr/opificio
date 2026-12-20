@@ -1,0 +1,244 @@
+---
+/**
+ * As obras do catálogo, passando sozinhas na página inicial. Param quando o mouse, o dedo ou o foco do
+ * teclado está sobre elas, e o botão "Pausar" as detém de vez. Quem pede menos movimento no sistema, ou
+ * está sem JavaScript, recebe a mesma fila parada, que se desliza com o dedo.
+ */
+import { Image } from 'astro:assets';
+import Op from './Op.astro';
+import { ancoraDaObra, capaDaObra, obrasPublicadas, selosDaObra } from '../data/obras';
+import { url } from '../lib/url';
+
+// Primeiro as obras com página própria; em cada grupo, da mais recente para a mais antiga.
+const emOrdem = obrasPublicadas().sort((a, b) => Number(!!b.pagina) - Number(!!a.pagina));
+const obras = emOrdem.flatMap((obra) => {
+  const capa = capaDaObra(obra);
+  return capa ? [{ ...obra, capa, href: url(obra.pagina ?? `/obras/#${ancoraDaObra(obra)}`) }] : [];
+});
+---
+
+<section class="carrossel-secao" aria-labelledby="nossas-obras">
+  <div class="carrossel-cabeca">
+    <h2 id="nossas-obras">Obras</h2>
+    <a class="obra-link" href={url('/obras/')}>Ver o catálogo</a>
+  </div>
+  <obras-carrossel>
+    <ul class="carrossel">
+      {obras.map((obra) => (
+        <li>
+          <a href={obra.href}>
+            <Image src={obra.capa} alt="" widths={[400, 700, 1200]} sizes="(max-width: 44rem) 80vw, 32rem" loading="lazy" draggable="false" />
+            <span class="carrossel-numero"><Op numero={obra.numero} /></span>
+            <span class="carrossel-titulo">{obra.titulo}</span>
+            <span class="carrossel-selos">{selosDaObra(obra)}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="carrossel-controles" hidden>
+      <button type="button" data-passo="-1" aria-label="Obra anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 3 5.5 8l5 5" /></svg></button>
+      <button type="button" data-passo="1" aria-label="Próxima obra"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5.5 3 5 5-5 5" /></svg></button>
+      <button type="button" data-pausar>Pausar</button>
+    </div>
+  </obras-carrossel>
+</section>
+
+<script>
+  const INTERVALO = 4000;
+  /** Depois que o dedo sai, espera um pouco antes de continuar. */
+  const DESCANSO = 3000;
+
+  class ObrasCarrossel extends HTMLElement {
+    connectedCallback() {
+      const fila = this.querySelector<HTMLElement>('.carrossel')!;
+      const originais = [...fila.children] as HTMLElement[];
+      if (originais.length < 2) return;
+      const controles = this.querySelector<HTMLElement>('.carrossel-controles')!;
+      const pausar = this.querySelector<HTMLButtonElement>('[data-pausar]')!;
+      const semMovimento = matchMedia('(prefers-reduced-motion: reduce)');
+
+      // Uma segunda volta igual à primeira: da última obra se passa à primeira sem rebobinar.
+      const copias = originais.map((item) => {
+        const copia = item.cloneNode(true) as HTMLElement;
+        copia.setAttribute('aria-hidden', 'true');
+        copia.querySelector('a')!.tabIndex = -1;
+        return copia;
+      });
+      fila.append(...copias);
+
+      const volta = () => copias[0].offsetLeft - originais[0].offsetLeft;
+      const largura = () => originais[1].offsetLeft - originais[0].offsetLeft;
+      const ir = (x: number, suave: boolean) =>
+        fila.scrollTo({ left: x, behavior: suave && !semMovimento.matches ? 'smooth' : 'instant' });
+
+      const andar = (passo: number) => {
+        const total = volta();
+        let n = Math.round(fila.scrollLeft / largura());
+        // Troca pela cópia idêntica antes de andar, para nunca chegar ao fim da fila.
+        if (passo > 0 && n >= originais.length) ir(largura() * (n -= originais.length), false);
+        if (passo < 0 && n <= 0) ir(total + largura() * n, false), (n += originais.length);
+        ir(largura() * (n + passo), true);
+      };
+
+      let parado = false; // pelo botão
+      let mouse = false;
+      let dedo = false;
+      let visivel = false;
+      let relogio = 0;
+      const agendar = (espera = INTERVALO) => {
+        clearTimeout(relogio);
+        const foco = fila.matches(':has(:focus-visible)');
+        if (parado || mouse || dedo || foco || !visivel || document.hidden || semMovimento.matches) return;
+        relogio = window.setTimeout(() => {
+          andar(1);
+          agendar();
+        }, espera);
+      };
+
+      fila.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        mouse = true;
+        agendar();
+      });
+      fila.addEventListener('pointerleave', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        mouse = false;
+        agendar();
+      });
+      // Com o dedo, o navegador assume o arrasto e cancela o pointer; os eventos de toque seguem até o fim.
+      fila.addEventListener('touchstart', () => { dedo = true; agendar(); }, { passive: true });
+      for (const fim of ['touchend', 'touchcancel'] as const)
+        fila.addEventListener(fim, (e) => { dedo = e.touches.length > 0; agendar(DESCANSO + INTERVALO); }, { passive: true });
+      fila.addEventListener('focusin', () => agendar());
+      fila.addEventListener('focusout', () => setTimeout(agendar));
+      document.addEventListener('visibilitychange', () => agendar());
+      new IntersectionObserver(([i]) => { visivel = i.isIntersecting; agendar(); }, { threshold: 0.3 }).observe(fila);
+
+      // Quem desliza com o dedo até a segunda volta recomeça da primeira.
+      fila.addEventListener('scrollend', () => {
+        if (!dedo && fila.scrollLeft > volta() + 1) ir(fila.scrollLeft - volta(), false);
+      });
+
+      for (const botao of controles.querySelectorAll<HTMLButtonElement>('[data-passo]'))
+        botao.addEventListener('click', () => {
+          andar(Number(botao.dataset.passo));
+          agendar(DESCANSO + INTERVALO);
+        });
+      pausar.addEventListener('click', () => {
+        parado = !parado;
+        pausar.textContent = parado ? 'Continuar' : 'Pausar';
+        agendar();
+      });
+      const ajustarPausa = () => {
+        pausar.hidden = semMovimento.matches;
+        agendar();
+      };
+      semMovimento.addEventListener('change', ajustarPausa);
+      ajustarPausa();
+      controles.hidden = false;
+    }
+  }
+  customElements.define('obras-carrossel', ObrasCarrossel);
+</script>
+
+<style>
+  .carrossel-secao {
+    margin-bottom: var(--espaco-secao);
+    padding-top: clamp(2rem, 4vw, 2.75rem);
+    border-top: 2px solid var(--fg);
+  }
+  .carrossel-cabeca {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .carrossel-cabeca h2 {
+    font-size: var(--t-30);
+  }
+  obras-carrossel {
+    display: block;
+  }
+  .carrossel {
+    position: relative;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(80%, 32rem);
+    gap: clamp(1rem, 2.5vw, 2rem);
+    margin: clamp(1.5rem, 3vw, 2rem) 0 0;
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .carrossel li {
+    scroll-snap-align: start;
+  }
+  .carrossel a {
+    display: grid;
+    gap: 0.25rem;
+    color: var(--fg);
+    text-decoration: none;
+  }
+  .carrossel a:focus-visible {
+    outline-offset: -2px;
+  }
+  .carrossel img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 0.75rem;
+    border-radius: 2px;
+  }
+  .carrossel-numero {
+    color: var(--accent);
+    font-size: var(--t-24);
+    line-height: 1.2;
+  }
+  .carrossel-titulo {
+    font-size: var(--t-24);
+    line-height: 1.2;
+  }
+  .carrossel a:hover .carrossel-titulo {
+    text-decoration: underline 1px;
+    text-underline-offset: 0.2em;
+  }
+  .carrossel-selos {
+    font-size: var(--t-16);
+    color: var(--fg-soft);
+  }
+  .carrossel-controles {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+  .carrossel-controles[hidden],
+  .carrossel-controles button[hidden] {
+    display: none;
+  }
+  .carrossel-controles button {
+    display: grid;
+    place-items: center;
+    min-width: 2.75rem;
+    height: 2.75rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--field);
+    color: var(--fg);
+    font: 400 var(--t-16) / 1 var(--font-body);
+    cursor: pointer;
+  }
+  .carrossel-controles button:hover {
+    border-color: var(--accent);
+  }
+  .carrossel-controles svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+  }
+</style>

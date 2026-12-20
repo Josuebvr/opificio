@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import Op from '../../../components/Op.astro';
+import Convite from '../../../components/Convite.astro';
 import Foto from '../../../components/Foto.astro';
 import Diagrama from '../../../obras/0004/Diagrama.astro';
 import { url } from '../../../lib/url';
@@ -33,7 +34,7 @@ const ligacoes = [
 ];
 ---
 
-<Base titulo="Lubrisound" descricao="O Lubrisound, aplicativo que monta planos de lubrificação industrial por voz: como funciona e como se liga aos outros sistemas.">
+<Base titulo="Lubrisound" cartao="0004" descricao="O Lubrisound, aplicativo que monta planos de lubrificação industrial por voz: como funciona e como se liga aos outros sistemas.">
   <header class="cabeca-pagina obra-cabeca">
     <p class="obra-numero"><Op numero={4} /></p>
     <h1 class="titulo-com-logo"><img src={url('/obras/0004/logo.svg')} alt="" width="100" height="100" />Lubrisound</h1>
@@ -135,6 +136,10 @@ const ligacoes = [
       <Foto src={ficha} alt="Ficha de um ventilador de exemplo, com os serviços de engraxar mancais e motor" legenda="A ficha aberta pela etiqueta." />
     </div>
   </section>
+
+  <Convite mensagem="Olá! Conheci o Lubrisound no site do Opifício e gostaria de conversar sobre um projeto.">
+    Se o seu trabalho também depende de registros feitos à mão, conte-nos como eles são realizados hoje, e nós estudaremos o programa que pode assumi-los e prepararemos um orçamento sem custo.
+  </Convite>
 
   <p class="obra-volta"><a href={url('/obras/')}>Voltar ao catálogo</a></p>
 </Base>

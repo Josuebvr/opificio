@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Convite from '../components/Convite.astro';
 import { NOME, LEMA, EQUIPE } from '../config';
 import { url } from '../lib/url';
 
@@ -82,4 +83,8 @@ const aDefinir = (texto: string) => texto.startsWith('[');
       }
     </div>
   </section>
+
+  <Convite>
+    Conte-nos o que você deseja construir ou o problema que precisa resolver, e nós estudaremos o seu pedido com atenção e prepararemos um orçamento sem custo.
+  </Convite>
 </Base>

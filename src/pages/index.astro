@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Logotipo from '../components/Logotipo.astro';
 import Monograma from '../components/Monograma.astro';
 import ContatoRapido from '../components/ContatoRapido.astro';
+import Carrossel from '../components/Carrossel.astro';
 import Porta from '../components/Porta.astro';
 import { LEMA, SELOS, linkWhatsapp } from '../config';
 import { proximaObra } from '../data/obras';
@@ -27,6 +28,8 @@ const proxima = proximaObra();
       <a class="botao" href={linkWhatsapp()} target="_blank" rel="noopener">Encomendar uma obra</a>
     </div>
   </section>
+
+  <Carrossel />
 
   <section class="portas" aria-labelledby="o-que-fazemos">
     <h2 id="o-que-fazemos">O que fazemos</h2>

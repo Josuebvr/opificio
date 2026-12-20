@@ -62,7 +62,7 @@ export type Selo = {
   descritivo: string;
   /** Frase da "porta" na página inicial. Aceita HTML simples. */
   frase: string;
-  /** Texto do link que leva ao formulário com este assunto já escolhido. */
+  /** Texto do link que abre o WhatsApp com este serviço já citado na mensagem. */
   chamada: string;
 };
 

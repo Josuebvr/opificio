@@ -1,13 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import Op from '../components/Op.astro';
-import { SELOS, linkWhatsapp } from '../config';
-import { OBRAS } from '../data/obras';
+import { Image } from 'astro:assets';
+import { linkWhatsapp } from '../config';
+import { OBRAS, ancoraDaObra, capaDaObra, selosDaObra } from '../data/obras';
 import { url } from '../lib/url';
 
-const selos = SELOS;
-const nomeDoSelo = (selo: string) => selos.find((s) => s.id === selo)?.nome ?? selo;
-const obras = [...OBRAS].sort((a, b) => b.numero - a.numero);
+const obras = [...OBRAS].sort((a, b) => b.numero - a.numero).map((obra) => ({ ...obra, capa: capaDaObra(obra) }));
 const soExemplos = obras.length > 0 && obras.every((o) => o.exemplo);
 const aDefinir = (texto: string) => texto.startsWith('[');
 // Números abaixo da maior obra que ainda não têm cadastro (ex.: 0003 e 0005).
@@ -35,12 +34,15 @@ const faltam = Array.from({ length: maior }, (_, i) => i + 1).filter((n) => !obr
           <p class="aviso-exemplo a-definir">[Exemplos de formato. As obras reais entram aqui.]</p>
         )}
         <ol class="catalogo" reversed>
-          {obras.map((obra) => (
-            <li class:list={['obra', { 'obra--exemplo': obra.exemplo }]}>
-              <p class="obra-numero">
-                <Op numero={obra.numero} />
-              </p>
+          {obras.map((obra, i) => (
+            <li id={ancoraDaObra(obra)} class:list={['obra', { 'obra--exemplo': obra.exemplo }]}>
+              <div class="obra-capa">
+                {obra.capa && <Image src={obra.capa} alt="" widths={[400, 700, 1200]} sizes="(max-width: 44rem) 92vw, 22rem" loading={i ? 'lazy' : 'eager'} />}
+              </div>
               <div class="obra-corpo">
+                <p class="obra-numero">
+                  <Op numero={obra.numero} />
+                </p>
                 <h2 class:list={['obra-titulo', { 'a-definir': aDefinir(obra.titulo) }]}>{obra.titulo}</h2>
                 <p class:list={['obra-resumo', { 'a-definir': aDefinir(obra.resumo) }]}>{obra.resumo}</p>
                 {obra.pagina && (
@@ -56,7 +58,7 @@ const faltam = Array.from({ length: maior }, (_, i) => i + 1).filter((n) => !obr
               </div>
               <dl class="obra-ficha">
                 <dt>{obra.selos.length > 1 ? 'Selos' : 'Selo'}</dt>
-                <dd class:list={{ 'a-definir': obra.selos.some(aDefinir) }}>{obra.selos.map(nomeDoSelo).join(', ')}</dd>
+                <dd class:list={{ 'a-definir': obra.selos.some(aDefinir) }}>{selosDaObra(obra)}</dd>
                 <dt>Ano</dt>
                 <dd class:list={{ 'a-definir': aDefinir(obra.ano) }}>{obra.ano}</dd>
                 <dt>Autor</dt>

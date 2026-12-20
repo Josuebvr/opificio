@@ -1,3 +1,6 @@
+import type { ImageMetadata } from 'astro';
+import { SELOS, numeroDeObra } from '../config';
+
 /**
  * Catálogo de obras. Cada trabalho entregue recebe o próximo número, em ordem.
  *
@@ -66,6 +69,17 @@ export const OBRAS: Obra[] = [
     resumo: 'Este site foi concebido para reunir em um só lugar o trabalho do Opifício, e por isso apresenta os nossos serviços e guarda o catálogo das obras entregues. As letras do nome e os algarismos que numeram as obras pertencem a uma fonte desenhada para a marca, e dão a estas páginas a mesma assinatura que acompanhará tudo o que ainda vamos construir.',
   },
 ];
+
+/** Capas 3:2, em src/obras/<número>/capa.webp, geradas por marca/capas/gerar.py. */
+const capas = import.meta.glob<ImageMetadata>('../obras/*/capa.webp', { eager: true, import: 'default' });
+
+export const capaDaObra = (o: Obra): ImageMetadata | undefined => capas[`../obras/${numeroDeObra(o.numero)}/capa.webp`];
+
+export const ancoraDaObra = (o: Obra) => `op-${numeroDeObra(o.numero)}`;
+
+/** Nomes dos selos da obra: "Machina, Forma, Codex". */
+export const selosDaObra = (o: Obra) =>
+  o.selos.map((id) => SELOS.find((s) => s.id === id)?.nome ?? id).join(', ');
 
 /** Obras reais, da mais recente para a mais antiga. */
 export const obrasPublicadas = () =>

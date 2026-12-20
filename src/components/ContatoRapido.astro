@@ -1,8 +1,13 @@
 ---
-/** Contato de um clique pelo WhatsApp. Número e mensagem em CONTATO (src/config.ts). */
+/** Contato de um clique pelo WhatsApp. Número e mensagem padrão em CONTATO (src/config.ts). */
 import { linkWhatsapp } from '../config';
+
+interface Props {
+  mensagem?: string;
+}
+const { mensagem } = Astro.props;
 ---
 
 <div class="contato-rapido">
-  <a class="botao" href={linkWhatsapp()} target="_blank" rel="noopener">Conversar no WhatsApp</a>
+  <a class="botao" href={linkWhatsapp(mensagem)} target="_blank" rel="noopener">Conversar no WhatsApp</a>
 </div>

@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import Op from '../../../components/Op.astro';
+import Convite from '../../../components/Convite.astro';
 import { url } from '../../../lib/url';
 
 const ficha = [
@@ -25,7 +26,7 @@ const conjunto = [
 ].map(([nome, sinais]) => ({ nome, sinais: [...sinais] }));
 ---
 
-<Base titulo="A fonte do Opifício" descricao="A Op. 0006, fonte oficial do Opifício: o desenho das letras, o conjunto de caracteres e o arquivo para baixar.">
+<Base titulo="A fonte do Opifício" cartao="0006" descricao="A Op. 0006, fonte oficial do Opifício: o desenho das letras, o conjunto de caracteres e o arquivo para baixar.">
   <header class="cabeca-pagina obra-cabeca">
     <p class="obra-numero"><Op numero={6} /></p>
     <h1>A fonte do Opifício</h1>
@@ -99,6 +100,10 @@ const conjunto = [
       <p><a class="obra-link" href={url('/obras/0006/op0006.zip')} download="op0006.zip">Baixar a fonte</a></p>
     </div>
   </section>
+
+  <Convite mensagem="Olá! Conheci a fonte do Opifício pelo site e gostaria de conversar sobre um projeto.">
+    Se você deseja uma identidade visual própria, conte-nos a história da sua marca, e nós estudaremos o seu pedido e prepararemos um orçamento sem custo.
+  </Convite>
 
   <p class="obra-volta"><a href={url('/obras/')}>Voltar ao catálogo</a></p>
 </Base>

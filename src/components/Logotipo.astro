@@ -1,10 +1,5 @@
 ---
 /** Logotipo em texto vivo. O espaço entre as letras vem do kerning da própria fonte, a Op.0006. */
-interface Props {
-  peso?: 'regular' | 'bold';
-  class?: string;
-}
-const { peso = 'regular', class: classe } = Astro.props;
 ---
 
-<span class:list={['logotipo', `logotipo--${peso}`, classe]}>Opifício</span>
+<span class="logotipo">Opifício</span>
