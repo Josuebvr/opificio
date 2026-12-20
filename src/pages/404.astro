@@ -4,12 +4,12 @@ import Monograma from '../components/Monograma.astro';
 import { url } from '../lib/url';
 ---
 
-<Base titulo="Página não encontrada" descricao="Esta página não existe.">
+<Base titulo="Página não encontrada" descricao="Este endereço não corresponde a nenhuma página do Opifício.">
   <section class="perdido">
     <Monograma numero={404} />
     <div class="perdido-texto">
-      <h1>Nenhuma obra com este número.</h1>
-      <p>O endereço não corresponde a nenhuma página. Verifique se foi digitado corretamente ou use um dos links abaixo:</p>
+      <h1>Esta página não foi encontrada</h1>
+      <p>O endereço que você procurou não corresponde a nenhuma página do site, e por isso sugerimos que verifique se ele foi digitado corretamente ou continue a visita por um destes caminhos:</p>
       <ul class="perdido-links">
         <li><a href={url('/')}>Início</a></li>
         <li><a href={url('/obras/')}>Obras</a></li>

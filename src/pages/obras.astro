@@ -14,10 +14,10 @@ const maior = Math.max(0, ...obras.map((o) => o.numero));
 const faltam = Array.from({ length: maior }, (_, i) => i + 1).filter((n) => !obras.some((o) => o.numero === n));
 ---
 
-<Base titulo="Obras" descricao="O catálogo de obras do Opifício, cada uma com seu número.">
+<Base titulo="Obras" descricao="O catálogo do Opifício, que reúne os projetos concluídos em ordem de entrega, cada um com o seu número.">
   <header class="cabeca-pagina">
     <h1>Obras</h1>
-    <p class="lead">Cada projeto entregue recebe um número de obra, em ordem de entrega.</p>
+    <p class="lead">Cada projeto concluído recebe um número e passa a integrar este catálogo, que segue a ordem das entregas e registra, obra após obra, a história do Opifício.</p>
   </header>
 
   {

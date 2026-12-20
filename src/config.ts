@@ -13,23 +13,12 @@ export const NOME = brand.name;
  */
 export const LEMA = brand.slogan.principal;
 
-/** Origem de cada lema candidato; aparece na página Estúdio quando existe. */
-const ORIGENS_DO_LEMA: Record<string, { autor: string; verso: string; obra: string; trecho: string }> = {
-  'Engenho e arte': {
-    autor: 'Camões',
-    verso: 'Se a tanto me ajudar o engenho e arte',
-    obra: 'Os Lusíadas',
-    trecho: 'canto I, estrofe 2',
-  },
-};
-export const ORIGEM_DO_LEMA = ORIGENS_DO_LEMA[LEMA];
-
 /** Contato: só WhatsApp, com um clique. */
 export const CONTATO = {
   /** WhatsApp só com números, com país e DDD. */
   whatsapp: '5519988822112',
   /** Mensagem que já aparece escrita quando a pessoa abre o WhatsApp pelo site. */
-  mensagemWhatsapp: 'Olá! Vim pelo site do Opifício e gostaria de conversar sobre um projeto.',
+  mensagemWhatsapp: 'Olá! Conheci o Opifício pelo site e gostaria de conversar sobre um projeto.',
 };
 
 /** Link do WhatsApp com a mensagem já escrita (por padrão, a de CONTATO). */
@@ -70,35 +59,35 @@ export const SELOS: Selo[] = [
     id: 'codex',
     nome: 'Codex',
     descritivo: 'software sob medida',
-    frase: 'Sistemas, aplicativos e automações desenvolvidos para a necessidade de cada cliente.',
+    frase: 'Desenvolvemos sistemas, aplicativos e automações a partir do modo como cada cliente trabalha, e por isso estudamos a sua rotina antes de escrever a primeira linha de código e acompanhamos o programa em uso até que ele cumpra com exatidão o seu propósito.',
     chamada: 'Pedir orçamento',
   },
   {
     id: 'forma',
     nome: 'Forma',
     descritivo: 'impressão 3D',
-    frase: 'Protótipos, peças de reposição e peças sob medida impressas em 3D.',
+    frase: 'Modelamos e imprimimos protótipos, peças sob medida e peças de reposição que já não se encontram à venda, partindo de um desenho, de algumas medidas ou da própria peça quebrada, e chegamos a um objeto preciso, resistente e pronto para ser usado.',
     chamada: 'Pedir orçamento',
   },
   {
     id: 'machina',
     nome: 'Machina',
     descritivo: 'dispositivos eletrônicos',
-    frase: 'Dispositivos eletrônicos com software próprio, do projeto do circuito ao acabamento.',
+    frase: 'Criamos dispositivos eletrônicos com software próprio e conduzimos o projeto por inteiro, passando pelo circuito, pela programação e pela montagem, o que nos permite entregar um aparelho coerente em cada detalhe e feito para a função que o cliente lhe destinou.',
     chamada: 'Pedir orçamento',
   },
   {
     id: 'verbum',
     nome: 'Verbum',
     descritivo: 'escrita',
-    frase: 'Textos para sites, manuais, apresentações e materiais institucionais.',
+    frase: 'Escrevemos textos para sites, manuais, apresentações e materiais institucionais, e nos dedicamos a compreender cada assunto a fundo antes de redigir, porque é desse conhecimento que nasce uma escrita clara, elegante e agradável de ler.',
     chamada: 'Pedir orçamento',
   },
   {
     id: 'signum',
     nome: 'Signum',
-    descritivo: 'design e marketing',
-    frase: 'Identidade visual, peças gráficas e comunicação para empresas e profissionais.',
+    descritivo: 'design',
+    frase: 'Desenhamos identidades visuais e peças gráficas para empresas e profissionais, buscando em cada história os traços que a distinguem, para então lhes dar uma forma que o público reconheça e guarde na memória.',
     chamada: 'Pedir orçamento',
   },
 ];

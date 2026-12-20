@@ -20,7 +20,7 @@ export const OBRAS: Obra[] = [
     titulo: 'O site do Opifício',
     selo: 'codex',
     ano: '2026',
-    resumo: 'A casa do Opifício na internet: o que fazemos, o catálogo de obras e um botão para falar com a gente. Também foi a primeira obra a entrar no próprio catálogo, sem pedir licença.',
+    resumo: 'Este site foi concebido para reunir em um só lugar o trabalho do Opifício, e por isso apresenta os nossos serviços e guarda o catálogo das obras entregues. As letras do nome e os algarismos que numeram as obras pertencem a uma fonte desenhada para a marca, e dão a estas páginas a mesma assinatura que acompanhará tudo o que ainda vamos construir.',
   },
 ];
 

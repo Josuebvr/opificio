@@ -10,19 +10,20 @@ import { proximaObra } from '../data/obras';
 const proxima = proximaObra();
 ---
 
-<Base descricao="Software, impressão 3D e eletrônica sob medida. Estúdio brasileiro com atendimento em todo o Brasil.">
+<Base descricao="Estúdio brasileiro que cria software, peças em 3D, dispositivos eletrônicos, textos e identidades visuais sob medida, com atendimento em todo o Brasil.">
   <section class="abertura" aria-labelledby="nome">
     <div>
       <h1 id="nome" class="abertura-nome"><Logotipo /></h1>
       <p class="abertura-lema">{LEMA}.</p>
       <p class="abertura-texto">
-        Uma oficina que faz uma obra por vez, sob medida. Se dá para fazer, fazemos.
+        Somos uma oficina de obras sob medida, dedicada a uma de cada vez, e recebemos com interesse até os pedidos mais
+        incomuns, porque, se dá para fazer, fazemos.
       </p>
     </div>
 
     <div class="proxima">
       <Monograma numero={proxima} />
-      <p class="proxima-legenda">é o número da próxima obra. Pode ser a sua.</p>
+      <p class="proxima-legenda">é o número reservado à próxima obra, que pode ser a sua.</p>
       <a class="botao" href={linkWhatsapp()} target="_blank" rel="noopener">Encomendar uma obra</a>
     </div>
   </section>
@@ -37,7 +38,10 @@ const proxima = proximaObra();
   <section class="secao-margem fale" aria-labelledby="fale-conosco">
     <h2 id="fale-conosco">Fale com a gente</h2>
     <div class="texto">
-      <p>Conte o que você precisa. O orçamento é sem custo e atendemos todo o Brasil.</p>
+      <p>
+        Conte-nos o que você deseja construir ou o problema que precisa resolver, e nós estudaremos o seu pedido com
+        atenção e prepararemos um orçamento sem custo, onde quer que você esteja no Brasil.
+      </p>
       <ContatoRapido />
     </div>
   </section>

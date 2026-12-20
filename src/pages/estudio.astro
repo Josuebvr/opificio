@@ -1,38 +1,31 @@
 ---
 import Base from '../layouts/Base.astro';
-import { NOME, LEMA, ORIGEM_DO_LEMA, EQUIPE } from '../config';
+import { NOME, LEMA, EQUIPE } from '../config';
 import { url } from '../lib/url';
 
 const aDefinir = (texto: string) => texto.startsWith('[');
-
 ---
 
-<Base titulo="Estúdio" descricao="Quem somos, como trabalhamos e de onde vem o nome Opifício.">
+<Base titulo="Estúdio" descricao="Conheça o Opifício, a maneira como conduzimos cada projeto e a origem do nome do estúdio.">
   <header class="cabeca-pagina">
     <h1>Estúdio</h1>
-    <p class="lead">Estúdio brasileiro de projetos sob medida.</p>
+    <p class="lead">Conheça o estúdio, a maneira como conduzimos cada projeto e a origem do nome que escolhemos.</p>
   </header>
 
   <section class="secao-margem" aria-labelledby="quem-somos">
     <h2 id="quem-somos">Quem somos</h2>
     <div class="texto">
       <p>
-        O {NOME} é uma oficina no sentido antigo da palavra: um lugar onde as coisas são feitas do começo ao fim. A
-        diferença é que as ferramentas mudaram, e hoje o martelo divide a bancada com código, impressora 3D e ferro
-        de solda.
+        O {NOME} é um estúdio brasileiro que projeta e constrói sob encomenda. Quem nos procura traz uma necessidade, e é a partir dela que estudamos o problema, desenhamos a solução e a construímos, acompanhando cada etapa até que a obra esteja pronta e em uso.
       </p>
       <p>
-        Desenvolvemos software sob medida, peças impressas em 3D e dispositivos eletrônicos com software próprio.
-        Também escrevemos textos e cuidamos de identidade visual, porque um bom projeto merece se apresentar bem.
+        O nosso trabalho reúne software, impressão 3D, eletrônica, escrita e design, e essa variedade nos permite cuidar de um projeto inteiro sem que ele precise passar de um fornecedor a outro. Um mesmo aparelho pode ter o circuito, o programa, a caixa, o manual e a marca criados aqui, com a unidade que se alcança quando todas as decisões são tomadas em conjunto.
       </p>
       <p>
-        Trabalhamos uma obra por vez. Nada sai em série: cada projeto é feito para quem o encomendou e recebe um
-        número de obra, como as composições de um músico.
+        Escolhemos fazer uma obra por vez, porque um bom projeto exige tempo, estudo e presença, e é essa dedicação que nos permite perceber os detalhes dos quais depende a qualidade do resultado. Ao ser concluída, cada obra recebe um número próprio e passa a fazer parte do nosso catálogo.
       </p>
-      <p>A regra da casa é simples: se dá para fazer, fazemos. Se não dá, dizemos, o que também é um serviço.</p>
       <p>
-        Atendemos pequenas empresas e pessoas físicas em todo o Brasil. Software viaja pela internet; peças e
-        aparelhos, pelo correio.
+        Temos gosto especial pelos pedidos que ainda não encontraram quem os realizasse, e os examinamos com a mesma seriedade que dedicamos a todos os outros. Se dá para fazer, fazemos, e quando concluímos que uma ideia ainda não é viável, explicamos as razões com franqueza e propomos a alternativa que mais se aproxima do que foi imaginado.
       </p>
     </div>
   </section>
@@ -59,11 +52,11 @@ const aDefinir = (texto: string) => texto.startsWith('[');
     <h2 id="como-trabalhamos">Como trabalhamos</h2>
     <div class="texto">
       <ol class="etapas">
-        <li><strong>Conversa.</strong> Você descreve o que precisa ou o problema a resolver. O orçamento é sem custo.</li>
-        <li><strong>Proposta.</strong> Enviamos escopo, prazo e valor.</li>
-        <li><strong>Protótipo.</strong> Uma primeira versão para você testar e pedir ajustes.</li>
-        <li><strong>Entrega.</strong> A versão final, registrada com o seu número de obra.</li>
-        <li><strong>Suporte.</strong> Seguimos disponíveis para ajustes depois da entrega.</li>
+        <li><strong>Conversa.</strong> Começamos por ouvir o que você deseja ou o problema que precisa resolver, e fazemos as perguntas necessárias para compreender bem o pedido e preparar um orçamento sem custo.</li>
+        <li><strong>Proposta.</strong> Com o pedido compreendido, apresentamos por escrito o que será feito, o prazo e o valor, de modo que você possa decidir com tranquilidade e pleno conhecimento do projeto.</li>
+        <li><strong>Protótipo.</strong> Aprovada a proposta, construímos uma primeira versão e a entregamos para que você a experimente, observe como ela responde ao uso e nos diga o que deseja ajustar.</li>
+        <li><strong>Entrega.</strong> Concluídos os ajustes, damos à obra o acabamento final, registramos o seu número no catálogo e a entregamos pronta para ser usada.</li>
+        <li><strong>Suporte.</strong> Depois da entrega, continuamos à disposição para esclarecer dúvidas e fazer os ajustes que o uso revelar necessários.</li>
       </ol>
     </div>
   </section>
@@ -72,15 +65,18 @@ const aDefinir = (texto: string) => texto.startsWith('[');
     <h2 id="o-nome">De onde vem o nome</h2>
     <div class="texto">
       <p>
-        {NOME} vem do latim <i lang="la">opificium</i>, oficina, que junta <i lang="la">opus</i> (obra) e{' '}
-        <i lang="la">facere</i> (fazer). O “Op.” dos números de obra é a abreviação de <i lang="la">opus</i>, como
-        na numeração das obras de compositores.
+        {NOME} vem do latim <i lang="la">opificium</i>, que designava o trabalho do artífice e se formou a partir de{' '}
+        <i lang="la">opus</i>, obra, e <i lang="la">facere</i>, fazer. Escolhemos esse nome porque ele descreve com
+        exatidão o que fazemos, e é também de <i lang="la">opus</i> que vem a abreviação “Op.” presente no número de
+        cada obra, segundo o costume adotado na música para catalogar composições.
       </p>
       {
-        ORIGEM_DO_LEMA && (
+        LEMA === 'Engenho e arte' && (
           <p>
-            O lema, <em>{LEMA.toLowerCase()}</em>, vem de {ORIGEM_DO_LEMA.autor}: “{ORIGEM_DO_LEMA.verso}”
-            {' '}(<cite>{ORIGEM_DO_LEMA.obra}</cite>, {ORIGEM_DO_LEMA.trecho}).
+            O lema, <em>engenho e arte</em>, vem de Camões, que na segunda estrofe d’<cite>Os Lusíadas</cite> anuncia o
+            seu canto e o condiciona a um verso que atravessou os séculos, “Se a tanto me ajudar o engenho e arte”.
+            Nele, o poeta reconhece que uma grande obra pede inteligência e domínio do ofício, e é com essa convicção
+            que iniciamos cada projeto.
           </p>
         )
       }

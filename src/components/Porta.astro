@@ -11,7 +11,7 @@ const { selo } = Astro.props;
   <h3>{selo.nome}</h3>
   {MOSTRAR_DESCRITIVO_DOS_SELOS && <p class="porta-descritivo">{selo.descritivo}</p>}
   <p class="porta-frase" set:html={selo.frase} />
-  <a href={linkWhatsapp(`Olá! Vim pelo site do Opifício e gostaria de um orçamento de ${selo.descritivo} (${selo.nome}).`)} target="_blank" rel="noopener">
+  <a href={linkWhatsapp(`Olá! Conheci o Opifício pelo site e gostaria de pedir um orçamento de ${selo.descritivo}.`)} target="_blank" rel="noopener">
     {selo.chamada}
   </a>
 </li>
