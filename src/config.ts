@@ -86,8 +86,15 @@ export const SELOS: Selo[] = [
   {
     id: 'signum',
     nome: 'Signum',
-    descritivo: 'design',
+    descritivo: 'design gráfico',
     frase: 'Desenhamos identidades visuais e peças gráficas para empresas e profissionais, buscando em cada história os traços que a distinguem, para então lhes dar uma forma que o público reconheça e guarde na memória.',
+    chamada: 'Pedir orçamento',
+  },
+  {
+    id: 'atrium',
+    nome: 'Atrium',
+    descritivo: 'design de interiores',
+    frase: 'Projetamos os interiores de casas, escritórios e lojas, e estudamos as medidas, a luz e os hábitos de quem ocupará cada ambiente antes de definir os móveis, os materiais e as cores, até alcançar um espaço belo, confortável e adequado ao uso que terá.',
     chamada: 'Pedir orçamento',
   },
 ];
