@@ -35,6 +35,8 @@ const ano = new Date().getFullYear();
       const novo = escuro() ? 'light' : 'dark';
       if (novo === 'dark') raiz.dataset.theme = 'dark';
       else delete raiz.dataset.theme;
+      // A barra do navegador no celular acompanha o tema.
+      document.querySelector<HTMLMetaElement>('meta[name=theme-color]')?.setAttribute('content', novo === 'dark' ? '#14110F' : '#F4F0E8');
       try {
         localStorage.setItem('tema', novo);
       } catch {}

@@ -51,7 +51,10 @@ const imagem = new URL(url(`/cartoes/${cartao}.jpg`), Astro.site).href;
     <script is:inline>
       try {
         const t = localStorage.getItem('tema');
-        if (t === 'dark') document.documentElement.dataset.theme = 'dark';
+        if (t === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+          document.querySelector('meta[name=theme-color]').content = '#14110F';
+        }
       } catch {}
     </script>
   </head>
