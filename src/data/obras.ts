@@ -20,6 +20,8 @@ export type Obra = {
   link?: string;
   /** Página própria da obra no site; mostra o link "Conhecer a obra". */
   pagina?: string;
+  /** Obra ainda em construção: o catálogo a marca assim, e ela fica fora do carrossel. */
+  andamento?: boolean;
   exemplo?: boolean;
 };
 
@@ -77,6 +79,15 @@ export const OBRAS: Obra[] = [
     autor: 'Josué Rios',
     resumo: 'O nome do Opifício já era escrito com letras desenhadas para ele, e foi a partir dessas letras que se desenhou o restante do alfabeto, com os acentos da língua portuguesa e os sinais de pontuação. É com esta fonte que se compõem todos os textos deste site e os números que identificam cada obra do catálogo.',
     pagina: '/obras/0006/',
+  },
+  {
+    numero: 8,
+    titulo: 'Medidor NAS',
+    selos: ['machina', 'forma', 'codex'],
+    ano: '2026',
+    autor: 'Josué Rios',
+    resumo: 'Este medidor, ainda em construção, avalia a limpeza de óleos hidráulicos e lubrificantes pela contagem das partículas que eles carregam, e foi concebido para fazê-lo com peças acessíveis e pelo mesmo método que as normas do setor adotam. O óleo atravessa uma membrana, um microscópio fotografa as partículas que nela ficaram retidas, e um programa as conta e mede até chegar à classe de limpeza definida pela norma NAS 1638.',
+    andamento: true,
   },
   {
     numero: 7,

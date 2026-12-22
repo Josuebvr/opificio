@@ -10,7 +10,7 @@ import { ancoraDaObra, capaDaObra, obrasPublicadas, selosDaObra } from '../data/
 import { url } from '../lib/url';
 
 // Primeiro as obras com página própria; em cada grupo, da mais recente para a mais antiga.
-const emOrdem = obrasPublicadas().sort((a, b) => Number(!!b.pagina) - Number(!!a.pagina));
+const emOrdem = obrasPublicadas().filter((o) => !o.andamento).sort((a, b) => Number(!!b.pagina) - Number(!!a.pagina));
 const obras = emOrdem.flatMap((obra) => {
   const capa = capaDaObra(obra);
   return capa ? [{ ...obra, capa, href: url(obra.pagina ?? `/obras/#${ancoraDaObra(obra)}`) }] : [];

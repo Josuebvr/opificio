@@ -546,6 +546,19 @@ em::after {
   height: auto;
   border-radius: 2px;
 }
+/* Obra em andamento, ainda sem capa: o lugar da capa fica reservado. */
+.obra-capa--vazia {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 2;
+  border: 1px dashed var(--line);
+  border-radius: 2px;
+  color: var(--fg-soft);
+  font-size: var(--t-16);
+}
+.obra-capa--vazia:empty {
+  display: none;
+}
 .obra-corpo {
   display: grid;
   gap: 0.5rem;
@@ -607,6 +620,10 @@ em::after {
 @media (max-width: 44rem) {
   .obra {
     grid-template-columns: minmax(0, 1fr);
+  }
+  /* No celular, a ficha já diz "Em andamento"; o quadro vazio só ocuparia a tela. */
+  .obra-capa--vazia {
+    display: none;
   }
   .obra-ficha {
     grid-column: 1;
