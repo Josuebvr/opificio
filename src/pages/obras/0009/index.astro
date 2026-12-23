@@ -1,0 +1,111 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Op from '../../../components/Op.astro';
+import Convite from '../../../components/Convite.astro';
+import Foto from '../../../components/Foto.astro';
+import { url } from '../../../lib/url';
+import inicio from '../../../obras/0009/inicio.png';
+import referencias from '../../../obras/0009/referencias.png';
+import ficha from '../../../obras/0009/ficha.png';
+import estudos from '../../../obras/0009/estudos.png';
+import falar from '../../../obras/0009/falar.png';
+
+const dados = [
+  ['Selo', 'Codex'],
+  ['Ano', '2026'],
+  ['Autor', 'Josué Rios'],
+  ['Plataforma', 'Android'],
+  ['Aplicativo', 'Flutter, em Dart'],
+  ['Ditado', 'Gemini, do Google, pela internet'],
+  ['Dados', 'No celular, com cópia em um repositório privado'],
+  ['Identidade visual', 'A do portfólio de Nicoly Cristine, de inspiração Bauhaus'],
+  ['Acesso', 'Projeto privado, com código e dados fechados'],
+];
+
+const ligacoes = [
+  ['Câmera e galeria', 'As fotografias de cada ficha', 'No próprio celular'],
+  ['Outros aplicativos', 'Imagens enviadas pelo botão Compartilhar', 'No próprio celular'],
+  ['Celular e Gemini', 'A gravação da voz, que volta como texto', 'Internet, com chave de acesso'],
+  ['Celular e repositório', 'A cópia das fichas e das fotografias', 'Internet, com chave de acesso'],
+  ['Repositório e celular', 'As versões novas do aplicativo', 'Internet, com chave de acesso'],
+];
+---
+
+<Base titulo="Nicoleção" cartao="0009" descricao="A Nicoleção, aplicativo que reúne referências de arquitetura, ideias para a casa, plantas, estudos e anotações: como funciona e como se liga aos outros sistemas.">
+  <header class="cabeca-pagina obra-cabeca">
+    <p class="obra-numero"><Op numero={9} /></p>
+    <h1>Nicoleção</h1>
+    <p class="lead">A Nicoleção é um aplicativo para Android que reúne as referências de arquitetura colecionadas por Nicoly Cristine, das fotografias de escadas, janelas e revestimentos às ideias para a casa, às plantas, aos estudos e às anotações, e guarda tudo no próprio celular, com uma cópia na nuvem que protege o acervo de qualquer perda.</p>
+  </header>
+
+  <div class="telas" tabindex="0" role="group" aria-label="Telas do aplicativo">
+    <Foto src={inicio} alt="Tela inicial da Nicoleção, com os blocos Referências, Nossa casa, Plantas, Estudos e Anotações compostos como um quadro Bauhaus e a faixa dos favoritos" legenda="A tela inicial e os cinco acervos." />
+    <Foto src={referencias} alt="Lista de referências em grade de fotografias, com filtros por categoria e estrelas de favorito" legenda="As referências, por categoria." />
+    <Foto src={ficha} alt="Ficha de uma escada com brise de madeira, com a fotografia, a categoria, o texto e o lugar" legenda="A ficha de uma referência." />
+  </div>
+  <p class="telas-nota">As fichas mostradas nesta página são exemplos, ilustrados com imagens de projetos de Nicoly Cristine.</p>
+
+  <section class="secao-margem obra-primeira-secao">
+    <h2>Ficha técnica</h2>
+    <dl class="ficha">
+      {dados.map(([nome, valor]) => (
+        <div>
+          <dt>{nome}</dt>
+          <dd>{valor}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="secao-margem">
+    <h2>O acervo</h2>
+    <div class="obra-conteudo obra-conteudo--tela">
+      <div class="texto">
+        <p>O aplicativo se divide em cinco acervos, cada um com as suas categorias e os seus campos. As referências guardam fotografias de escadas, fachadas, revestimentos e detalhes, com o lugar onde foram vistas, e a casa reúne, cômodo por cômodo, as ideias para um projeto futuro. As plantas recebem o nome científico, a luz e a rega de que precisam, e os estudos acolhem textos longos sobre teoria, materiais e conforto ambiental, acompanhados da fonte e das imagens que os ilustram.</p>
+        <p>As fotografias entram pela câmera, pela galeria ou pelo botão Compartilhar de outro aplicativo, e uma busca percorre todas as fichas de uma vez. Qualquer ficha pode ser marcada com uma estrela e passar à faixa dos favoritos, que reúne na tela inicial o que mais importa em cada acervo.</p>
+      </div>
+      <Foto src={estudos} alt="Lista de estudos, com títulos, o começo de cada texto, a data e as categorias por tema" legenda="Os estudos, organizados por tema." />
+    </div>
+  </section>
+
+  <section class="secao-margem">
+    <h2>A voz</h2>
+    <div class="obra-conteudo obra-conteudo--tela">
+      <div class="texto">
+        <p>Qualquer texto pode ser ditado. O botão Falar grava a voz, envia a gravação ao Gemini e insere a transcrição exatamente onde está o cursor, de modo que uma observação feita diante de uma obra se torna uma ficha escrita sem que seja preciso digitá-la. Quando falta internet, a gravação aguarda guardada no celular e é transcrita na vez seguinte, e nenhuma fala se perde antes de virar texto.</p>
+      </div>
+      <Foto src={falar} alt="Painel Pode falar aberto sobre um estudo, com o tempo de gravação, o volume em cores e os botões Descartar e Pronto" legenda="A gravação de um ditado." />
+    </div>
+  </section>
+
+  <section class="secao-margem">
+    <h2>O desenho</h2>
+    <div class="texto">
+      <p>As cores, as letras e as formas geométricas do aplicativo vêm do portfólio de Nicoly Cristine, a <a href={url('/obras/#op-0001')}>Op. 0001</a>, que tomou a Bauhaus como ponto de partida. A tela inicial se compõe como um quadro daquela escola, em que cada acervo ocupa um bloco de amarelo, vermelho, azul ou branco, marcado por um desenho próprio, e o mesmo vocabulário se estende aos botões, às etiquetas e às molduras das fichas.</p>
+    </div>
+  </section>
+
+  <section class="secao-margem">
+    <h2>As conexões</h2>
+    <div class="obra-conteudo">
+      <div class="texto">
+        <p>O acervo fica gravado no celular e, poucos segundos depois de cada mudança, é copiado para um repositório privado. Cada aparelho grava apenas na sua própria pasta, um aplicativo vazio nunca envia nada, e a cópia pode ser trazida de volta e somada ao que já existe, prevalecendo a versão mais recente de cada ficha. As versões novas do aplicativo são publicadas no mesmo lugar, e o celular as encontra, baixa e instala sem precisar de cabo nem de loja.</p>
+      </div>
+      <div class="tabela-rolagem">
+        <table class="tabela">
+          <caption>O que passa por cada ligação</caption>
+          <thead><tr><th scope="col">Ligação</th><th scope="col">O que leva</th><th scope="col">Por onde</th></tr></thead>
+          <tbody>
+            {ligacoes.map(([nome, leva, meio]) => <tr><td>{nome}</td><td>{leva}</td><td>{meio}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <Convite mensagem="Olá! Conheci a Nicoleção no site do Opifício e gostaria de conversar sobre um projeto.">
+    Se o seu trabalho depende de imagens, anotações e pesquisas que hoje se espalham por pastas e conversas, conte-nos como você as reúne, e nós estudaremos o aplicativo capaz de guardá-las em um só lugar e prepararemos um orçamento sem custo.
+  </Convite>
+
+  <p class="obra-volta"><a href={url('/obras/')}>Voltar ao catálogo</a></p>
+</Base>

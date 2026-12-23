@@ -35,11 +35,16 @@ const faltam = Array.from({ length: maior }, (_, i) => i + 1).filter((n) => !obr
         )}
         <ol class="catalogo" reversed>
           {obras.map((obra, i) => (
-            <li id={ancoraDaObra(obra)} class:list={['obra', { 'obra--exemplo': obra.exemplo }]}>
-              <div class:list={['obra-capa', { 'obra-capa--vazia': !obra.capa }]}>
-                {obra.capa && <Image src={obra.capa} alt="" widths={[400, 700, 1200]} sizes="(max-width: 44rem) 92vw, 22rem" loading={i ? 'lazy' : 'eager'} />}
-                {!obra.capa && obra.andamento && <span aria-hidden="true">Em andamento</span>}
-              </div>
+            <li id={ancoraDaObra(obra)} class:list={['obra', { 'obra--exemplo': obra.exemplo, 'obra--sem-capa': !obra.capa && !obra.andamento }]}>
+              {obra.capa ? (
+                <div class="obra-capa">
+                  <Image src={obra.capa} alt="" widths={[400, 700, 1200]} sizes="(max-width: 44rem) 92vw, 22rem" loading={i ? 'lazy' : 'eager'} />
+                </div>
+              ) : obra.andamento && (
+                <div class="obra-capa obra-capa--vazia">
+                  <span aria-hidden="true">Em andamento</span>
+                </div>
+              )}
               <div class="obra-corpo">
                 <p class="obra-numero">
                   <Op numero={obra.numero} />

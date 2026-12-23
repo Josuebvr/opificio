@@ -81,6 +81,15 @@ export const OBRAS: Obra[] = [
     pagina: '/obras/0006/',
   },
   {
+    numero: 9,
+    titulo: 'Nicoleção',
+    selos: ['codex'],
+    ano: '2026',
+    autor: 'Josué Rios',
+    resumo: 'Este aplicativo para Android reúne as referências de arquitetura colecionadas por Nicoly Cristine, das fotografias de escadas, janelas e revestimentos às ideias para a casa, às plantas, aos estudos e às anotações, e guarda tudo no próprio celular, com uma cópia na nuvem. As fichas podem ser escritas pela voz, e o desenho retoma a linguagem da Bauhaus que já distinguia o portfólio dela, a Op. 0001.',
+    pagina: '/obras/0009/',
+  },
+  {
     numero: 8,
     titulo: 'Medidor NAS',
     selos: ['machina', 'forma', 'codex'],

@@ -33,6 +33,7 @@ OBRAS = {
     '0005': 'Adegator',
     '0006': 'A fonte do Opifício',
     '0007': 'O site do Opifício',
+    '0009': 'Nicoleção',
 }
 
 
@@ -101,6 +102,11 @@ def capa(nav, n: str) -> bytes:
         return fotografar(nav, f'''<body style="background:{COBRE}">
           <img class="abs" src="{inicial}" style="width:960px;left:72px;top:100px">
           <img class="abs" src="{celular}" style="width:270px;left:858px;top:196px;border-radius:18px;border:8px solid {TINTA}">''')
+    if n == '0009':
+        tela = lambda nome, x, y: (
+            f'<img class="abs" src="{arquivo(f"src/obras/0009/{nome}.png")}" '
+            f'style="width:330px;left:{x}px;top:{y}px;border-radius:26px">')
+        return fotografar(nav, '<body style="background:#17569B">' + tela('inicio', 70, 150) + tela('ficha', 435, 60) + tela('referencias', 800, 150))
     raise SystemExit(f'Obra {n} sem composição em capa().')
 
 

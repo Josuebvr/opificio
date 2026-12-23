@@ -556,8 +556,9 @@ em::after {
   color: var(--fg-soft);
   font-size: var(--t-16);
 }
-.obra-capa--vazia:empty {
-  display: none;
+/* Obra concluída sem capa: o texto ocupa também o lugar da capa. */
+.obra--sem-capa .obra-corpo {
+  grid-column: 1 / 3;
 }
 .obra-corpo {
   display: grid;
@@ -625,7 +626,8 @@ em::after {
   .obra-capa--vazia {
     display: none;
   }
-  .obra-ficha {
+  .obra-ficha,
+  .obra--sem-capa .obra-corpo {
     grid-column: 1;
   }
 }
